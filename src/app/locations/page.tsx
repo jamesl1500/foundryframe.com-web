@@ -50,6 +50,10 @@ const structuredData = [
     description,
     url: `${siteUrl}/locations`,
     about: { "@id": ORGANIZATION_ID },
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "State", name: "Ohio" },
+    ],
     mainEntity: {
       "@type": "ItemList",
       itemListElement: locations.map((location, i) => ({

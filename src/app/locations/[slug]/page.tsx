@@ -88,6 +88,7 @@ export default async function LocationPage({
     ...location.nearby.flatMap((name) =>
       name.split(" & ").map((place) => ({ "@type": "Place", name: `${place}, OH` }))
     ),
+    { "@type": "Country", name: "United States" },
     { "@type": "AdministrativeArea", name: `${location.county}, Ohio` },
   ];
 
