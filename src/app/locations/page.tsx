@@ -108,12 +108,12 @@ export default function LocationsPage() {
           <section key={region} className="py-16">
             <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
               <h2 className="eyebrow mb-8">{region}</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink/10">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {regionLocations.map((item) => (
                   <Link
                     key={item.slug}
                     href={`/locations/${item.slug}`}
-                    className="glass rounded-card group p-8 border-r border-b border-ink/10 transition-colors"
+                    className="glass rounded-card group p-8 transition-colors"
                   >
                     <h3 className="text-ink font-heading font-bold text-2xl mb-3 group-hover:text-accent-ink transition-colors">
                       {item.city}

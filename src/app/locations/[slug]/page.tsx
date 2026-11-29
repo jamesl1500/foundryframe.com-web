@@ -209,7 +209,7 @@ export default async function LocationPage({
       ]}
       auditHeading={`How does your ${location.city} business website score?`}
       recentWork={recentWork}
-      serviceArea={`${location.city} and ${location.county}`}
+      serviceArea={`${location.city}, ${location.county}, and across the United States`}
     />
   );
 }
