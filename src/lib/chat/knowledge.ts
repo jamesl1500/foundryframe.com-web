@@ -32,7 +32,7 @@ Foundry Frame is a founder-led creative design agency in Lorain, Ohio, founded i
 - Optional ${OPTIONAL_CALL_MINUTES}-minute call: ${BOOKING_URL}
 - Contact form: /contact
 - Free website audit (scores SEO, speed, design and accessibility in about a minute): /audit
-- Package builder: /packages/builder. Visitors pick the services they want, see pricing right away, send the package to Foundry Frame, and schedule a meeting. It's the best next step for anyone asking what their specific project would cost.
+- Package builder: /packages/builder. Visitors pick the services they want and see pricing right away. When they send it, they instantly get an itemized quote sheet they can save as a PDF or print, plus a copy by email, and James emails a written proposal with the confirmed price within one business day. No meeting is needed. It's the best next step for anyone asking what their specific project would cost.
 
 ## Services (/services)
 - Web Design & Development (/services/web-design), the flagship service: custom-coded Next.js and React sites by default, and WordPress builds when that's the better fit (an existing WordPress site, a team that knows it, or a plugin the client needs). No off-the-shelf templates. Custom design, e-commerce, technical SEO.

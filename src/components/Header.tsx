@@ -18,6 +18,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BOOKING_URL } from "@/lib/analytics";
+import { BUILDER_HREF } from "@/lib/site-facts";
 
 /* --- Navigation Links Data --- */
 const navLinks: ReadonlyArray<{ label: string; href: string; highlight?: boolean }> = [
@@ -369,8 +370,12 @@ export default function Header() {
 
           {/* --- Desktop CTA --- */}
           <div className="hidden lg:block">
-            <Link href="/contact" className="btn btn-primary min-h-10 px-5 text-sm">
-              Let&apos;s Talk
+            <Link
+              href={BUILDER_HREF}
+              data-track="Header: Get a quote"
+              className="btn btn-primary min-h-10 px-5 text-sm"
+            >
+              Get a Quote
             </Link>
           </div>
 
@@ -481,8 +486,16 @@ export default function Header() {
                   The Spark &middot; from $1,500 &rarr;
                 </Link>
                 <Link
-                  href="/contact"
+                  href={BUILDER_HREF}
+                  data-track="Mobile menu: Get a quote"
                   className="btn btn-primary w-full"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Build your package &middot; get a quote
+                </Link>
+                <Link
+                  href="/contact"
+                  className="btn btn-glass w-full"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Let&apos;s Talk

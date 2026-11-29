@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   insertFoundingApplication: vi.fn(),
   markFoundingApplicationEmailed: vi.fn(),
   createLead: vi.fn(),
+  writeQuoteSheetCopy: vi.fn(),
 }));
 
 vi.mock("@/lib/server/request-guard", async (importOriginal) => ({
@@ -31,6 +32,10 @@ vi.mock("@/lib/founding/repository", () => ({
   markFoundingApplicationEmailed: mocks.markFoundingApplicationEmailed,
 }));
 vi.mock("@/lib/leads/repository", () => ({ createLead: mocks.createLead }));
+vi.mock("@/lib/package-builder/quote-sheet", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/package-builder/quote-sheet")>()),
+  writeQuoteSheetCopy: mocks.writeQuoteSheetCopy,
+}));
 
 vi.stubEnv("RESEND_API_KEY", "re_test");
 
@@ -96,6 +101,14 @@ const ROUTES: Route[] = [
   },
 ];
 
+/* package-quote also emails the visitor their quote sheet; the team email
+   is the one that isn't addressed to the visitor. */
+function teamEmail() {
+  const call = mocks.sendEmail.mock.calls.find(([message]) => message.to !== "jane@acme.example");
+  if (!call) throw new Error("No team email was sent");
+  return call[0];
+}
+
 function post(route: Route, body: unknown, headers: Record<string, string> = { origin: "https://www.foundryframe.com" }) {
   return route.load().then(({ POST }) =>
     POST(
@@ -117,6 +130,7 @@ beforeEach(() => {
   mocks.insertFoundingApplication.mockResolvedValue({ id: "f1" });
   mocks.markFoundingApplicationEmailed.mockResolvedValue(undefined);
   mocks.createLead.mockResolvedValue({ id: "l1" });
+  mocks.writeQuoteSheetCopy.mockResolvedValue(null);
   vi.spyOn(console, "error").mockImplementation(() => undefined);
 });
 
@@ -125,8 +139,8 @@ describe.each(ROUTES)("POST /api/$name", (route) => {
     const res = await post(route, { ...route.valid, conversionId: "11111111-2222" });
     expect(res.status).toBe(200);
     expect((await res.json()).success).toBe(true);
-    expect(mocks.sendEmail).toHaveBeenCalledTimes(1);
-    expect(mocks.sendEmail.mock.calls[0][0].replyTo).toBe("jane@acme.example");
+    expect(mocks.sendEmail).toHaveBeenCalledTimes(route.name === "package-quote" ? 2 : 1);
+    expect(teamEmail().replyTo).toBe("jane@acme.example");
     expect(mocks.sendMetaLead).toHaveBeenCalledTimes(1);
   });
 
@@ -169,9 +183,10 @@ describe.each(ROUTES)("POST /api/$name", (route) => {
   it("escapes visitor input in the email", async () => {
     const field = route.required.find((key) => !["email", "timeline", "budget", "link"].includes(key))!;
     await post(route, { ...route.valid, [field]: '<img src=x onerror="alert(1)">' });
-    const { html } = mocks.sendEmail.mock.calls[0][0];
-    expect(html).not.toContain("<img src=x");
-    expect(html).toContain("&lt;img src=x");
+    for (const [{ html }] of mocks.sendEmail.mock.calls) {
+      expect(html).not.toContain("<img src=x");
+    }
+    expect(teamEmail().html).toContain("&lt;img src=x");
   });
 
   it("doesn't send a Meta Lead when the submission fails", async () => {
@@ -235,7 +250,51 @@ describe("route specifics", () => {
   it("package-quote still succeeds when only the email works", async () => {
     mocks.insertQuote.mockRejectedValue(new Error("db down"));
     expect((await post(quote, quote.valid)).status).toBe(200);
-    expect(mocks.sendEmail.mock.calls[0][0].html).toMatch(/this email is the only copy/);
+    expect(teamEmail().html).toMatch(/this email is the only copy/);
+  });
+
+  it("package-quote emails the visitor a quote sheet and James the full quote", async () => {
+    const res = await post(quote, quote.valid);
+    const body = await res.json();
+    expect(body.customerEmailSent).toBe(true);
+    expect(body.sheet.quoteNumber).toBe("FF-Q1");
+    expect(body.sheet.aiWritten).toBe(false);
+
+    const customer = mocks.sendEmail.mock.calls.find(([message]) => message.to === "jane@acme.example")![0];
+    expect(customer.replyTo).toBe("jlatten@foundryframe.com");
+    expect(customer.html).toMatch(/Your written proposal is on its way/);
+    expect(customer.html).toContain("$1,500");
+
+    const team = teamEmail();
+    expect(team.to).toContain("jlatten@foundryframe.com");
+    expect(team.html).toMatch(/They were emailed quote sheet FF-Q1/);
+  });
+
+  it("package-quote uses Claude's copy but never its numbers", async () => {
+    mocks.writeQuoteSheetCopy.mockResolvedValue({
+      headline: "A website for <b>Acme</b>",
+      overview: "Jane, this gets you online.",
+      highlights: ["A custom site"],
+      nextSteps: ["Watch your inbox"],
+    });
+    const body = await (await post(quote, quote.valid)).json();
+    expect(body.sheet.aiWritten).toBe(true);
+    expect(body.sheet.headline).toBe("A website for <b>Acme</b>");
+    expect(body.quote.oneTimeTotal).toBe(1500);
+    for (const [{ html }] of mocks.sendEmail.mock.calls) {
+      expect(html).toContain("A website for &lt;b&gt;Acme&lt;/b&gt;");
+    }
+  });
+
+  it("package-quote still emails the team when the visitor's copy fails", async () => {
+    mocks.sendEmail.mockImplementation(async (message: { to: unknown }) => {
+      if (message.to === "jane@acme.example") throw new Error("bounced");
+      return { data: { id: "e1" }, error: null };
+    });
+    const body = await (await post(quote, quote.valid)).json();
+    expect(body.success).toBe(true);
+    expect(body.customerEmailSent).toBe(false);
+    expect(teamEmail().html).toMatch(/could not be emailed/);
   });
 
   it("founding only accepts listed timelines and budgets", async () => {

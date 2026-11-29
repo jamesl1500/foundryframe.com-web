@@ -96,6 +96,18 @@ export const OPTIONAL_CALL_LABEL = `Book a ${OPTIONAL_CALL_MINUTES}-min call`;
 export const PROPOSAL_CTA_LABEL = "Request a proposal";
 export const PROPOSAL_HREF = "/contact#start";
 
+/* --- Package builder ---
+   The fastest way to a price: build a package, get an itemized quote
+   sheet instantly (on screen and by email), then a written proposal
+   within one business day. Header, homepage, and packages pages link here. */
+export const BUILDER_HREF = "/packages/builder";
+export const BUILDER_CTA_LABEL = "Build your package";
+export const BUILDER_STEPS = [
+  { title: "Build your package", detail: "Pick a website or bundle, add extras, and watch the price update as you go." },
+  { title: "Get your quote sheet", detail: "An itemized quote sheet appears instantly, ready to save as a PDF, with a copy sent to your inbox." },
+  { title: "Receive your proposal", detail: "James emails your written proposal with the confirmed price within one business day." },
+] as const;
+
 export const HOW_WE_WORK_STEPS = [
   {
     step: "Proposal",
