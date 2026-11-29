@@ -492,3 +492,28 @@ button[type="submit"]{
   background-color: #000;
   color: #fff;
 }
+
+/* --- Package builder quote sheet ---
+   "Save or print my quote sheet" calls window.print(); while a quote sheet
+   is on the page, print only the sheet, on white, with no site chrome. */
+@media print {
+  body:has(.quote-sheet) {
+    background: #fff;
+  }
+  body:has(.quote-sheet) * {
+    visibility: hidden;
+  }
+  body:has(.quote-sheet) .quote-sheet,
+  body:has(.quote-sheet) .quote-sheet * {
+    visibility: visible;
+  }
+  body:has(.quote-sheet) .quote-sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+}

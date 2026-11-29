@@ -213,13 +213,14 @@ export default async function PackagesPage() {
               The Spark &middot; from $1,500 &rarr;
             </Link>
             <Link
-              href={PROPOSAL_HREF}
+              href="/packages/builder"
+              data-track="Packages hero: Package builder"
               className="btn btn-primary min-h-13 px-7"
             >
-              {PROPOSAL_CTA_LABEL}
+              Build your package &middot; instant quote
             </Link>
-            <Link href="/packages/builder" className="btn btn-glass min-h-13 px-7">
-              Build Your Package
+            <Link href={PROPOSAL_HREF} className="btn btn-glass min-h-13 px-7">
+              {PROPOSAL_CTA_LABEL}
             </Link>
           </>
         }
@@ -323,9 +324,9 @@ export default async function PackagesPage() {
               Need a custom mix?
             </h2>
             <p className="text-muted text-sm mb-8 max-w-lg">
-              Every engagement starts with a conversation. Tell us about your
-              goals and we&apos;ll point you toward the right package — or build
-              a custom scope that fits exactly.
+              Build your own mix in the package builder and get an itemized
+              quote sheet instantly, then a written proposal within one
+              business day. Or tell us your goals and we&apos;ll scope it for you.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
