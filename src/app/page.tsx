@@ -355,7 +355,7 @@ export default async function Home() {
           The Spark: custom 5-page websites {spark.pricePrefix?.toLowerCase()} {spark.price},
           hand-coded, live in {spark.timeline}, and you own everything.
         </p>
-        <div aria-hidden="true" className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[2.5deg] bg-ink py-3">
+        <Link href="/industries" aria-hidden="true" className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[4.5deg] bg-ink py-3">
           <Marquee
             reverse
             duration={50}
@@ -366,12 +366,12 @@ export default async function Home() {
             ))}
             separator={<Star className="mx-6 text-molten text-lg" />}
           />
-        </div>
+        </Link>
         <Link
           href={`/packages/website/${spark.slug}`}
           data-track="Home ticker: The Spark"
           aria-label={`The Spark: custom 5-page websites ${spark.pricePrefix?.toLowerCase()} ${spark.price}`}
-          className="relative block -rotate-[1.5deg] border-y-[1.5px] border-ink bg-molten py-4 sm:py-5 mx-[-5%]"
+          className="relative block -rotate-[3.5deg] border-y-[1.5px] border-ink bg-molten py-4 sm:py-5 mx-[-5%]"
         >
           <Marquee
             duration={32}

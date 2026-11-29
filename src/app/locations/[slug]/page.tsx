@@ -88,6 +88,7 @@ export default async function LocationPage({
     ...location.nearby.flatMap((name) =>
       name.split(" & ").map((place) => ({ "@type": "Place", name: `${place}, OH` }))
     ),
+    { "@type": "Country", name: "United States" },
     { "@type": "AdministrativeArea", name: `${location.county}, Ohio` },
   ];
 
@@ -209,7 +210,7 @@ export default async function LocationPage({
       ]}
       auditHeading={`How does your ${location.city} business website score?`}
       recentWork={recentWork}
-      serviceArea={`${location.city} and ${location.county}`}
+      serviceArea={`${location.city}, ${location.county}, and across the United States`}
     />
   );
 }

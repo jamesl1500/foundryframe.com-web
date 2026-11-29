@@ -82,7 +82,7 @@ export default function LandingPage({
   recentWorkHeading = "Websites we’ve designed and built",
   matchedWorkIds = [],
   matchedWorkLabel,
-  serviceArea = "Lorain County, Greater Cleveland, and across Ohio",
+  serviceArea = "Ohio and across the United States",
   photo = "openSign",
   photoLabel,
 }: LandingPageProps) {
@@ -126,7 +126,7 @@ export default function LandingPage({
         photoLabel={photoLabel}
       >
         <p className="text-muted text-sm">
-          Custom websites from $1,500 &middot; Launch in 6&ndash;12 weeks &middot;{" "}
+          Custom websites from $1,500 &middot; Launch in 4&ndash;6 weeks &middot;{" "}
           <Link
             href="/packages/website/spark"
             className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
