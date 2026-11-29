@@ -7,7 +7,6 @@ import {
   FOUNDATIONS,
   MAINTENANCE_PLANS,
   MARKETING_PLANS,
-  MEETING_WINDOWS,
   addonUnavailableReason,
   formatLineAmount,
   formatUsd,
@@ -16,6 +15,8 @@ import {
   type PackageSelection,
   type PricedQuote,
 } from "@/lib/package-builder/catalog";
+import type { QuoteSheet } from "@/lib/package-builder/quote-sheet";
+import { OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -23,10 +24,95 @@ const inputClass =
   "w-full px-4 py-3 bg-paper border border-ink/10 text-ink placeholder-muted focus:outline-none focus:border-accent transition-colors rounded-2xl";
 const labelClass = "block text-xs uppercase tracking-wider text-muted mb-2";
 
-function tomorrow() {
-  const date = new Date();
-  date.setDate(date.getDate() + 1);
-  return date.toISOString().slice(0, 10);
+function QuoteSheetView({ sheet, quote, email, emailed }: { sheet: QuoteSheet; quote: PricedQuote; email: string; emailed: boolean }) {
+  const plus = quote.hasFloorPrices ? "+" : "";
+  return (
+    <article className="quote-sheet bg-white text-ink rounded-card border-[1.5px] border-ink p-6 sm:p-10">
+      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-ink/15 pb-6">
+        <div>
+          <p className="text-xs uppercase tracking-[0.3em] text-muted">Foundry Frame &middot; Quote sheet</p>
+          <h3 className="mt-3 text-3xl sm:text-4xl font-heading font-bold leading-tight">{sheet.headline}</h3>
+          <p className="mt-2 text-sm text-muted">
+            Prepared for {sheet.preparedFor}
+            {sheet.company ? `, ${sheet.company}` : ""} &middot; {sheet.issuedOn}
+          </p>
+        </div>
+        <div className="text-right text-sm">
+          <p className="text-xs uppercase tracking-widest text-muted">Quote no.</p>
+          <p className="font-bold">{sheet.quoteNumber}</p>
+        </div>
+      </header>
+
+      <div className="mt-6 rounded-2xl border-l-4 border-molten bg-molten-soft px-5 py-4 text-sm">
+        <strong>Your written proposal is on its way.</strong> James reviews every package personally and will email
+        your confirmed proposal within one business day.
+      </div>
+
+      <p className="mt-6 text-body leading-relaxed">{sheet.overview}</p>
+      <ul className="mt-4 space-y-2 text-sm text-body list-disc pl-5">
+        {sheet.highlights.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+
+      <h4 className="mt-8 text-xs uppercase tracking-[0.3em] text-muted">Your package</h4>
+      <table className="mt-3 w-full text-sm">
+        <tbody>
+          {quote.lines.map((line) => (
+            <tr key={line.label} className="border-b border-ink/10 align-top">
+              <td className="py-3 pr-4">
+                <span className="font-bold">{line.label}</span>
+                <span className="block text-muted text-xs mt-1">{line.detail}</span>
+              </td>
+              <td className="py-3 text-right whitespace-nowrap">{formatLineAmount(line)}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td className="pt-4 font-bold">One-time total</td>
+            <td className="pt-4 text-right font-heading text-xl font-bold whitespace-nowrap">
+              {formatUsd(quote.oneTimeTotal)}
+              {quote.oneTimeTotal > 0 ? plus : ""}
+              {quote.hasCustomItems ? " + custom" : ""}
+            </td>
+          </tr>
+          <tr>
+            <td className="pt-1 font-bold">Monthly total</td>
+            <td className="pt-1 text-right font-bold whitespace-nowrap">
+              {formatUsd(quote.monthlyTotal)}
+              {quote.monthlyTotal > 0 ? plus : ""}/mo
+            </td>
+          </tr>
+          <tr>
+            <td className="pt-1 text-muted">Estimated timeline</td>
+            <td className="pt-1 text-right text-muted">{quote.timeline}</td>
+          </tr>
+        </tfoot>
+      </table>
+      {quote.notes.map((note) => (
+        <p key={note} className="mt-3 text-xs text-muted">
+          {note}
+        </p>
+      ))}
+      {quote.hasFloorPrices && (
+        <p className="mt-3 text-xs text-muted">Prices marked + are starting points; your proposal confirms the exact number.</p>
+      )}
+
+      <h4 className="mt-8 text-xs uppercase tracking-[0.3em] text-muted">What happens next</h4>
+      <ol className="mt-3 space-y-2 text-sm text-body list-decimal pl-5">
+        {sheet.nextSteps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+
+      <p className="mt-8 border-t border-ink/15 pt-4 text-xs text-muted">
+        {emailed ? `A copy of this quote sheet was emailed to ${email}. ` : ""}
+        This quote sheet is an estimate, not a contract; your written proposal sets the final scope and price.
+        Questions? Email jlatten@foundryframe.com.
+      </p>
+    </article>
+  );
 }
 
 function Step({ number, title, hint, children }: { number: string; title: string; hint: string; children: ReactNode }) {
@@ -134,7 +220,7 @@ function QuoteSummary({ quote, children }: { quote: PricedQuote; children?: Reac
             {quote.oneTimeTotal > 0 ? plus : ""}
           </span>
         </div>
-        {quote.hasCustomItems && <p className="text-xs text-muted text-right">+ custom scope priced on your call</p>}
+        {quote.hasCustomItems && <p className="text-xs text-muted text-right">+ custom scope priced in your proposal</p>}
         <div className="flex justify-between items-baseline">
           <span className="text-xs uppercase tracking-widest text-muted">Monthly</span>
           <span className="text-xl font-heading font-bold text-ink">
@@ -155,7 +241,8 @@ function QuoteSummary({ quote, children }: { quote: PricedQuote; children?: Reac
         ))}
         {quote.hasFloorPrices && (
           <p className="text-xs text-muted mt-3">
-            Prices marked + are starting points. James confirms the exact number on your call, with no obligation.
+            Prices marked + are starting points. James confirms the exact number in your written proposal, with no
+            obligation.
           </p>
         )}
       </div>
@@ -175,6 +262,9 @@ export default function PackageBuilder() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [submittedQuote, setSubmittedQuote] = useState<PricedQuote | null>(null);
+  const [sheet, setSheet] = useState<QuoteSheet | null>(null);
+  const [submittedEmail, setSubmittedEmail] = useState("");
+  const [emailed, setEmailed] = useState(false);
 
   const quote = useMemo(() => priceQuote(selection), [selection]);
   const websites = FOUNDATIONS.filter((option) => option.group === "website");
@@ -222,6 +312,9 @@ export default function PackageBuilder() {
 
       trackConversion("package_builder", { value: quote.oneTimeTotal, eventId: conversionId });
       setSubmittedQuote(json?.quote ?? quote);
+      setSheet(json?.sheet ?? null);
+      setEmailed(Boolean(json?.customerEmailSent));
+      setSubmittedEmail(typeof form.email === "string" ? form.email : "");
       setStatus("success");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
@@ -232,39 +325,47 @@ export default function PackageBuilder() {
 
   if (status === "success" && submittedQuote) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-10 py-10">
-        <div>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-10 py-10 items-start">
+        <div className="min-w-0">
+          {sheet ? (
+            <QuoteSheetView sheet={sheet} quote={submittedQuote} email={submittedEmail} emailed={emailed} />
+          ) : (
+            <QuoteSummary quote={submittedQuote} />
+          )}
+        </div>
+        <aside className="lg:sticky lg:top-28">
           <p className="eyebrow mb-4">Package sent</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-tight mb-6">
-            James has your package.
+          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink leading-tight mb-5">
+            Your proposal is on its way.
           </h2>
-          <p className="text-body max-w-xl mb-4">
-            Your picks and pricing are on their way to the team. You&apos;ll hear back within one business day to
-            confirm the numbers and your meeting time.
+          <p className="text-body mb-4">
+            James has your package and will email your written proposal, with the confirmed scope, price, and
+            timeline, within one business day. No meeting needed.
           </p>
-          <p className="text-body max-w-xl mb-8">
-            Want to lock in a time right now? Grab any open slot on the calendar and we&apos;ll come to the call
-            with your package ready.
+          <p className="text-body mb-8">
+            {emailed
+              ? `We've also emailed this quote sheet to ${submittedEmail}, so it's in your inbox whenever you need it.`
+              : "Save this quote sheet as a PDF so you have it handy when your proposal arrives."}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col gap-3">
+            {sheet && (
+              <button type="button" onClick={() => window.print()} className="btn btn-primary">
+                Save or print my quote sheet
+              </button>
+            )}
+            <button type="button" onClick={() => setStatus("idle")} className="btn btn-glass">
+              Build another package
+            </button>
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary text-center"
+              className="text-sm text-center text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep mt-2"
             >
-              Book my meeting now
+              Rather talk it through? {OPTIONAL_CALL_LABEL} (optional)
             </a>
-            <button
-              type="button"
-              onClick={() => setStatus("idle")}
-              className="btn btn-glass"
-            >
-              Build another package
-            </button>
           </div>
-        </div>
-        <QuoteSummary quote={submittedQuote} />
+        </aside>
       </div>
     );
   }
@@ -377,8 +478,8 @@ export default function PackageBuilder() {
 
         <Step
           number="05"
-          title="Send it and pick a meeting time"
-          hint="James reviews every package personally and replies within one business day to confirm your price and meeting."
+          title="Get your quote sheet"
+          hint="Tell us where to send it. Your itemized quote sheet appears the moment you send, a copy lands in your inbox, and James emails your written proposal within one business day."
         >
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -420,28 +521,6 @@ export default function PackageBuilder() {
                 </label>
                 <input id="pb-website" name="websiteUrl" className={inputClass} placeholder="doebakery.com" autoComplete="url" />
               </div>
-              <div>
-                <label htmlFor="pb-date" className={labelClass}>
-                  Preferred meeting day
-                </label>
-                <input id="pb-date" name="preferredDate" type="date"
-                  // Set on focus, not render: this page is prerendered, so a render-time date would be stale.
-                  onFocus={(event) => (event.currentTarget.min = tomorrow())}
-                  className={`${inputClass} [color-scheme:dark]`} />
-              </div>
-              <div>
-                <label htmlFor="pb-window" className={labelClass}>
-                  Preferred time
-                </label>
-                <select id="pb-window" name="preferredWindow" className={inputClass} defaultValue="">
-                  <option value="">Any time</option>
-                  {MEETING_WINDOWS.map((slot) => (
-                    <option key={slot} value={slot}>
-                      {slot}
-                    </option>
-                  ))}
-                </select>
-              </div>
             </div>
             <div>
               <label htmlFor="pb-notes" className={labelClass}>
@@ -467,10 +546,12 @@ export default function PackageBuilder() {
               disabled={status === "sending" || quote.lines.length === 0}
               className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {status === "sending" ? "Sending..." : "Send my package"}
+              {status === "sending" ? "Preparing your quote sheet..." : "Get my quote sheet"}
             </button>
-            <p className="text-muted text-xs text-center">
-              No payment now and no obligation. You&apos;ll be able to book an exact time on the next screen.
+            <p className="text-muted text-xs text-center" aria-live="polite">
+              {status === "sending"
+                ? "This takes a few seconds while we write up your quote sheet."
+                : "No payment and no obligation. Your written proposal follows within one business day."}
             </p>
           </form>
         </Step>
@@ -482,8 +563,11 @@ export default function PackageBuilder() {
             href="#pb-name"
             className="btn btn-primary mt-6 flex text-center"
           >
-            Continue to send
+            Get my quote sheet
           </a>
+          <p className="mt-3 text-xs text-muted text-center">
+            Instant quote sheet &middot; Written proposal within one business day
+          </p>
         </QuoteSummary>
       </aside>
     </div>

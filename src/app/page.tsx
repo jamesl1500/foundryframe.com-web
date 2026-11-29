@@ -27,6 +27,7 @@ import { BrowserDemo, PhoneDemo } from "@/components/DemoSiteMockups";
 import HowWeWork from "@/components/HowWeWork";
 import GoogleReviews from "@/components/GoogleReviews";
 import PackageHighlights from "@/components/PackageHighlights";
+import BuilderCallout from "@/components/BuilderCallout";
 import SparkShowcase from "@/components/SparkShowcase";
 import Photo from "@/components/media/Photo";
 import FadeIn from "@/components/motion/FadeIn";
@@ -703,6 +704,11 @@ export default async function Home() {
           PRINT SHOP ADD-ON (NEW)
           ============================================= */}
       <PrintShopAddOn variant="banner" trackLabel="Home: Print Shop" />
+
+      {/* =============================================
+          PACKAGE BUILDER (INSTANT QUOTE SHEET)
+          ============================================= */}
+      <BuilderCallout trackLabel="Home: Package builder" />
 
       {/* =============================================
           LAUNCH BUNDLES + MAINTENANCE
