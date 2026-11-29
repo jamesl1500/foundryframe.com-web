@@ -195,14 +195,24 @@ export default async function WebsitePackagePage({
               >
                 {pkg.cta}
               </Link>
-              <a
+              <Link
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-glass flex text-center mt-2"
               >
                 {OPTIONAL_CALL_LABEL}
-              </a>
+              </Link>
+              {pkg.exampleCTA && pkg.exampleUrl && (
+                <Link
+                  href={pkg.exampleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-glass flex text-center mt-2"
+                >
+                  {pkg.exampleCTA}
+                </Link>
+              )}
             </div>
           </div>
         }
@@ -537,24 +547,34 @@ export default async function WebsitePackagePage({
               >
                 {pkg.cta}
               </Link>
-              <a
+              {pkg.exampleCTA && pkg.exampleUrl && (
+                <Link
+                  href={pkg.exampleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-glass text-center"
+                >
+                  {pkg.exampleCTA}
+                </Link>
+              )}
+              <Link
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-glass text-center"
               >
                 {OPTIONAL_CALL_LABEL}
-              </a>
+              </Link>
             </div>
             <p className="mt-6 text-muted text-xs">
               Prefer to talk?{" "}
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
+              <Link href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
                 Book a 15-min call
-              </a>{" "}
+              </Link>{" "}
               or{" "}
-              <a href="tel:+12168897822" className="underline hover:text-ink">
+              <Link href="tel:+12168897822" className="underline hover:text-ink">
                 call (216) 889-7822
-              </a>
+              </Link>
               .
             </p>
           </div>

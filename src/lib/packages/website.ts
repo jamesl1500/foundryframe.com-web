@@ -30,6 +30,8 @@ export type WebsitePackage = {
   pricePrefix: string | null;
   price: string;
   tagline: string;
+  exampleCTA?: string;
+  exampleUrl?: string;
   description: string;
   bestFor: string[];
   badge: string | null;
@@ -54,6 +56,8 @@ export type WebsitePackage = {
   /** The next tier up, and why someone would move to it. */
   upgrade: { slug: string; reason: string } | null;
   faqs: Faq[];
+  asyncProposal?: boolean;
+  proposalHref?: string;
 };
 
 const ownership = {
@@ -64,6 +68,7 @@ const ownership = {
 
 export const websitePackages: WebsitePackage[] = [
   /* ---------------------------------------------------------- */
+  /* -------------- SPARK PACKAGE -------------- */
   {
     slug: "spark",
     tier: "01",
@@ -71,6 +76,8 @@ export const websitePackages: WebsitePackage[] = [
     pricePrefix: "Starting at",
     price: "$1,500",
     tagline: "Your business, online — done right the first time.",
+    exampleCTA: "View Example of The Spark",
+    exampleUrl: "https://the-spark.foundryframe.com",
     description:
       "You've built something worth showing the world. Now it's time to show it. The Spark is our entry-level website package — but there's nothing entry-level about what you get. This is a fully custom, professionally designed website built for performance and first impressions, not a template with your name dropped in.",
     bestFor: [
@@ -82,7 +89,8 @@ export const websitePackages: WebsitePackage[] = [
     badge: "Start Here",
     features: [
       {
-        label: "Up to 5 fully custom-designed pages (Home, About, Services, Contact + 1 more)",
+        label:
+          "Up to 5 fully custom-designed pages (Home, About, Services, Contact + 1 more)",
         title: "Up to 5 custom-designed pages",
         detail:
           "Usually Home, About, Services, Contact, and one more page of your choosing, such as a gallery, pricing, FAQ, or a second service page. Each one is designed from scratch around your content, not poured into a theme.",
@@ -106,7 +114,8 @@ export const websitePackages: WebsitePackage[] = [
           "For businesses with a storefront or service area, we embed a map and your location details so local customers can find you and get directions in one tap.",
       },
       {
-        label: "On-page SEO foundations (meta titles, descriptions, schema markup)",
+        label:
+          "On-page SEO foundations (meta titles, descriptions, schema markup)",
         title: "On-page SEO foundations",
         detail:
           "Every page gets a written meta title and description, a clean heading structure, and schema markup that tells Google what your business is, where it is, and what you offer. It's the groundwork you need to rank, built in from day one.",
@@ -242,6 +251,8 @@ export const websitePackages: WebsitePackage[] = [
         a: "Yes. Add our new Print Shop add-on to The Spark for $150 and we'll design and print 100 business cards, 50 custom #10 envelopes, and 50 tri-fold brochures, plus postcards and A6 envelopes, that match your website, so you launch online and in print at the same time.",
       },
     ],
+    asyncProposal: true,
+    proposalHref: "/proposal?website=the-spark",
   },
 
   /* ---------------------------------------------------------- */
@@ -252,6 +263,8 @@ export const websitePackages: WebsitePackage[] = [
     pricePrefix: "Starting at",
     price: "$2,500",
     tagline: "A real business deserves a real website.",
+    exampleCTA: "View Example of The Blueprint",
+    exampleUrl: "https://the-blueprint.foundryframe.com",
     description:
       "Your business has outgrown a basic website. The Blueprint hits the sweet spot: custom design, advanced features, and a strategy-first approach that sets you apart from competitors relying on the same off-the-shelf template. We build it to be your most effective sales tool.",
     bestFor: [
@@ -269,7 +282,8 @@ export const websitePackages: WebsitePackage[] = [
           "Room for your full service lineup, an About page with real depth, a portfolio or case studies, FAQs, and more. Every page is designed for its own job, not stamped from one layout.",
       },
       {
-        label: "Custom design system (your own colors, typography, and component library)",
+        label:
+          "Custom design system (your own colors, typography, and component library)",
         title: "Your own design system",
         detail:
           "We define your colors, typography, spacing, and a library of reusable components such as buttons, cards, sections, and forms. It keeps every page consistent, and pages you add later look like they've always been there.",
@@ -414,13 +428,15 @@ export const websitePackages: WebsitePackage[] = [
   },
 
   /* ---------------------------------------------------------- */
+  /* -------- The Architect Website Package ------------------- */
   {
     slug: "architect",
     tier: "03",
     name: "The Architect",
     pricePrefix: "Starting at",
     price: "$3,500",
-    tagline: "Scale-ready. Strategy-first. Built to lead your market in search.",
+    tagline:
+      "Scale-ready. Strategy-first. Built to lead your market in search.",
     description:
       "Some websites are brochures. The Architect is a growth machine. Built for scaling companies with complex needs — multiple service lines, e-commerce, integrations, and serious traffic goals — it doesn't just look the part. It performs. Every engagement starts with a deep strategic session.",
     bestFor: [
@@ -438,7 +454,8 @@ export const websitePackages: WebsitePackage[] = [
           "Enough room for every product line, service, location, and campaign. We also design a library of custom page sections, built for your brand, that your team can assemble into new pages, so marketing can launch a page without starting a new project.",
       },
       {
-        label: "E-commerce: our custom storefront (recommended), or headless Shopify or WordPress",
+        label:
+          "E-commerce: our custom storefront (recommended), or headless Shopify or WordPress",
         title: "E-commerce on the platform you choose",
         detail:
           "You pick the platform. We recommend our custom e-commerce solution: your store is built into the same site as everything else, so design, performance, and integrations stay together and one team supports all of it. If you'd rather run on Shopify or WordPress, we'll build a headless storefront on the one you choose. Either way, product pages, cart, and checkout match the rest of your site and are built for buying, not just listing.",
@@ -566,7 +583,8 @@ export const websitePackages: WebsitePackage[] = [
     },
     upgrade: {
       slug: "monument",
-      reason: "Need multi-language support, custom system integrations, or accessibility compliance?",
+      reason:
+        "Need multi-language support, custom system integrations, or accessibility compliance?",
     },
     faqs: [
       {
@@ -623,7 +641,8 @@ export const websitePackages: WebsitePackage[] = [
           "Translated content with proper language targeting for search engines, and location pages that scale across every office, branch, or region you operate in.",
       },
       {
-        label: "Custom API integrations (ERP, CRM, POS, booking, any third-party system)",
+        label:
+          "Custom API integrations (ERP, CRM, POS, booking, any third-party system)",
         title: "Custom API integrations",
         detail:
           "We connect the website to the systems you already run on, including ERP, CRM, POS, booking, or any third-party platform with an API, so data stays in sync without manual work.",

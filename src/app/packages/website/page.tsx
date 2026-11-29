@@ -228,12 +228,23 @@ export default function WebsitePackagesPage() {
                   </div>
                 ))}
               </div>
-              <Link
-                href={`/packages/website/${packages[0].slug}`}
-                className="btn btn-glass min-h-10 px-5 text-sm self-start mt-8 hover:bg-ink hover:text-white"
-              >
-                Full details: {packages[0].name} &rarr;
-              </Link>
+              <div className="flex flex-row gap-4 ">
+                <Link
+                  href={`/packages/website/${packages[0].slug}`}
+                  className="btn btn-glass min-h-10 px-5 text-sm self-start mt-6 hover:bg-ink hover:text-white"
+                >
+                  Full details: {packages[0].name} &rarr;
+                </Link>
+                {packages[0].exampleCTA && packages[0].exampleUrl && (
+                  <Link
+                    href={packages[0].exampleUrl}
+                    data-track="Website package: example"
+                    className="btn btn-glass min-h-10 px-5 text-sm self-start mt-6 hover:bg-ink hover:text-white"
+                  >
+                    {packages[0].exampleCTA}
+                  </Link>
+                )}
+              </div>
               <Link
                 href="/contact"
                 className="btn btn-primary flex text-center mt-6"
@@ -268,12 +279,23 @@ export default function WebsitePackagesPage() {
                   </div>
                 ))}
               </div>
-              <Link
-                href={`/packages/website/${packages[1].slug}`}
-                className="btn btn-glass min-h-10 px-5 text-sm self-start mt-8"
-              >
-                Full details: {packages[1].name} &rarr;
-              </Link>
+              <div className="flex flex-row gap-4">
+                <Link
+                  href={`/packages/website/${packages[1].slug}`}
+                  className="btn btn-glass min-h-10 px-5 text-sm self-start mt-6"
+                >
+                  Full details: {packages[1].name} &rarr;
+                </Link>
+                {packages[1].exampleCTA && packages[1].exampleUrl && (
+                  <Link
+                    href={packages[1].exampleUrl}
+                    data-track="Website package: example"
+                    className="btn btn-glass min-h-10 px-5 text-sm self-start mt-6 hover:bg-ink hover:text-white"
+                  >
+                    {packages[1].exampleCTA}
+                  </Link>
+                )}
+              </div>
               <Link
                 href="/contact"
                 className="btn btn-primary flex text-center mt-6"
