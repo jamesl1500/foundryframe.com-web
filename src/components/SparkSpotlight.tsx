@@ -95,6 +95,15 @@ export default function SparkSpotlight({
               >
                 See what&apos;s included &rarr;
               </Link>
+              {spark.exampleCTA && spark.exampleUrl && (
+                <Link
+                  href={spark.exampleUrl}
+                  data-track="Spark spotlight: example"
+                  className="btn btn-glass min-h-13 px-7 hover:bg-ink hover:text-white"
+                >
+                  {spark.exampleCTA}
+                </Link>
+              )}
               <Link
                 href="/contact"
                 data-track="Spark spotlight: get started"
