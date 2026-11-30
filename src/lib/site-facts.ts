@@ -130,14 +130,57 @@ export const HOW_WE_WORK_STEPS = [
   },
 ] as const;
 
-/* --- Founding Client offer --- */
+/* --- Any budget ---
+   Listed prices are starting points, not a gate. Shown on the ad pages,
+   packages hub, Spark spotlight, bundle pages, Founding page, FAQ, and chat. */
+export const ANY_BUDGET_HEADLINE = "We work with any budget";
+export const ANY_BUDGET_TEXT =
+  "We work with any budget. Tell us what you can spend, and we'll work with you to get your business a new website that fits it.";
+
+/* --- The Spark: ways to pay ---
+   Paying up front is the lowest total. Spark Monthly spreads the cost over
+   a year with nothing down and bundles hosting and Steady care, then
+   continues at the Steady rate. The package page, spotlight, ad pages,
+   Founding page, FAQ, and chat assistant all read from here. */
+const usd = (value: number) => `$${value.toLocaleString("en-US")}`;
+
+export const SPARK_PRICE = 1500;
+export const SPARK_INSTALLMENTS = 3;
+export const SPARK_MONTHLY = {
+  name: "Spark Monthly",
+  monthly: 149,
+  months: 12,
+  total: 149 * 12,
+  /** Hosting and Steady care after the first 12 months. */
+  after: 99,
+} as const;
+
+/** e.g. "$0 down, $149/mo for 12 months (about $1,788 total)". */
+export const SPARK_MONTHLY_PRICE_TEXT = `$0 down, ${usd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months (about ${usd(SPARK_MONTHLY.total)} total)`;
+export const SPARK_MONTHLY_TEXT = `${SPARK_MONTHLY_PRICE_TEXT}, with hosting and Steady care included. After ${SPARK_MONTHLY.months} months it drops to ${usd(SPARK_MONTHLY.after)}/mo, and the site is yours once the ${SPARK_MONTHLY.months}th payment is made.`;
+
+/** Split-payment options when paying for a Spark site outright. */
+export function sparkSplitText(price: number = SPARK_PRICE) {
+  return `${SPARK_INSTALLMENTS} payments of ${usd(Math.round(price / SPARK_INSTALLMENTS))}, or nothing up front and 50% once you approve your homepage design, with the rest at launch`;
+}
+
+/* --- Founding Client offer ---
+   20% off The Spark and every launch bundle for a small number of first
+   clients, in exchange for a case study. Reviews are never part of the
+   deal (Google forbids incentives for reviews). */
 export const FOUNDING_SPOTS_OPEN = 3;
 export const FOUNDING_DISCOUNT_PERCENT = 20;
+export const foundingPrice = (price: number) => Math.round(price * (1 - FOUNDING_DISCOUNT_PERCENT / 100));
+export const FOUNDING_SPARK_PRICE = foundingPrice(SPARK_PRICE);
+/* Ignite's starting price, kept here rather than imported from
+   lib/packages/launch.ts to avoid an import cycle. Update both together. */
+const IGNITE_PRICE = 2500;
+export const FOUNDING_OFFER_TEXT = `The Spark for ${usd(FOUNDING_SPARK_PRICE)} instead of ${usd(SPARK_PRICE)}, or ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle (Ignite from ${usd(foundingPrice(IGNITE_PRICE))}), for our first ${FOUNDING_SPOTS_OPEN} clients this quarter, in exchange for a case study`;
 
 /* --- In-house products ---
    Case studies for products Foundry Frame built and runs itself (not client
    work). Matched against a case study's slug, title, or client name. */
-const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot"];
+const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot", "scriverly"];
 
 export function isInHouseProduct(study: {
   slug?: string | null;

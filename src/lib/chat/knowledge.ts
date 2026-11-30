@@ -14,9 +14,14 @@ import { BOOKING_URL } from "@/lib/analytics";
 import {
   BUSINESS_HOURS_LINES,
   CLIENT_PORTAL,
-  FOUNDING_DISCOUNT_PERCENT,
+  ANY_BUDGET_TEXT,
+  FOUNDING_OFFER_TEXT,
+  FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
   OPTIONAL_CALL_MINUTES,
+  SPARK_MONTHLY,
+  SPARK_MONTHLY_TEXT,
+  sparkSplitText,
 } from "@/lib/site-facts";
 
 export const SITE_KNOWLEDGE = `
@@ -45,7 +50,7 @@ Foundry Frame is a founder-led creative design agency in Lorain, Ohio, founded i
 Process (no meetings required): 1) Proposal: the client fills in a short form and gets a written proposal with scope, price, and timeline. 2) Deposit: approving the proposal and paying the deposit reserves the spot. 3) Build with written updates: progress is tracked in the client's Binx portal (${CLIENT_PORTAL.url}), and design reviews come as short recorded screen walkthroughs instead of calls. 4) Approve and launch: the client signs off in the portal and the site goes live. Nothing moves forward without the client's sign-off. Anyone who prefers to talk can book an optional ${OPTIONAL_CALL_MINUTES}-minute call, but it's never required.
 
 ## Website Packages (/packages/website)
-1. The Spark, starting at $1,500. For new businesses, freelancers, consultants, local service providers. Up to 5 custom pages, mobile-responsive, contact form with email notifications, Google Maps, on-page SEO foundations, basic Google Analytics, 2 revision rounds, 30-day post-launch support.
+1. The Spark, starting at $1,500. For new businesses, freelancers, consultants, local service providers. Up to 5 custom pages, mobile-responsive, contact form with email notifications, Google Maps, on-page SEO foundations, basic Google Analytics, 2 revision rounds, 30-day post-launch support. Ways to pay: $1,500 up front is the lowest total, and can be split into ${sparkSplitText()}. Or ${SPARK_MONTHLY.name}: ${SPARK_MONTHLY_TEXT}
 2. The Blueprint, starting at $2,500 (most popular). For established small businesses and growing brands. Up to 10 custom pages, custom design system, CMS so you can edit your own content, blog or resources section, advanced on-page SEO and speed optimization, GA4 with conversion tracking, recorded CMS training, 3 revision rounds.
 3. The Architect, starting at $3,500. For growth-stage companies and e-commerce brands. Up to 20 pages plus a library of reusable custom page sections, e-commerce on the client's choice of platform (our custom e-commerce solution, which we recommend so the store, site, and integrations all stay together in one system, or a headless Shopify or WordPress storefront), CRM integration (HubSpot, Salesforce), email platform connection (Mailchimp, Klaviyo), custom animations, Core Web Vitals work targeting 90+ Lighthouse, technical SEO audit and content strategy brief, 4 revision rounds with a project manager, 3-month post-launch check-in.
 4. The Monument, custom pricing. Enterprise engagement: no page limits, multi-language and multi-location, custom API integrations (ERP, CRM, POS, booking), WCAG 2.1 AA accessibility, dedicated project manager and lead developer, unlimited revisions within scope, 6-month priority support retainer. Scoped in a discovery session.
@@ -78,7 +83,8 @@ Every plan covers WordPress core, plugin and theme updates on WordPress sites, a
 - Timelines: brand identity usually takes 4 to 8 weeks, a custom website 4 to 12 weeks (The Spark 4 to 6), a full brand plus web package 8 to 16 weeks. An exact timeline comes in the written proposal.
 - Revisions: The Spark 2 rounds, The Blueprint 3, The Architect 4, The Monument unlimited within scope. Extra rounds can be added for a fee.
 - Pricing: every listed price is a starting point. The exact number comes after a free, no-obligation call.
-- Payments: typically 50% upfront and 50% on completion; larger projects can use milestone payments. Bank transfer, credit card, and check are accepted.
+- Payments: The Spark has its own options (split payments or ${SPARK_MONTHLY.name}, see above). Other projects are typically 50% upfront and 50% on completion; larger projects can use milestone payments. Bank transfer, credit card, and check are accepted.
+- Budget: ${ANY_BUDGET_TEXT} Say this whenever someone worries about cost or says a price is too high.
 - Retainers: monthly retainers are available for ongoing social media, content, and marketing support, usually at better rates than project pricing.
 - Ownership: after full payment the client owns all final deliverables, including logos, designs, and code. Foundry Frame may show the work in its portfolio unless agreed otherwise.
 - Support after launch: every website package includes a post-launch support window (30 days on The Spark, up to a 6-month retainer on The Monument), then Maintenance Plans or as-needed work.
@@ -88,10 +94,10 @@ Every plan covers WordPress core, plugin and theme updates on WordPress sites, a
 
 ## Founding Client offer (/founding)
 Foundry Frame is new (founded 2026) and is taking its first clients: ${FOUNDING_SPOTS_OPEN} Founding Client spots this quarter.
-- ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle (for example Ignite $2,500 becomes $2,000, Velocity $3,500 becomes $2,800; on Apex the discount comes off the scoped quote).
-- Design-approval guarantee: if they don't love the homepage design after two revision rounds, they can walk away and owe only the deposit.
-- Payment in 2 to 4 installments.
-- In return: a written and short video testimonial, permission for a full case study with before-and-after numbers, and their logo on the Foundry Frame site.
+- The offer: ${FOUNDING_OFFER_TEXT}. Bundle examples: Ignite $2,500 becomes $2,000, Velocity $3,500 becomes $2,800, Ascend $4,750 becomes $3,800; on Apex the discount comes off the scoped quote. The Blueprint, Architect, and Monument on their own are at regular prices.
+- Design-approval guarantee: if they don't love the homepage design after two revision rounds, they can walk away and owe nothing more than they've already paid.
+- Payment: the $${FOUNDING_SPARK_PRICE.toLocaleString("en-US")} can be paid in ${sparkSplitText(FOUNDING_SPARK_PRICE)}. Launch bundles can be split into 2 to 4 payments.
+- In return: a case study (permission to show the new site, their logo, and before-and-after numbers, plus a few written answers about the project).
 - Reviews are never part of the deal. After launch Foundry Frame asks every client, founding or not, for an honest Google review, with nothing offered in exchange.
 Apply with the short form at /founding.
 

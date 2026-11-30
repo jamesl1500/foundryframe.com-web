@@ -7,16 +7,18 @@ import {
   FOUNDATIONS,
   MAINTENANCE_PLANS,
   MARKETING_PLANS,
+  PAYMENT_PLANS,
   addonUnavailableReason,
   formatLineAmount,
   formatUsd,
+  paymentPlanAvailable,
   priceQuote,
   type MonthlyOption,
   type PackageSelection,
   type PricedQuote,
 } from "@/lib/package-builder/catalog";
 import type { QuoteSheet } from "@/lib/package-builder/quote-sheet";
-import { OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
+import { ANY_BUDGET_TEXT, OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -233,7 +235,7 @@ function QuoteSummary({ quote, children }: { quote: PricedQuote; children?: Reac
         <p className="text-muted">
           Estimated timeline: <span className="text-ink">{quote.timeline}</span>
         </p>
-        <p className="text-muted mt-1">Kickoff within a week of your deposit.</p>
+        <p className="text-muted mt-1">Kickoff within a week of your go-ahead.</p>
         {quote.notes.map((note) => (
           <p key={note} className="text-xs text-muted mt-3">
             {note}
@@ -258,6 +260,7 @@ export default function PackageBuilder() {
     maintenanceId: "steady",
     marketingId: null,
     addons: {},
+    paymentPlan: "standard",
   });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -284,7 +287,13 @@ export default function PackageBuilder() {
       <OptionCard
         key={option.id}
         selected={selection.foundationId === option.id}
-        onClick={() => update({ foundationId: option.id })}
+        onClick={() =>
+          update({
+            foundationId: option.id,
+            // Split and monthly options are Spark-only; reset when leaving it.
+            ...(paymentPlanAvailable(selection.paymentPlan ?? "standard", option.id) ? {} : { paymentPlan: "standard" }),
+          })
+        }
         title={option.name}
         price={option.price === null ? "Custom" : option.price === 0 ? "$0" : `${formatUsd(option.price)}+`}
         summary={option.summary}
@@ -310,7 +319,7 @@ export default function PackageBuilder() {
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.error || "Something went wrong.");
 
-      trackConversion("package_builder", { value: quote.oneTimeTotal, eventId: conversionId });
+      trackConversion("package_builder", { value: quote.committedTotal, eventId: conversionId });
       setSubmittedQuote(json?.quote ?? quote);
       setSheet(json?.sheet ?? null);
       setEmailed(Boolean(json?.customerEmailSent));
@@ -380,6 +389,24 @@ export default function PackageBuilder() {
         >
           <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3">Websites</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">{websites.map(foundationCard)}</div>
+          {selection.foundationId === "spark" && (
+            <div className="mb-8 rounded-card border-[1.5px] border-ink bg-molten-soft p-5">
+              <p className="text-xs uppercase tracking-[0.3em] text-ink mb-1">How do you want to pay for The Spark?</p>
+              <p className="text-sm text-body mb-4">{ANY_BUDGET_TEXT}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {PAYMENT_PLANS.map((plan) => (
+                  <OptionCard
+                    key={plan.id}
+                    selected={(selection.paymentPlan ?? "standard") === plan.id}
+                    onClick={() => update({ paymentPlan: plan.id })}
+                    title={plan.name}
+                    price={plan.price}
+                    summary={plan.summary}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
           <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3">Launch bundles</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">{bundles.map(foundationCard)}</div>
           {noWebsite && <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{foundationCard(noWebsite)}</div>}

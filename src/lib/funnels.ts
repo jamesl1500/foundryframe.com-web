@@ -13,7 +13,12 @@
  * @copyright 2026 Foundry Frame. All rights reserved.
  */
 
-import { FOUNDING_DISCOUNT_PERCENT, FOUNDING_SPOTS_OPEN } from "@/lib/site-facts";
+import {
+  FOUNDING_OFFER_TEXT,
+  SPARK_MONTHLY,
+  SPARK_PRICE,
+  sparkSplitText,
+} from "@/lib/site-facts";
 
 export { AD_PAGE_PREFIX } from "@/lib/ad-pages";
 
@@ -29,8 +34,7 @@ export type Funnel = {
   problems: ReadonlyArray<{ title: string; body: string }>;
   /** What they get, as short lines. */
   includes: readonly string[];
-  price: { label: string; amount: string; note: string };
-  /** Optional time-limited offer shown under the price. */
+  /** Optional time-limited offer shown under the price options. */
   offer?: string;
   steps: ReadonlyArray<{ title: string; body: string }>;
   faqs: ReadonlyArray<{ question: string; answer: string }>;
@@ -44,10 +48,37 @@ export type Funnel = {
   };
 };
 
-const IGNITE_PRICE = 2500;
 const formatUsd = (value: number) => `$${value.toLocaleString("en-US")}`;
 
-const FOUNDING_OFFER = `Founding Client offer: ${FOUNDING_SPOTS_OPEN} spots this quarter at ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle. Ignite drops from ${formatUsd(IGNITE_PRICE)} to ${formatUsd(Math.round(IGNITE_PRICE * (1 - FOUNDING_DISCOUNT_PERCENT / 100)))}.`;
+/* --- What ad visitors see for price ---
+   Kept to three choices on purpose. Everything else (bigger builds,
+   bundles, care and marketing plans) goes through the package builder. */
+export type AdPlan = { name: string; amount: string; detail: string };
+
+export const AD_PLANS: readonly AdPlan[] = [
+  {
+    name: "The Spark",
+    amount: formatUsd(SPARK_PRICE),
+    detail: `Up to 5 custom pages, paid up front: the lowest total. Pay in ${sparkSplitText()}.`,
+  },
+  {
+    name: SPARK_MONTHLY.name,
+    amount: `$0 down, ${formatUsd(SPARK_MONTHLY.monthly)}/mo`,
+    detail: `The Spark over ${SPARK_MONTHLY.months} months (about ${formatUsd(SPARK_MONTHLY.total)} total), with hosting and Steady care included. Then ${formatUsd(SPARK_MONTHLY.after)}/mo.`,
+  },
+  {
+    name: "The Blueprint",
+    amount: "$2,500",
+    detail: "Up to 10 custom pages, a CMS so you can edit your own site, and a blog.",
+  },
+];
+
+const FOUNDING_OFFER = `Founding Client offer: ${FOUNDING_OFFER_TEXT}.`;
+
+const COST_ANSWER = `The Spark is ${formatUsd(SPARK_PRICE)} up front, or ${SPARK_MONTHLY.name} is $0 down and ${formatUsd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months with hosting and care included. The Blueprint starts at $2,500. For anything bigger, build your package for an instant quote. And we work with any budget: tell us what you can spend and we'll work with you to get your business a new website. You get a firm price before any work starts.`;
+
+const EDIT_ANSWER =
+  "On The Blueprint, yes: it includes a CMS and a recorded walkthrough, so changing hours, prices or photos takes a few minutes. On The Spark, send us the change and we make it for you.";
 
 /* --- City ad pages ---
    One per service-area city, for local Google Search and Meta ads. The
@@ -83,11 +114,6 @@ function cityFunnel(input: CityFunnelInput): Funnel {
       "Contact or quote form, click-to-call and links to your social pages",
       "Designed and coded by James, the founder, start to finish",
     ],
-    price: {
-      label: "Custom websites start at",
-      amount: "$1,500",
-      note: "The Spark package. Need a logo and social profiles set up too? The Ignite launch bundle covers all of it.",
-    },
     offer: FOUNDING_OFFER,
     steps: [
       { title: "Send your link", body: "Your current website, Facebook or Instagram page. It takes about 30 seconds." },
@@ -98,7 +124,7 @@ function cityFunnel(input: CityFunnelInput): Funnel {
       { question: `Do you work with ${city} businesses in person?`, answer: input.meeting },
       {
         question: "How much does it cost?",
-        answer: "Custom websites start at $1,500, and the Ignite bundle with a logo and social setup starts at $2,500. You get a firm price before any work starts.",
+        answer: COST_ANSWER,
       },
       {
         question: "I already have a website. Can you help?",
@@ -106,7 +132,7 @@ function cityFunnel(input: CityFunnelInput): Funnel {
       },
       {
         question: "Can I update the site myself?",
-        answer: "Yes. Sites come with a simple editor and a recorded walkthrough, so changing hours, prices or photos takes a few minutes.",
+        answer: EDIT_ANSWER,
       },
     ],
     form: {
@@ -150,11 +176,6 @@ export const funnels: readonly Funnel[] = [
       "Search basics set up: titles, descriptions and Google Analytics",
       "Designed and coded by James, the founder, start to finish",
     ],
-    price: {
-      label: "Custom websites start at",
-      amount: "$1,500",
-      note: "The Spark package. Need a logo and social profiles set up too? The Ignite launch bundle covers all of it.",
-    },
     offer: FOUNDING_OFFER,
     steps: [
       { title: "Send your link", body: "Tell us where your business lives online now. It takes about 30 seconds." },
@@ -168,7 +189,7 @@ export const funnels: readonly Funnel[] = [
       },
       {
         question: "How much does it cost?",
-        answer: "Custom websites start at $1,500, and the Ignite bundle with a logo and social setup starts at $2,500. You get a firm price before any work starts.",
+        answer: COST_ANSWER,
       },
       {
         question: "How long does it take?",

@@ -291,7 +291,7 @@ export async function POST(request: Request) {
 
     await sendMetaLead(request, body, {
       contentName: "package_builder",
-      value: quote.oneTimeTotal,
+      value: quote.committedTotal,
       email: contact.email,
       name: contact.name,
     });

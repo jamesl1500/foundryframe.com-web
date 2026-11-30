@@ -17,6 +17,7 @@ import Photo from "@/components/media/Photo";
 import SpinBadge from "@/components/motion/SpinBadge";
 import { PRINT_SHOP, PRINT_SHOP_INCLUDED_TEXT } from "@/lib/packages/print-shop";
 import { getWebsitePackage } from "@/lib/packages/website";
+import { ANY_BUDGET_TEXT, SPARK_MONTHLY } from "@/lib/site-facts";
 
 const pages = ["Home", "About", "Services", "Contact", "+1 your pick"];
 
@@ -48,6 +49,12 @@ export default function SparkSpotlight({
               {spark.headline}, {spark.pricePrefix?.toLowerCase()}{" "}
               <span className="font-bold">{spark.price}</span>.
             </p>
+            <p className="mt-2 text-ink font-heading">
+              Or <span className="font-bold">{SPARK_MONTHLY.name}</span>: $0 down, $
+              {SPARK_MONTHLY.monthly}/mo for {SPARK_MONTHLY.months} months, with hosting and care
+              included.
+            </p>
+            <p className="mt-2 text-ink/80">{ANY_BUDGET_TEXT}</p>
             <p className="mt-4 max-w-xl text-ink/80 leading-relaxed">
               {spark.intro}
             </p>
