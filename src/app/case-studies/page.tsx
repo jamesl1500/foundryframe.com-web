@@ -181,8 +181,8 @@ export default async function CaseStudiesPage() {
             <p className="text-body text-sm leading-relaxed mb-10 max-w-lg">
               We&apos;re taking {FOUNDING_SPOTS_OPEN} Founding Clients this
               quarter: The Spark for $
-              {FOUNDING_SPARK_PRICE.toLocaleString("en-US")} ({FOUNDING_DISCOUNT_PERCENT}% off)
-              in exchange for a case study. Tell us what you&apos;re building
+              {FOUNDING_SPARK_PRICE.toLocaleString("en-US")} or {FOUNDING_DISCOUNT_PERCENT}% off
+              any launch bundle, in exchange for a case study. Tell us what you&apos;re building
               and we&apos;ll map out the right scope and next steps.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">

@@ -165,18 +165,22 @@ export function sparkSplitText(price: number = SPARK_PRICE) {
 }
 
 /* --- Founding Client offer ---
-   The Spark at 20% off for a small number of first clients, in exchange
-   for a case study. Reviews are never part of the deal (Google forbids
-   incentives for reviews). */
+   20% off The Spark and every launch bundle for a small number of first
+   clients, in exchange for a case study. Reviews are never part of the
+   deal (Google forbids incentives for reviews). */
 export const FOUNDING_SPOTS_OPEN = 3;
 export const FOUNDING_DISCOUNT_PERCENT = 20;
-export const FOUNDING_SPARK_PRICE = Math.round(SPARK_PRICE * (1 - FOUNDING_DISCOUNT_PERCENT / 100));
-export const FOUNDING_OFFER_TEXT = `The Spark for ${usd(FOUNDING_SPARK_PRICE)} instead of ${usd(SPARK_PRICE)} (${FOUNDING_DISCOUNT_PERCENT}% off) for our first ${FOUNDING_SPOTS_OPEN} clients this quarter, in exchange for a case study`;
+export const foundingPrice = (price: number) => Math.round(price * (1 - FOUNDING_DISCOUNT_PERCENT / 100));
+export const FOUNDING_SPARK_PRICE = foundingPrice(SPARK_PRICE);
+/* Ignite's starting price, kept here rather than imported from
+   lib/packages/launch.ts to avoid an import cycle. Update both together. */
+const IGNITE_PRICE = 2500;
+export const FOUNDING_OFFER_TEXT = `The Spark for ${usd(FOUNDING_SPARK_PRICE)} instead of ${usd(SPARK_PRICE)}, or ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle (Ignite from ${usd(foundingPrice(IGNITE_PRICE))}), for our first ${FOUNDING_SPOTS_OPEN} clients this quarter, in exchange for a case study`;
 
 /* --- In-house products ---
    Case studies for products Foundry Frame built and runs itself (not client
    work). Matched against a case study's slug, title, or client name. */
-const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot"];
+const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot", "scriverly"];
 
 export function isInHouseProduct(study: {
   slug?: string | null;

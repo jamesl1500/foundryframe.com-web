@@ -148,12 +148,61 @@ describe("parseSelection", () => {
         marketingId: "made-up",
         addons: { extra_pages: "4", seo_audit: 7, hacked: 99, print_shop: -2 },
       })
-    ).toEqual({ foundationId: "spark", maintenanceId: "steady", marketingId: null, addons: { extra_pages: 4, seo_audit: 1 } });
+    ).toEqual({
+      foundationId: "spark",
+      maintenanceId: "steady",
+      marketingId: null,
+      addons: { extra_pages: 4, seo_audit: 1 },
+      paymentPlan: "standard",
+    });
+  });
+
+  it("keeps a known payment plan and drops an unknown one", () => {
+    expect(parseSelection({ foundationId: "spark", paymentPlan: "spark_monthly" })?.paymentPlan).toBe("spark_monthly");
+    expect(parseSelection({ foundationId: "spark", paymentPlan: "free" })?.paymentPlan).toBe("standard");
   });
 
   it("isn't fooled by prototype keys", () => {
     const parsed = parseSelection(JSON.parse('{"foundationId":"spark","addons":{"__proto__":{"seo_audit":1}}}'));
     expect(parsed?.addons).toEqual({});
+  });
+});
+
+describe("payment plans", () => {
+  it("bills Spark Monthly as $149/mo with nothing one-time", () => {
+    const quote = priceQuote(select({ paymentPlan: "spark_monthly" }));
+    expect(quote.paymentPlan).toBe("spark_monthly");
+    expect(quote.oneTimeTotal).toBe(0);
+    expect(quote.monthlyTotal).toBe(149);
+    expect(quote.hasFloorPrices).toBe(false);
+    expect(quote.committedTotal).toBe(1788);
+  });
+
+  it("doesn't charge Steady twice on Spark Monthly, and charges only the upgrade for Active", () => {
+    const steady = priceQuote(select({ paymentPlan: "spark_monthly", maintenanceId: "steady" }));
+    expect(steady.monthlyTotal).toBe(149);
+    expect(steady.notes.join(" ")).toMatch(/Steady care is already included/);
+
+    const active = priceQuote(select({ paymentPlan: "spark_monthly", maintenanceId: "active" }));
+    expect(active.monthlyTotal).toBe(149 + 249 - 99);
+  });
+
+  it("keeps one-time add-ons one-time on Spark Monthly", () => {
+    const quote = priceQuote(select({ paymentPlan: "spark_monthly", addons: { seo_audit: 1 } }));
+    expect(quote.oneTimeTotal).toBe(800);
+    expect(quote.committedTotal).toBe(800 + 1788);
+  });
+
+  it("describes the split and after-design schedules", () => {
+    expect(priceQuote(select({ paymentPlan: "split" })).notes.join(" ")).toMatch(/3 payments: about \$500 each/);
+    expect(priceQuote(select({ paymentPlan: "after_design" })).notes.join(" ")).toMatch(/nothing up front, about \$750/);
+  });
+
+  it("falls back to standard payment away from The Spark", () => {
+    const quote = priceQuote(select({ foundationId: "blueprint", paymentPlan: "spark_monthly" }));
+    expect(quote.paymentPlan).toBe("standard");
+    expect(quote.oneTimeTotal).toBe(2500);
+    expect(quote.monthlyTotal).toBe(0);
   });
 });
 
