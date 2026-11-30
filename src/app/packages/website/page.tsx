@@ -17,6 +17,7 @@ import { PRINT_SHOP } from "@/lib/packages/print-shop";
 import { websitePackages as packages } from "@/lib/packages/website";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import { absoluteUrl, breadcrumbList } from "@/lib/seo/schema";
+import { SPARK_MONTHLY } from "@/lib/site-facts";
 
 export const metadata: Metadata = {
   title: "Custom Website Packages from $1,500",
@@ -215,6 +216,10 @@ export default function WebsitePackagesPage() {
                 <span className="text-xs uppercase tracking-widest text-ink/75 block">{packages[0].pricePrefix}</span>
               )}
               <div className="text-6xl font-heading font-bold tracking-[-0.04em] text-ink mb-2">{packages[0].price}</div>
+              <p className="text-sm text-ink mb-3">
+                or <span className="font-bold">{SPARK_MONTHLY.name}</span>: $0 down, ${SPARK_MONTHLY.monthly}/mo for{" "}
+                {SPARK_MONTHLY.months} months, hosting and care included
+              </p>
               <p className="text-xs italic text-ink/75 mb-4">&ldquo;{packages[0].tagline}&rdquo;</p>
               <p className="text-sm text-ink/85 leading-relaxed mb-4">{packages[0].description}</p>
               <p className="text-xs text-ink/75 uppercase tracking-widest mb-8">

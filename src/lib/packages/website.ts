@@ -12,6 +12,15 @@
  * @copyright 2026 Foundry Frame. All rights reserved.
  */
 
+import {
+  SPARK_MONTHLY,
+  SPARK_MONTHLY_TEXT,
+  SPARK_PRICE,
+  sparkSplitText,
+} from "@/lib/site-facts";
+
+const formatUsd = (value: number) => `$${value.toLocaleString("en-US")}`;
+
 type Feature = {
   /** Shown as a bullet on the /packages/website overview card. */
   label: string;
@@ -161,9 +170,9 @@ export const websitePackages: WebsitePackage[] = [
           "Tell us about your business in a short form. You get a written proposal with the scope, price, and timeline, and an honest note if The Spark isn't the right fit. No call needed.",
       },
       {
-        step: "Deposit & questionnaire",
+        step: "Kickoff & questionnaire",
         description:
-          "Once the deposit is in, you get your Binx client portal and a short questionnaire about your brand, services, and goals. We map your five pages and outline what goes on each one.",
+          "Pick how you want to pay (up front, split, or Spark Monthly), and you get your Binx client portal and a short questionnaire about your brand, services, and goals. We map your five pages and outline what goes on each one.",
       },
       {
         step: "Design",
@@ -195,15 +204,18 @@ export const websitePackages: WebsitePackage[] = [
           "The Spark doesn't include a CMS. It's built for businesses whose pages don't change every week. If you want to edit pages and publish blog posts yourself, The Blueprint includes a CMS.",
       },
       {
-        title: "Simple payments",
-        description:
-          "Typically 50% to start and 50% at launch. We accept bank transfer, credit card, and check.",
+        title: "Split the payment",
+        description: `Pay ${formatUsd(SPARK_PRICE)} in ${sparkSplitText()}. We accept bank transfer, credit card, and check.`,
+      },
+      {
+        title: SPARK_MONTHLY.name,
+        description: `Rather not pay up front? ${SPARK_MONTHLY_TEXT} Paying ${formatUsd(SPARK_PRICE)} up front is the lower total.`,
       },
       ownership,
       {
         title: "After the first 30 days",
         description:
-          "A Maintenance Plan from $99/mo keeps your site updated, monitored, and backed up, or you can bring us in as needed.",
+          "A Maintenance Plan from $99/mo keeps your site updated, monitored, and backed up, or you can bring us in as needed. Spark Monthly already includes this for the first year.",
       },
       {
         title: "New: add Print Shop for $150",
@@ -241,6 +253,10 @@ export const websitePackages: WebsitePackage[] = [
       {
         q: "Is $1,500 the final price?",
         a: "$1,500 is the starting price for the scope on this page. You'll get an exact number in a free, no-obligation written proposal.",
+      },
+      {
+        q: "Can I pay monthly?",
+        a: `Yes, with ${SPARK_MONTHLY.name}: ${SPARK_MONTHLY_TEXT} Prefer to pay outright? Split ${formatUsd(SPARK_PRICE)} into ${sparkSplitText()}.`,
       },
       {
         q: "What happens after the 30-day support window?",

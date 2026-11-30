@@ -102,7 +102,7 @@ const faqCategories = [
     questions: [
       {
         q: "How much do your services cost?",
-        a: "Website packages start at $1,500 (The Spark), $2,500 (The Blueprint), and $3,500 (The Architect), with The Monument scoped as a custom enterprise engagement. E-commerce can be added to The Spark or The Blueprint for an extra $1,000. We also offer Launch Bundles starting at $2,500, monthly Maintenance Plans from $99/mo, and Marketing Packages from $500/mo. Print Shop (business cards, postcards, envelopes, and brochures) is included with every launch bundle and can be added to any other package for $150. Every price is a starting point — you'll get an exact number after a free, no-obligation call. Visit our Packages page for details.",
+        a: "Website packages start at $1,500 (The Spark, or $0 down and $149/mo with Spark Monthly), $2,500 (The Blueprint), and $3,500 (The Architect), with The Monument scoped as a custom enterprise engagement. E-commerce can be added to The Spark or The Blueprint for an extra $1,000. We also offer Launch Bundles starting at $2,500, monthly Maintenance Plans from $99/mo, and Marketing Packages from $500/mo. Print Shop (business cards, postcards, envelopes, and brochures) is included with every launch bundle and can be added to any other package for $150. Every price is a starting point — you'll get an exact number after a free, no-obligation call. Visit our Packages page for details.",
       },
       {
         q: "Do you offer printing, like business cards and brochures?",
@@ -110,7 +110,7 @@ const faqCategories = [
       },
       {
         q: "Do you offer payment plans?",
-        a: "Yes. We typically structure payments as 50% upfront to begin the project and 50% on completion. For larger projects, we can arrange milestone-based payment schedules. We accept bank transfers, credit cards, and checks.",
+        a: "Yes. The Spark ($1,500) can be paid in 3 payments of $500, or with nothing up front and 50% once you approve your homepage design, with the rest at launch. Spark Monthly is $0 down and $149/mo for 12 months (about $1,788 total) with hosting and Steady care included, then $99/mo. Other projects are typically 50% upfront and 50% on completion, with milestone payments available on larger builds. We work with any budget: tell us what you can spend and we'll work with you to get your business a new website. We accept bank transfers, credit cards, and checks.",
       },
       {
         q: "Do you offer retainer agreements?",

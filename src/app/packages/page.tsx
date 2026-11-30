@@ -22,7 +22,7 @@ import {
   getPublishedPackages,
   type PublishedPackage,
 } from "@/lib/cms/public-data";
-import { PROPOSAL_CTA_LABEL, PROPOSAL_HREF } from "@/lib/site-facts";
+import { ANY_BUDGET_TEXT, PROPOSAL_CTA_LABEL, PROPOSAL_HREF } from "@/lib/site-facts";
 
 /* Reads from the Supabase CMS. Admin saves refresh this page right away
    (see lib/cms/revalidate.ts); this is the fallback for other edits. */
@@ -31,7 +31,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Web Design Packages & Pricing",
   description:
-    "Websites from $1,500, launch bundles from $2,500 with Print Shop included, maintenance from $99/mo, marketing from $500/mo, and Print Shop for $150 on any other package.",
+    "Websites from $1,500 or $0 down and $149/mo, launch bundles from $2,500 with Print Shop included, maintenance from $99/mo, marketing from $500/mo, and Print Shop for $150 on any other package.",
   alternates: {
     canonical: "/packages",
   },
@@ -204,13 +204,14 @@ export default async function PackagesPage() {
           <p>
             Four categories. Every scope. One team. Every price below is a
             starting point — you&apos;ll get the exact number in a written proposal,
-            with no obligation to move forward.
+            with no obligation to move forward.{" "}
+            <strong className="text-ink">{ANY_BUDGET_TEXT}</strong>
           </p>
         }
         actions={
           <>
             <Link href="/packages/website/spark" className="btn btn-molten min-h-13 px-7">
-              The Spark &middot; from $1,500 &rarr;
+              The Spark &middot; $1,500 or $149/mo &rarr;
             </Link>
             <Link
               href="/packages/builder"

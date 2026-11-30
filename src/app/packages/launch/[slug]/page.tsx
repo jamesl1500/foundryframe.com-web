@@ -3,7 +3,7 @@
  * =======================================
  * One page per launch bundle (/packages/launch/ignite, /velocity,
  * /ascend, /apex): what's in the bundle, how the project runs, the
- * Founding Client price, and a CTA. Content lives in
+ * price, and a CTA. Content lives in
  * src/lib/packages/launch.ts.
  *
  * @author James Latten
@@ -20,8 +20,7 @@ import { getWebsitePackage } from "@/lib/packages/website";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import { AREA_SERVED, ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
 import {
-  FOUNDING_DISCOUNT_PERCENT,
-  FOUNDING_SPOTS_OPEN,
+  ANY_BUDGET_TEXT,
   OPTIONAL_CALL_LABEL,
   PROPOSAL_HREF,
 } from "@/lib/site-facts";
@@ -72,9 +71,6 @@ export async function generateMetadata({
   };
 }
 
-function formatUsd(value: number) {
-  return `$${value.toLocaleString("en-US")}`;
-}
 
 export default async function LaunchBundlePage({
   params,
@@ -89,10 +85,6 @@ export default async function LaunchBundlePage({
   const website = getWebsitePackage(bundle.websiteSlug);
   const upgrade = bundle.upgrade ? getLaunchBundle(bundle.upgrade.slug) : undefined;
   const priceLabel = bundle.pricePrefix ? `${bundle.pricePrefix} ${bundle.price}` : bundle.price;
-  const foundingPrice =
-    bundle.priceValue === null
-      ? null
-      : Math.round(bundle.priceValue * (1 - FOUNDING_DISCOUNT_PERCENT / 100));
   const groups = groupOrder
     .map((group) => ({ group, items: bundle.items.filter((item) => item.group === group) }))
     .filter(({ items }) => items.length > 0);
@@ -181,20 +173,9 @@ export default async function LaunchBundlePage({
               >
                 {OPTIONAL_CALL_LABEL}
               </a>
-              {FOUNDING_SPOTS_OPEN > 0 && (
-                <Link
-                  href="/founding"
-                  className="glass-accent rounded-bubble block mt-5 p-4 text-sm text-ink-soft hover:bg-accent/20 transition-colors"
-                >
-                  <span className="block font-semibold text-accent-deep">
-                    {foundingPrice === null
-                      ? `Founding Clients: ${FOUNDING_DISCOUNT_PERCENT}% off your quote`
-                      : `Founding Client price: ${formatUsd(foundingPrice)}`}
-                  </span>
-                  {FOUNDING_DISCOUNT_PERCENT}% off for our first {FOUNDING_SPOTS_OPEN} clients this
-                  quarter. See how it works &rarr;
-                </Link>
-              )}
+              <p className="glass-accent rounded-bubble mt-5 p-4 text-sm text-ink-soft">
+                {ANY_BUDGET_TEXT}
+              </p>
             </div>
           </div>
         </div>

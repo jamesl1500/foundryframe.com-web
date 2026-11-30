@@ -2,8 +2,8 @@
  * Founding Clients - Foundry Frame
  * ==================================
  * Landing page for the Founding Client offer: a small number of first
- * clients who get 20% off a launch bundle (plus a design-approval guarantee) in
- * exchange for testimonials and a case study. Short application form.
+ * clients who get The Spark at 20% off (plus a design-approval guarantee) in
+ * exchange for a case study. Short application form.
  *
  * Reviews are deliberately NOT part of the deal: Google's policy forbids
  * offering discounts or other incentives for reviews, and doing so puts the
@@ -20,18 +20,25 @@ import { breadcrumbList } from "@/lib/seo/schema";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import FoundingForm from "@/components/FoundingForm";
-import { launchBundles } from "@/lib/packages/launch";
 import { BOOKING_URL } from "@/lib/analytics";
 import {
+  ANY_BUDGET_TEXT,
+  BUILDER_CTA_LABEL,
+  BUILDER_HREF,
   CLIENT_PORTAL,
   FOUNDING_DISCOUNT_PERCENT,
+  FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
   OPTIONAL_CALL_LABEL,
   OPTIONAL_CALL_MINUTES,
+  SPARK_PRICE,
+  sparkSplitText,
 } from "@/lib/site-facts";
 
+const formatUsd = (value: number) => `$${value.toLocaleString("en-US")}`;
+
 const pageTitle = "Founding Client Program for Ohio Businesses";
-const pageDescription = `Foundry Frame is taking its first ${FOUNDING_SPOTS_OPEN} clients this quarter: ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle, built by the founder, with a design-approval guarantee.`;
+const pageDescription = `Foundry Frame is taking its first ${FOUNDING_SPOTS_OPEN} clients this quarter: The Spark website for ${formatUsd(FOUNDING_SPARK_PRICE)} (${FOUNDING_DISCOUNT_PERCENT}% off), built by the founder, with a design-approval guarantee.`;
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -57,21 +64,18 @@ export const metadata: Metadata = {
   },
 };
 
-
-const formatUsd = (value: number) => `$${value.toLocaleString("en-US")}`;
-
 const benefits = [
   {
-    title: `${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle`,
-    body: "Founding pricing on every launch bundle: a custom website, brand identity, and months of maintenance in one package.",
+    title: `The Spark for ${formatUsd(FOUNDING_SPARK_PRICE)}`,
+    body: `A custom, hand-coded website of up to 5 pages, normally ${formatUsd(SPARK_PRICE)}. That's ${FOUNDING_DISCOUNT_PERCENT}% off for our first ${FOUNDING_SPOTS_OPEN} clients this quarter.`,
   },
   {
     title: "Design-approval guarantee",
-    body: "If you don't love your homepage design after two revision rounds, you walk away and owe only the deposit.",
+    body: "If you don't love your homepage design after two revision rounds, you walk away and owe nothing more than you've already paid.",
   },
   {
-    title: "Pay in installments",
-    body: "Split your project into 2 to 4 payments instead of paying it all up front.",
+    title: "Split the payment",
+    body: `Pay ${formatUsd(FOUNDING_SPARK_PRICE)} in ${sparkSplitText(FOUNDING_SPARK_PRICE)}.`,
   },
   {
     title: "Built by the founder",
@@ -80,9 +84,8 @@ const benefits = [
 ] as const;
 
 const asks = [
-  "A written testimonial and a short video testimonial",
-  "Permission for a full case study with before-and-after numbers",
-  "Your logo on our site",
+  "A case study: permission to show your new site, your logo, and before-and-after numbers on our site",
+  "A few written answers about the project for that case study",
 ] as const;
 
 const steps = [
@@ -93,7 +96,7 @@ const steps = [
   },
   {
     title: "Build",
-    body: `Pay the deposit and we start. You follow progress in your ${CLIENT_PORTAL.name} client portal, with recorded walkthroughs instead of meetings.`,
+    body: `Choose how to pay and we start. You follow progress in your ${CLIENT_PORTAL.name} client portal, with recorded walkthroughs instead of meetings.`,
   },
 ] as const;
 
@@ -115,8 +118,9 @@ export default function FoundingPage() {
           <>
             <p>
               Foundry Frame is a new, founder-led studio in Lorain, Ohio, and we&apos;re taking our first
-              clients. {FOUNDING_SPOTS_OPEN} small businesses this quarter get {FOUNDING_DISCOUNT_PERCENT}% off any
-              launch bundle. In return, you help us show the next client what we can do.
+              clients. {FOUNDING_SPOTS_OPEN} small businesses this quarter get The Spark for{" "}
+              {formatUsd(FOUNDING_SPARK_PRICE)} instead of {formatUsd(SPARK_PRICE)}. In return, you let us write up
+              your project as a case study.
             </p>
           </>
         }
@@ -155,41 +159,24 @@ export default function FoundingPage() {
 
           <div className="mt-20">
             <p className="eyebrow mb-6">Founding pricing</p>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {launchBundles.map((bundle) => (
-                <Link
-                  key={bundle.slug}
-                  href={`/packages/launch/${bundle.slug}`}
-                  className="glass-card rounded-card p-6 lg:p-8"
-                >
-                  <p className="text-ink font-heading font-bold text-xl mb-3">{bundle.name}</p>
-                  {bundle.priceValue === null ? (
-                    <>
-                      <p className="text-muted text-sm">{bundle.price}</p>
-                      <p className="text-accent-ink text-3xl font-heading font-bold">
-                        {FOUNDING_DISCOUNT_PERCENT}% off
-                      </p>
-                      <p className="text-muted text-xs uppercase tracking-widest mt-2">Your scoped quote</p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-muted text-sm line-through">{formatUsd(bundle.priceValue)}</p>
-                      <p className="text-accent-ink text-3xl font-heading font-bold">
-                        {formatUsd(Math.round(bundle.priceValue * (1 - FOUNDING_DISCOUNT_PERCENT / 100)))}
-                      </p>
-                      <p className="text-muted text-xs uppercase tracking-widest mt-2">Founding price, from</p>
-                    </>
-                  )}
-                  <p className="mt-4 text-sm font-semibold text-accent-ink">What&apos;s included &rarr;</p>
-                </Link>
-              ))}
-            </div>
-            <p className="text-muted text-xs mt-4">
-              See what each bundle includes on the{" "}
-              <Link href="/packages/launch" className="text-ink underline underline-offset-4">
-                Launch Bundles
+            <Link
+              href="/packages/website/spark"
+              className="glass-card rounded-card p-6 lg:p-8 block max-w-sm"
+            >
+              <p className="text-ink font-heading font-bold text-xl mb-3">The Spark</p>
+              <p className="text-muted text-sm line-through">{formatUsd(SPARK_PRICE)}</p>
+              <p className="text-accent-ink text-3xl font-heading font-bold">{formatUsd(FOUNDING_SPARK_PRICE)}</p>
+              <p className="text-muted text-xs uppercase tracking-widest mt-2">
+                Founding price &middot; {FOUNDING_SPOTS_OPEN} spots
+              </p>
+              <p className="mt-4 text-sm font-semibold text-accent-ink">What&apos;s included &rarr;</p>
+            </Link>
+            <p className="text-muted text-xs mt-4 max-w-md">
+              Founding pricing covers The Spark. Need more, like The Blueprint or a launch bundle?{" "}
+              <Link href={BUILDER_HREF} className="text-ink underline underline-offset-4">
+                {BUILDER_CTA_LABEL}
               </Link>{" "}
-              page.
+              for an instant quote at regular prices.
             </p>
           </div>
 
@@ -243,6 +230,7 @@ export default function FoundingPage() {
                 </Link>{" "}
                 of your current site first.
               </p>
+              <p className="text-ink text-sm font-semibold leading-relaxed mb-6">{ANY_BUDGET_TEXT}</p>
               <p className="text-muted text-xs leading-relaxed">
                 Everything runs in writing, so you never need to make time for a meeting. Rather talk
                 first?{" "}

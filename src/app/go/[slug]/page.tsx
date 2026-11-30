@@ -15,7 +15,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdPageForm from "@/components/AdPageForm";
-import { funnels, getFunnel } from "@/lib/funnels";
+import { AD_PLANS, funnels, getFunnel } from "@/lib/funnels";
+import { ANY_BUDGET_HEADLINE, BUILDER_CTA_LABEL, BUILDER_HREF } from "@/lib/site-facts";
 
 const PHONE_DISPLAY = "(216) 889-7822";
 const PHONE_HREF = "tel:+12168897822";
@@ -109,6 +110,40 @@ export default async function AdLandingPage({
         </div>
       </section>
 
+      {/* PRICE: three choices, the package builder for everything else */}
+      <section className="py-16 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+          <p className="eyebrow mb-6">Pick how you want to start</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {AD_PLANS.map((plan) => (
+              <div key={plan.name} className="glass rounded-card p-8 flex flex-col">
+                <h2 className="text-xl font-heading font-bold text-ink mb-2">{plan.name}</h2>
+                <p className="text-3xl font-heading font-bold text-accent-ink mb-4">{plan.amount}</p>
+                <p className="text-sm text-body leading-relaxed">{plan.detail}</p>
+              </div>
+            ))}
+          </div>
+          <div className="glass-accent rounded-card p-6 mt-6">
+            <p className="text-xl font-heading font-bold text-ink mb-1">{ANY_BUDGET_HEADLINE}.</p>
+            <p className="text-sm text-ink">
+              Tell us what you can spend, and we&apos;ll work with you to get your business a new website that
+              fits it.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+            <a href="#get-started" className="btn btn-primary">
+              {funnel.form.submitLabel}
+            </a>
+            <Link href={BUILDER_HREF} className="btn btn-glass" data-track="Ad page: Package builder">
+              Need something else? {BUILDER_CTA_LABEL}
+            </Link>
+          </div>
+          {funnel.offer ? (
+            <p className="glass-accent rounded-bubble p-4 text-sm text-ink max-w-2xl mt-8">{funnel.offer}</p>
+          ) : null}
+        </div>
+      </section>
+
       {/* THE PROBLEM */}
       <section className="py-16 lg:py-24">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
@@ -123,18 +158,10 @@ export default async function AdLandingPage({
         </div>
       </section>
 
-      {/* PRICE + HOW IT WORKS */}
+      {/* HOW IT WORKS */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <div>
-            <p className="eyebrow mb-4">{funnel.price.label}</p>
-            <p className="text-6xl font-heading font-bold text-accent-ink mb-4">{funnel.price.amount}</p>
-            <p className="text-body text-sm max-w-md mb-6">{funnel.price.note}</p>
-            {funnel.offer ? (
-              <p className="glass-accent rounded-bubble p-4 text-sm text-ink max-w-md">{funnel.offer}</p>
-            ) : null}
-          </div>
-          <div>
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+          <div className="max-w-2xl">
             <p className="eyebrow mb-6">How it works</p>
             <ol className="border-t border-ink/10">
               {funnel.steps.map((step, index) => (

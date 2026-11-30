@@ -30,7 +30,7 @@ import {
   breadcrumbList,
   faqPage,
 } from "@/lib/seo/schema";
-import { OPTIONAL_CALL_LABEL, PROPOSAL_HREF } from "@/lib/site-facts";
+import { OPTIONAL_CALL_LABEL, PROPOSAL_HREF, SPARK_MONTHLY } from "@/lib/site-facts";
 
 /* Hero photo for each tier */
 const tierPhotos: Record<string, PhotoKey> = {
@@ -185,9 +185,16 @@ export default async function WebsitePackagePage({
                   {pkg.pricePrefix}
                 </span>
               )}
-              <p className={`text-5xl font-heading font-bold tracking-[-0.04em] mb-5 ${isSpark ? "text-molten-deep" : "text-ink"}`}>
+              <p className={`text-5xl font-heading font-bold tracking-[-0.04em] ${isSpark ? "mb-2 text-molten-deep" : "mb-5 text-ink"}`}>
                 {pkg.price}
               </p>
+              {isSpark && (
+                <p className="text-sm text-body mb-5">
+                  Or <span className="font-semibold text-ink">{SPARK_MONTHLY.name}</span>:{" "}
+                  $0 down, ${SPARK_MONTHLY.monthly}/mo for {SPARK_MONTHLY.months} months, hosting and care
+                  included.
+                </p>
+              )}
               <Link
                 href={PROPOSAL_HREF}
                 data-track={`Package details hero: ${pkg.name}`}
