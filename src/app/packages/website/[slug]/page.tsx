@@ -30,7 +30,8 @@ import {
   breadcrumbList,
   faqPage,
 } from "@/lib/seo/schema";
-import { OPTIONAL_CALL_LABEL, PROPOSAL_HREF, SPARK_MONTHLY } from "@/lib/site-facts";
+import FoundingPriceTag from "@/components/FoundingPriceTag";
+import { OPTIONAL_CALL_LABEL, PROPOSAL_HREF, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
 
 /* Hero photo for each tier */
 const tierPhotos: Record<string, PhotoKey> = {
@@ -195,6 +196,7 @@ export default async function WebsitePackagePage({
                   included.
                 </p>
               )}
+              {isSpark && <FoundingPriceTag price={SPARK_PRICE} className="mb-5" />}
               <Link
                 href={PROPOSAL_HREF}
                 data-track={`Package details hero: ${pkg.name}`}
