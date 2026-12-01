@@ -12,7 +12,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PrintShopAddOn from "@/components/PrintShopAddOn";
+import FoundingPriceTag from "@/components/FoundingPriceTag";
 import { launchBundles as bundles } from "@/lib/packages/launch";
+import { FOUNDING_DISCOUNT_PERCENT, foundingPrice } from "@/lib/site-facts";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
@@ -170,6 +172,11 @@ export default function LaunchBundlesPage() {
                   {b.pricePrefix ? `${b.pricePrefix} ` : ""}
                   {b.price}
                 </span>
+                <span className="text-ink text-xs font-bold mt-0.5 block">
+                  {b.priceValue === null
+                    ? `Founding: ${FOUNDING_DISCOUNT_PERCENT}% off`
+                    : `Founding from $${foundingPrice(b.priceValue).toLocaleString("en-US")}`}
+                </span>
               </Link>
             ))}
           </div>
@@ -193,6 +200,7 @@ export default function LaunchBundlesPage() {
                 <span className="text-xs uppercase tracking-widest text-muted block">{bundles[0].pricePrefix}</span>
               )}
               <div className="text-4xl font-heading font-bold text-ink mb-2">{bundles[0].price}</div>
+              <FoundingPriceTag price={bundles[0].priceValue} from className="self-start mb-4" />
               <p className="text-xs italic text-muted mb-4">&ldquo;{bundles[0].tagline}&rdquo;</p>
               <p className="text-sm text-body leading-relaxed mb-8">{bundles[0].description}</p>
               <div className="border-t border-ink/10 flex-1">
@@ -230,6 +238,7 @@ export default function LaunchBundlesPage() {
                 <span className="text-xs uppercase tracking-widest text-body block">{bundles[1].pricePrefix}</span>
               )}
               <div className="text-4xl font-heading font-bold text-ink mb-2">{bundles[1].price}</div>
+              <FoundingPriceTag price={bundles[1].priceValue} from className="self-start mb-4" />
               <p className="text-xs italic text-muted mb-4">&ldquo;{bundles[1].tagline}&rdquo;</p>
               <p className="text-sm text-muted leading-relaxed mb-8">{bundles[1].description}</p>
               <div className="border-t border-ink/10 flex-1">
@@ -264,6 +273,7 @@ export default function LaunchBundlesPage() {
                 <span className="text-xs uppercase tracking-widest text-muted block">{bundles[2].pricePrefix}</span>
               )}
               <div className="text-4xl font-heading font-bold text-ink mb-2">{bundles[2].price}</div>
+              <FoundingPriceTag price={bundles[2].priceValue} from className="self-start mb-4" />
               <p className="text-xs italic text-muted mb-4">&ldquo;{bundles[2].tagline}&rdquo;</p>
               <p className="text-sm text-body leading-relaxed mb-8">{bundles[2].description}</p>
               <div className="border-t border-ink/10 flex-1">
@@ -301,6 +311,7 @@ export default function LaunchBundlesPage() {
                 <span className="text-xs uppercase tracking-widest text-muted block">{bundles[3].pricePrefix}</span>
               )}
               <div className="text-4xl font-heading font-bold text-ink mb-2">{bundles[3].price}</div>
+              <FoundingPriceTag price={bundles[3].priceValue} from className="self-start mb-4" />
               <p className="text-xs italic text-muted mb-4">&ldquo;{bundles[3].tagline}&rdquo;</p>
               <p className="text-sm text-body leading-relaxed mb-8">{bundles[3].description}</p>
               <div className="border-t border-ink/10 flex-1">

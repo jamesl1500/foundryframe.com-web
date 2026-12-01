@@ -17,7 +17,8 @@ import { PRINT_SHOP } from "@/lib/packages/print-shop";
 import { websitePackages as packages } from "@/lib/packages/website";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import { absoluteUrl, breadcrumbList } from "@/lib/seo/schema";
-import { SPARK_MONTHLY } from "@/lib/site-facts";
+import FoundingPriceTag from "@/components/FoundingPriceTag";
+import { FOUNDING_SPARK_PRICE, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
 
 export const metadata: Metadata = {
   title: "Custom Website Packages from $1,500",
@@ -160,9 +161,14 @@ export default function WebsitePackagesPage() {
           </p>
         }
         actions={
-          <Link href="/packages/website/spark" className="btn btn-molten min-h-13 px-7">
-            Start with The Spark &middot; $1,500 &rarr;
-          </Link>
+          <>
+            <Link href="/packages/website/spark" className="btn btn-molten min-h-13 px-7">
+              Start with The Spark &middot; $1,500 &rarr;
+            </Link>
+            <Link href="/founding" className="btn btn-glass min-h-13 px-7">
+              Founding price &middot; ${FOUNDING_SPARK_PRICE.toLocaleString("en-US")} &rarr;
+            </Link>
+          </>
         }
         photo="designSystem"
         photoLabel="Hand-coded"
@@ -190,6 +196,11 @@ export default function WebsitePackagesPage() {
                   {pkg.pricePrefix ? `${pkg.pricePrefix} ` : ""}
                   {pkg.price}
                 </span>
+                {pkg.slug === "spark" && (
+                  <span className="text-ink text-xs font-bold mt-0.5 block">
+                    Founding price ${FOUNDING_SPARK_PRICE.toLocaleString("en-US")}
+                  </span>
+                )}
               </Link>
             ))}
           </div>
@@ -220,6 +231,7 @@ export default function WebsitePackagesPage() {
                 or <span className="font-bold">{SPARK_MONTHLY.name}</span>: $0 down, ${SPARK_MONTHLY.monthly}/mo for{" "}
                 {SPARK_MONTHLY.months} months, hosting and care included
               </p>
+              <FoundingPriceTag price={SPARK_PRICE} className="self-start mb-4" />
               <p className="text-xs italic text-ink/75 mb-4">&ldquo;{packages[0].tagline}&rdquo;</p>
               <p className="text-sm text-ink/85 leading-relaxed mb-4">{packages[0].description}</p>
               <p className="text-xs text-ink/75 uppercase tracking-widest mb-8">
