@@ -22,7 +22,14 @@ import {
   getPublishedPackages,
   type PublishedPackage,
 } from "@/lib/cms/public-data";
-import { ANY_BUDGET_TEXT, PROPOSAL_CTA_LABEL, PROPOSAL_HREF } from "@/lib/site-facts";
+import {
+  ANY_BUDGET_TEXT,
+  FOUNDING_DISCOUNT_PERCENT,
+  FOUNDING_SPARK_PRICE,
+  FOUNDING_SPOTS_OPEN,
+  PROPOSAL_CTA_LABEL,
+  PROPOSAL_HREF,
+} from "@/lib/site-facts";
 
 /* Reads from the Supabase CMS. Admin saves refresh this page right away
    (see lib/cms/revalidate.ts); this is the fallback for other edits. */
@@ -228,6 +235,20 @@ export default async function PackagesPage() {
         photo="shopOwners"
         photoLabel="No hidden fees"
       >
+        <Link
+          href="/founding"
+          data-track="Packages hero: Founding"
+          className="group inline-flex min-h-11 items-center gap-3 rounded-full border-[1.5px] border-ink bg-paper py-1.5 pl-1.5 pr-4 text-sm text-ink mb-3 mr-3"
+        >
+          <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
+            Founding
+          </span>
+          <span>
+            <span className="font-semibold">The Spark for ${FOUNDING_SPARK_PRICE.toLocaleString("en-US")}</span> or{" "}
+            {FOUNDING_DISCOUNT_PERCENT}% off launch bundles, {FOUNDING_SPOTS_OPEN} spots
+          </span>
+          <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
+        </Link>
         <Link
           href="/packages/print-shop"
           data-track="Packages hero: Print Shop"
