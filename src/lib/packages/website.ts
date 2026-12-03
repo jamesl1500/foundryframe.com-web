@@ -13,6 +13,8 @@
  */
 
 import {
+  HOSTING_PROVIDER,
+  HOSTING_TEXT,
   SPARK_MONTHLY,
   SPARK_MONTHLY_TEXT,
   SPARK_PRICE,
@@ -65,8 +67,12 @@ export type WebsitePackage = {
   /** The next tier up, and why someone would move to it. */
   upgrade: { slug: string; reason: string } | null;
   faqs: Faq[];
-  asyncProposal?: boolean;
-  proposalHref?: string;
+};
+
+/** Where the site lives after launch. The Spark has its own version below. */
+const hosting = {
+  title: `Hosted on ${HOSTING_PROVIDER}`,
+  description: `${HOSTING_TEXT} You own the code, so the site can move to your own hosting account at any time.`,
 };
 
 const ownership = {
@@ -213,9 +219,8 @@ export const websitePackages: WebsitePackage[] = [
       },
       ownership,
       {
-        title: "After the first 30 days",
-        description:
-          "A Maintenance Plan from $99/mo keeps your site updated, monitored, and backed up, or you can bring us in as needed. Spark Monthly already includes this for the first year.",
+        title: `Hosting on ${HOSTING_PROVIDER}`,
+        description: `Your Spark site is hosted on ${HOSTING_PROVIDER}, a fast, secure platform built for Next.js. Hosting comes with every Maintenance Plan (Steady is $99/mo, which also keeps your site updated, monitored, and backed up), and Spark Monthly includes it for the first year. You own the code, so the site can also move to your own hosting account.`,
       },
       {
         title: "New: add Print Shop for $150",
@@ -259,17 +264,19 @@ export const websitePackages: WebsitePackage[] = [
         a: `Yes, with ${SPARK_MONTHLY.name}: ${SPARK_MONTHLY_TEXT} Prefer to pay outright? Split ${formatUsd(SPARK_PRICE)} into ${sparkSplitText()}.`,
       },
       {
+        q: "Where is my Spark site hosted?",
+        a: `On ${HOSTING_PROVIDER}. Hosting is included in every Maintenance Plan, from $99/mo for Steady, and in ${SPARK_MONTHLY.name} for the first year. You own the code, so you can also move it to your own hosting account.`,
+      },
+      {
         q: "What happens after the 30-day support window?",
-        a: "You can keep the site as is, bring us in for work as needed, or move to a Maintenance Plan (from $99/mo) for updates, security monitoring, uptime monitoring, and backups.",
+        a: "You can keep the site as is, bring us in for work as needed, or move to a Maintenance Plan (from $99/mo) for hosting, updates, security monitoring, uptime monitoring, and backups.",
       },
       {
         q: "Can you design business cards and brochures to match my Spark site?",
         a: "Yes. Add our new Print Shop add-on to The Spark for $150 and we'll design and print 100 business cards, 50 custom #10 envelopes, and 50 tri-fold brochures, plus postcards and A6 envelopes, that match your website, so you launch online and in print at the same time.",
       },
     ],
-    asyncProposal: true,
-    proposalHref: "/proposal?website=the-spark",
-  },
+      },
 
   /* ---------------------------------------------------------- */
   {
@@ -289,7 +296,7 @@ export const websitePackages: WebsitePackage[] = [
       "service companies with multiple offerings",
       "businesses investing in SEO",
     ],
-    badge: "Most Popular",
+    badge: "Recommended",
     features: [
       {
         label: "Up to 10 fully custom-designed pages",
@@ -403,6 +410,7 @@ export const websitePackages: WebsitePackage[] = [
           "Typically 50% to start and 50% at launch. We accept bank transfer, credit card, and check.",
       },
       ownership,
+      hosting,
       {
         title: "Starting price",
         description:
@@ -421,8 +429,8 @@ export const websitePackages: WebsitePackage[] = [
     },
     faqs: [
       {
-        q: "Why is The Blueprint the most popular package?",
-        a: "It's the point where a website starts doing real business work: enough pages for every service, a CMS so you're not waiting on a developer, a blog for search growth, and tracking that shows which pages produce leads.",
+        q: "Why do you recommend The Blueprint?",
+        a: "For most established small businesses, it's the point where a website starts doing real business work: enough pages for every service, a CMS so you're not waiting on a developer, a blog for search growth, and tracking that shows which pages produce leads.",
       },
       {
         q: "What CMS do you use?",
@@ -507,10 +515,10 @@ export const websitePackages: WebsitePackage[] = [
           "A full audit of your site's search health and a content strategy brief covering which topics and keywords to target, which pages to build, and in what order.",
       },
       {
-        label: "4 revision rounds with dedicated project manager",
-        title: "4 revision rounds + project manager",
+        label: "4 revision rounds, managed directly by James",
+        title: "4 revision rounds, one point of contact",
         detail:
-          "Four rounds of feedback, with a dedicated project manager running the schedule, collecting feedback, and keeping you updated so nothing slips.",
+          "Four rounds of feedback. James runs the schedule, collects feedback in your client portal, and keeps you updated himself, so nothing gets lost in a hand-off.",
       },
       {
         label: "3-month post-launch performance check-in",
@@ -553,7 +561,7 @@ export const websitePackages: WebsitePackage[] = [
       {
         step: "Design",
         description:
-          "Design system, key page designs, a library of reusable page sections, and motion. Four revision rounds, coordinated by your project manager.",
+          "Design system, key page designs, a library of reusable page sections, and motion. Four revision rounds, tracked in your client portal.",
       },
       {
         step: "Build & integrate",
@@ -585,6 +593,7 @@ export const websitePackages: WebsitePackage[] = [
           "Larger projects like this can be paid in milestones instead of a 50/50 split. We accept bank transfer, credit card, and check.",
       },
       ownership,
+      hosting,
       {
         title: "Starting price",
         description:
@@ -621,7 +630,7 @@ export const websitePackages: WebsitePackage[] = [
       },
       {
         q: "How is The Architect different from The Monument?",
-        a: "The Architect has a defined scope: up to 20 pages and standard integrations. The Monument has no page or feature limits and covers custom API integrations, multi-language sites, WCAG 2.1 AA accessibility, and a dedicated team.",
+        a: "The Architect has a defined scope: up to 20 pages and standard integrations. The Monument has no page or feature limits and covers custom API integrations, multi-language sites, WCAG 2.1 AA accessibility, and a 6-month support retainer.",
       },
     ],
   },
@@ -635,7 +644,7 @@ export const websitePackages: WebsitePackage[] = [
     price: "Custom",
     tagline: "For organizations where the website is a flagship asset.",
     description:
-      "The Monument is our enterprise-grade engagement — fully custom, fully bespoke, built for organizations where the digital presence is a flagship asset, not a cost center. Monument clients get a dedicated project team, and scope and pricing are shaped around your goals in a discovery session. This isn't a project. It's a partnership.",
+      "The Monument is our enterprise-grade engagement — fully custom, fully bespoke, built for organizations where the digital presence is a flagship asset, not a cost center. You work directly with James from discovery to launch, and scope and pricing are shaped around your goals in a discovery session. This isn't a project. It's a partnership.",
     bestFor: [
       "Enterprise organizations",
       "regional or national brands",
@@ -670,10 +679,10 @@ export const websitePackages: WebsitePackage[] = [
           "Built and tested to WCAG 2.1 AA, the accessibility standard most organizations are measured against. Essential for regulated industries, and for reaching every customer.",
       },
       {
-        label: "Dedicated project manager and lead developer",
-        title: "Dedicated PM and lead developer",
+        label: "One point of contact for the whole engagement",
+        title: "One point of contact",
         detail:
-          "A named project manager and lead developer for the whole engagement. You always know who's building your site and who to call.",
+          "James leads the engagement from discovery to launch, so you always know who's building your site and who to call. No account managers relaying messages.",
       },
       {
         label: "Unlimited revisions within the agreed project scope",
@@ -691,7 +700,7 @@ export const websitePackages: WebsitePackage[] = [
         label: "Priority 6-month post-launch support retainer",
         title: "6-month priority support retainer",
         detail:
-          "Six months of priority support after launch, with fixes, adjustments, and help from the team that built the site.",
+          "Six months of priority support after launch, with fixes, adjustments, and help from the person who built the site.",
       },
       {
         label: "Full technical documentation and team training sessions",
@@ -766,6 +775,7 @@ export const websitePackages: WebsitePackage[] = [
           "Healthcare, finance, and legal organizations get accessibility compliance, documentation, and comprehensive QA as part of the engagement, not as add-ons.",
       },
       ownership,
+      hosting,
       {
         title: "Replacing a legacy platform",
         description:
@@ -776,7 +786,7 @@ export const websitePackages: WebsitePackage[] = [
       name: "Apex",
       price: "Custom",
       pitch:
-        "Want one team for everything? The Apex launch bundle adds a custom web application feature or client portal, a brand strategy workshop, SEO and paid ads management, 12 months of maintenance, a dedicated account manager, and Print Shop at no extra cost.",
+        "Want everything in one engagement? The Apex launch bundle adds a custom web application feature or client portal, a brand strategy workshop, SEO and paid ads management, 12 months of maintenance, quarterly strategy reviews, and Print Shop at no extra cost.",
     },
     upgrade: null,
     faqs: [

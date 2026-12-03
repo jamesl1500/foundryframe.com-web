@@ -14,7 +14,6 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CalendlyBadge from "@/components/CalendlyBadge";
 import ConversionTracking from "@/components/ConversionTracking";
 import SiteChat from "@/components/SiteChat";
 import HideOnAdPages from "@/components/HideOnAdPages";
@@ -76,7 +75,7 @@ const structuredData = {
       image: `${siteUrl}/james-latten.jpg`,
       foundingDate: "2026",
       description:
-        "Foundry Frame is a creative design agency in Ohio specializing in branding, web design, print design, social media, and digital strategy.",
+        "Foundry Frame is a web design studio in Lorain, Ohio, building custom, hand-coded websites for small businesses, with branding, print design, and digital marketing alongside.",
       telephone: BUSINESS_PHONE,
       email: BUSINESS_EMAIL,
       priceRange: "$$",
@@ -265,10 +264,9 @@ export default function RootLayout({
         {/* Main content area - pages render here */}
         <main className="flex-1">{children}</main>
 
-        {/* Site-wide footer and floating booking badge (left off ad landing pages) */}
+        {/* Site-wide footer (left off ad landing pages) */}
         <HideOnAdPages>
           <Footer />
-          <CalendlyBadge />
         </HideOnAdPages>
 
         {/* Floating AI chat that answers visitor questions */}

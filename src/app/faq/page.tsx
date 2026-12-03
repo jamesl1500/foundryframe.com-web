@@ -56,7 +56,7 @@ const faqCategories = [
     questions: [
       {
         q: "What is Foundry Frame?",
-        a: "Foundry Frame is a full-service creative design agency based in Lorain, Ohio. Founded in 2026, we specialize in branding, web design, social media, and digital strategy for businesses of all sizes across various industries.",
+        a: "Foundry Frame is a web design studio in Lorain, Ohio, founded in 2026 by James Latten. We design and hand-code custom websites for small businesses, from The Spark (5 pages, from $1,500) up to enterprise builds, and offer branding, print, maintenance, and marketing to go with them. You work directly with James on every project.",
       },
       {
         q: "Do you offer a free website audit?",
@@ -64,7 +64,7 @@ const faqCategories = [
       },
       {
         q: "What industries do you work with?",
-        a: "We work across a wide range of industries including fitness, fashion, real estate, hospitality, healthcare, technology, automotive, construction, food & beverage, and e-commerce. Our diverse experience allows us to bring fresh perspectives to every project.",
+        a: "We build websites for a wide range of industries including fitness, fashion, real estate, hospitality, healthcare, technology, automotive, construction, food & beverage, and e-commerce.",
       },
       {
         q: "Do you work with clients outside of Ohio?",
@@ -77,7 +77,7 @@ const faqCategories = [
     questions: [
       {
         q: "What services do you offer?",
-        a: "We offer a comprehensive suite of creative services: Branding & Identity, Web Design & Development, Social Media Management, Graphic Design, Advertising & Paid Media, and Digital Strategy. We can tackle individual services or provide full-service packages.",
+        a: "Custom websites are our main service, offered as four website packages. Alongside them we offer Branding & Identity, Graphic Design and Print Shop, Social Media Management, Advertising, and Digital Strategy, either on their own or combined with a website in a Launch Bundle.",
       },
       {
         q: "What does your creative process look like?",
@@ -89,7 +89,7 @@ const faqCategories = [
       },
       {
         q: "How long does a typical project take?",
-        a: "Timelines vary by project scope. A brand identity project typically takes 4-8 weeks, a custom website 6-12 weeks, and a full brand + web package 8-16 weeks. We'll provide a detailed timeline during our initial consultation.",
+        a: "Timelines vary by project scope. A brand identity project typically takes 4-8 weeks, a custom website 4-12 weeks (The Spark usually 4-6), and a full brand + web package 6-16 weeks. Your written proposal includes a detailed timeline.",
       },
       {
         q: "How many revisions are included?",
@@ -102,11 +102,15 @@ const faqCategories = [
     questions: [
       {
         q: "How much do your services cost?",
-        a: "Website packages start at $1,500 (The Spark, or $0 down and $149/mo with Spark Monthly), $2,500 (The Blueprint), and $3,500 (The Architect), with The Monument scoped as a custom enterprise engagement. E-commerce can be added to The Spark or The Blueprint for an extra $1,000. We also offer Launch Bundles starting at $2,500, monthly Maintenance Plans from $99/mo, and Marketing Packages from $500/mo. Print Shop (business cards, postcards, envelopes, and brochures) is included with every launch bundle and can be added to any other package for $150. Every price is a starting point — you'll get an exact number after a free, no-obligation call. Visit our Packages page for details.",
+        a: "Website packages start at $1,500 (The Spark, or $0 down and $149/mo with Spark Monthly), $2,500 (The Blueprint), and $3,500 (The Architect), with The Monument scoped as a custom enterprise engagement. E-commerce can be added to The Spark or The Blueprint for an extra $1,000. We also offer Launch Bundles starting at $2,500, monthly Maintenance Plans from $99/mo, and Marketing Packages from $500/mo. Print Shop (business cards, postcards, envelopes, and brochures) is included with every launch bundle and can be added to any other package for $150. Every price is a starting point, and you'll get an exact number in a free, no-obligation written proposal. Visit our Packages page for details.",
       },
       {
         q: "Do you offer printing, like business cards and brochures?",
-        a: "Yes. Our new Print Shop add-on is available with every package for an additional $150. We design and print 100 business cards, 50 custom #10 envelopes, and 50 tri-fold brochures, plus postcards and A6 envelopes, all matching your brand and website. Larger runs are custom-priced from $150. It pairs especially well with The Spark, our custom 5-page website from $1,500, so you launch online and in print at the same time.",
+        a: "Yes. Our new Print Shop add-on can be added to any website package, maintenance plan, or marketing package for $150, and it's included free with every launch bundle. We design and print 100 business cards, 50 custom #10 envelopes, and 50 tri-fold brochures, plus postcards and A6 envelopes, all matching your brand and website. Larger runs are custom-priced from $150. It pairs especially well with The Spark, our custom 5-page website from $1,500, so you launch online and in print at the same time.",
+      },
+      {
+        q: "Is hosting included?",
+        a: "Every site we build is hosted on Vercel, a fast, secure platform built for Next.js. Hosting is included in every Maintenance Plan (from $99/mo) and in Spark Monthly. You own your site's code, so it can also move to your own hosting account.",
       },
       {
         q: "Do you offer payment plans?",
@@ -135,7 +139,7 @@ const faqCategories = [
       },
       {
         q: "Do you provide ongoing support after project completion?",
-        a: "Yes. Every website package includes a post-launch support window — 30 days on The Spark, scaling up to a 6-month priority retainer on The Monument. After that, our Maintenance Plans (from $99/mo) keep your site updated, monitored, and backed up, or you can engage us on an as-needed basis.",
+        a: "Yes. Every website package includes a post-launch support window — 30 days on The Spark, scaling up to a 6-month priority retainer on The Monument. After that, our Maintenance Plans (from $99/mo) host your site on Vercel and keep it updated, monitored, and backed up, or you can engage us on an as-needed basis.",
       },
     ],
   },
