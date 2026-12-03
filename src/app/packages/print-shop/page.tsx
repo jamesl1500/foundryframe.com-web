@@ -392,8 +392,8 @@ export default function PrintShopPage() {
                 </div>
               ))}
               <p className="mt-6 text-xs text-muted leading-relaxed">
-                {PRINT_SHOP_LARGER_RUNS} Prices are starting points. You&apos;ll get an exact quote on a free, no-obligation
-                call.
+                {PRINT_SHOP_LARGER_RUNS} Prices are starting points. You&apos;ll get an exact quote in a free, no-obligation
+                written proposal.
               </p>
             </div>
           </div>

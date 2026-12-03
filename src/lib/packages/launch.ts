@@ -84,7 +84,7 @@ const ownership = {
 const oneTeam = {
   title: "One team, one timeline",
   description:
-    "Brand, website, and launch work are planned together and handled by the same people, so nothing gets lost between vendors.",
+    "Brand, website, and launch work are planned together and handled by James from start to finish, so nothing gets lost between vendors.",
 };
 
 export const launchBundles: LaunchBundle[] = [
@@ -143,14 +143,14 @@ export const launchBundles: LaunchBundle[] = [
         label: "Domain registration and hosting configuration",
         title: "Domain & hosting setup",
         detail:
-          "We register or connect your domain and configure hosting and SSL, so your site is live at your own address with the padlock in the browser bar.",
+          "We register or connect your domain and set up hosting on Vercel with SSL, so your site is live at your own address with the padlock in the browser bar.",
         group: "Support",
       },
       {
-        label: "1 month of Steady Maintenance included",
+        label: "1 month of Steady maintenance and hosting included",
         title: "1 month of Steady maintenance",
         detail:
-          "For your first month after launch, we handle updates, security monitoring, uptime checks, and backups. After that, you can continue on any plan.",
+          "For your first month after launch, we host your site on Vercel and handle updates, security monitoring, uptime checks, and backups. After that, you can continue on any plan.",
         group: "Support",
         href: "/packages/maintenance",
       },
@@ -254,7 +254,7 @@ export const launchBundles: LaunchBundle[] = [
     tagline: "Everything a real business needs to compete online.",
     description:
       "Velocity is the complete digital launchpad for businesses that are serious about their online presence from day one. In a single engagement, you get a conversion-optimized website, a full brand identity system, a clear roadmap for search visibility, and three months of Active Maintenance — all handled by one team, on one timeline.",
-    badge: "Most Popular",
+    badge: "Recommended",
     cta: "Start with Velocity",
     websiteSlug: "blueprint",
     headline: "A 10-page website, full brand identity, and SEO strategy",
@@ -384,7 +384,7 @@ export const launchBundles: LaunchBundle[] = [
     },
     faqs: [
       {
-        q: "Why is Velocity the most popular bundle?",
+        q: "Why do you recommend Velocity?",
         a: "It covers what most established small businesses need in one go: a brand that looks the part, a website you can edit yourself, and a clear plan for showing up in search.",
       },
       {
@@ -548,7 +548,7 @@ export const launchBundles: LaunchBundle[] = [
     ],
     upgrade: {
       slug: "apex",
-      reason: "Need a client portal, ongoing SEO, and a dedicated account manager?",
+      reason: "Need a client portal, ongoing SEO, and quarterly strategy reviews?",
     },
     faqs: [
       {
@@ -590,7 +590,7 @@ export const launchBundles: LaunchBundle[] = [
     metaDescription:
       "Apex: an enterprise website, a custom web app or client portal, brand strategy, 6 months of SEO, 3 months of ads, and 12 months of Elite maintenance.",
     intro:
-      "Apex is a year-long partnership: a brand strategy and enterprise website to start, then SEO, paid ads, quarterly strategy reviews, and a dedicated account manager to keep it growing.",
+      "Apex is a year-long partnership: a brand strategy and enterprise website to start, then SEO, paid ads, and quarterly strategy reviews with James to keep it growing.",
     bestFor: [
       "Enterprise and multi-location organizations",
       "Regional or national brands",
@@ -652,13 +652,6 @@ export const launchBundles: LaunchBundle[] = [
           "Every quarter we review results across the site, SEO, and ads with you and agree on the next quarter's priorities.",
         group: "Support",
       },
-      {
-        label: "Dedicated account manager throughout",
-        title: "Dedicated account manager",
-        detail:
-          "One named person who knows your business, runs the schedule, and is your first call for anything during the year.",
-        group: "Support",
-      },
     ],
     glance: [
       { label: "Website", value: "The Monument" },
@@ -695,7 +688,7 @@ export const launchBundles: LaunchBundle[] = [
       {
         step: "The growth year",
         description:
-          "SEO, ads, Elite maintenance, and quarterly strategy reviews, led by your account manager.",
+          "SEO, ads, Elite maintenance, and quarterly strategy reviews, all led by James.",
       },
     ],
     fromYou: [

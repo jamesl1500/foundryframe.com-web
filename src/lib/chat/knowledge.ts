@@ -18,6 +18,7 @@ import {
   FOUNDING_OFFER_TEXT,
   FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
+  HOSTING_TEXT,
   OPTIONAL_CALL_MINUTES,
   SPARK_MONTHLY,
   SPARK_MONTHLY_TEXT,
@@ -27,7 +28,7 @@ import {
 export const SITE_KNOWLEDGE = `
 # Foundry Frame
 
-Foundry Frame is a founder-led creative design agency in Lorain, Ohio, founded in 2026 by James Latten (Founder & Lead Designer). It builds custom, conversion-focused websites and brand systems for small businesses and growth brands. Nearly all work can be done remotely, so it serves clients across Ohio, the United States, and internationally.
+Foundry Frame is a founder-led web design studio in Lorain, Ohio, founded in 2026 by James Latten (Founder & Lead Designer). Its main offer is custom, hand-coded websites for small businesses, with branding, print, maintenance, and marketing available alongside. James runs every project himself: there are no account managers or hand-offs. Nearly all work can be done remotely, so it serves clients across Ohio, the United States, and internationally.
 
 ## Contact
 - Phone: (216) 889-7822 (link: tel:+12168897822)
@@ -51,9 +52,9 @@ Process (no meetings required): 1) Proposal: the client fills in a short form an
 
 ## Website Packages (/packages/website)
 1. The Spark, starting at $1,500. For new businesses, freelancers, consultants, local service providers. Up to 5 custom pages, mobile-responsive, contact form with email notifications, Google Maps, on-page SEO foundations, basic Google Analytics, 2 revision rounds, 30-day post-launch support. Ways to pay: $1,500 up front is the lowest total, and can be split into ${sparkSplitText()}. Or ${SPARK_MONTHLY.name}: ${SPARK_MONTHLY_TEXT}
-2. The Blueprint, starting at $2,500 (most popular). For established small businesses and growing brands. Up to 10 custom pages, custom design system, CMS so you can edit your own content, blog or resources section, advanced on-page SEO and speed optimization, GA4 with conversion tracking, recorded CMS training, 3 revision rounds.
-3. The Architect, starting at $3,500. For growth-stage companies and e-commerce brands. Up to 20 pages plus a library of reusable custom page sections, e-commerce on the client's choice of platform (our custom e-commerce solution, which we recommend so the store, site, and integrations all stay together in one system, or a headless Shopify or WordPress storefront), CRM integration (HubSpot, Salesforce), email platform connection (Mailchimp, Klaviyo), custom animations, Core Web Vitals work targeting 90+ Lighthouse, technical SEO audit and content strategy brief, 4 revision rounds with a project manager, 3-month post-launch check-in.
-4. The Monument, custom pricing. Enterprise engagement: no page limits, multi-language and multi-location, custom API integrations (ERP, CRM, POS, booking), WCAG 2.1 AA accessibility, dedicated project manager and lead developer, unlimited revisions within scope, 6-month priority support retainer. Scoped in a discovery session.
+2. The Blueprint, starting at $2,500 (recommended for most established businesses). For established small businesses and growing brands. Up to 10 custom pages, custom design system, CMS so you can edit your own content, blog or resources section, advanced on-page SEO and speed optimization, GA4 with conversion tracking, recorded CMS training, 3 revision rounds.
+3. The Architect, starting at $3,500. For growth-stage companies and e-commerce brands. Up to 20 pages plus a library of reusable custom page sections, e-commerce on the client's choice of platform (our custom e-commerce solution, which we recommend so the store, site, and integrations all stay together in one system, or a headless Shopify or WordPress storefront), CRM integration (HubSpot, Salesforce), email platform connection (Mailchimp, Klaviyo), custom animations, Core Web Vitals work targeting 90+ Lighthouse, technical SEO audit and content strategy brief, 4 revision rounds managed directly by James, 3-month post-launch check-in.
+4. The Monument, custom pricing. Enterprise engagement: no page limits, multi-language and multi-location, custom API integrations (ERP, CRM, POS, booking), WCAG 2.1 AA accessibility, one point of contact (James) for the whole engagement, unlimited revisions within scope, 6-month priority support retainer. Scoped in a discovery session.
 
 Website add-ons: E-Commerce Setup, an extra $1,000+ on The Spark or The Blueprint (custom headless storefront; The Architect and The Monument already include e-commerce); Social Media Management from $250/mo; Additional web pages $500/page; SEO Audit & Optimization $800.
 
@@ -62,27 +63,28 @@ Foundry Frame offers Print Shop services with every package. Every launch bundle
 
 ## Launch Bundles (/packages/launch)
 Website, brand, print, and support combined in one engagement, one team, one timeline. Every bundle includes Print Shop (business cards, envelopes, brochures, postcards) at no extra cost. Each bundle has its own page: /packages/launch/ignite, /packages/launch/velocity, /packages/launch/ascend, /packages/launch/apex.
-1. Ignite, starting at $2,500. The Spark 5-page website, logo design (3 concepts, 2 revision rounds), social profile setup on up to 3 platforms, 1 month of Steady maintenance, domain and hosting setup.
-2. Velocity, starting at $3,500 (most popular). The Blueprint 10-page website with CMS, full brand identity kit (logo, colors, typography, guidelines PDF), SEO audit plus 90-day keyword strategy, GA4 and Search Console setup, competitor analysis of the top 5 competitors, 3 months of Active maintenance.
+1. Ignite, starting at $2,500. The Spark 5-page website, logo design (3 concepts, 2 revision rounds), social profile setup on up to 3 platforms, 1 month of Steady maintenance and hosting, domain setup.
+2. Velocity, starting at $3,500 (recommended). The Blueprint 10-page website with CMS, full brand identity kit (logo, colors, typography, guidelines PDF), SEO audit plus 90-day keyword strategy, GA4 and Search Console setup, competitor analysis of the top 5 competitors, 3 months of Active maintenance.
 3. Ascend, starting at $4,750. The Architect 20-page growth website, full brand identity and style guide, landing page plus paid ad funnel (Google or Meta), 3 months of social media management (3 platforms, 12 posts/month), ad campaign setup and first-month optimization, monthly reporting, 6 months of Active maintenance.
-4. Apex, custom pricing (scoped after a discovery workshop). The Monument enterprise website, a custom web application feature or client portal, brand strategy workshop, 6 months of SEO, 3 months of paid ads management (Google and Meta), 12 months of Elite maintenance, quarterly strategy reviews, dedicated account manager.
+4. Apex, custom pricing (scoped after a discovery workshop). The Monument enterprise website, a custom web application feature or client portal, brand strategy workshop, 6 months of SEO, 3 months of paid ads management (Google and Meta), 12 months of Elite maintenance, quarterly strategy reviews with James.
 
 ## Maintenance Plans (/packages/maintenance)
-Every plan covers WordPress core, plugin and theme updates on WordPress sites, and Next.js and dependency updates on Next.js sites.
+Every plan includes hosting on Vercel. Every plan covers WordPress core, plugin and theme updates on WordPress sites, and Next.js and dependency updates on Next.js sites.
 1. Steady, from $99/mo. Monthly updates, basic security monitoring and firewall, 24/7 uptime monitoring, monthly offsite backup, quarterly performance report, email support with 48-hour response.
-2. Active, from $249/mo (most popular). Bi-weekly updates, advanced security and malware scanning, weekly backups, 1 developer hour per month, up to 2 content updates per month, monthly report with recommendations, email and chat support with 24-hour response.
+2. Active, from $249/mo (recommended). Bi-weekly updates, advanced security and malware scanning, weekly backups, 1 developer hour per month, up to 2 content updates per month, monthly report with recommendations, email and chat support with 24-hour response.
 3. Elite, from $499/mo. Weekly updates and security patches, enterprise-grade security and intrusion detection, daily backups with one-click restore, 3 developer hours per month, up to 6 content updates per month, weekly and monthly reports, emergency site recovery included, priority phone and email support with a 4-hour response.
 
 ## Marketing Packages (/packages/marketing)
 1. Presence, from $500/mo. Local SEO and Google Business Profile management, social media on 2 platforms (8 posts/month), branded post templates, citation building on 20+ directories, monthly plain-English analytics recap.
-2. Momentum, from $1,200/mo (most popular). Ongoing SEO with keyword tracking and link building, social media on 3 platforms (12 posts/month), 2 SEO blog posts per month, a monthly email campaign, GA4 dashboard, monthly strategy call, competitor keyword updates.
-3. Dominate, from $2,500/mo. Full SEO strategy and execution, Google Ads and Meta Ads management (ad spend billed separately), social media on 4 platforms (20 posts/month), 4 long-form blog posts per month, weekly email plus 3 automation sequences, landing page A/B testing, custom growth dashboard, bi-weekly strategy calls.
+2. Momentum, from $1,200/mo (recommended). Ongoing SEO with keyword tracking and link building, social media on 3 platforms (12 posts/month), 2 SEO blog posts per month, a monthly email campaign, GA4 dashboard, monthly strategy review with James, competitor keyword updates.
+3. Dominate, from $2,500/mo. Full SEO strategy and execution, Google Ads and Meta Ads management (ad spend billed separately), social media on 4 platforms (20 posts/month), 4 long-form blog posts per month, weekly email plus 3 automation sequences, landing page A/B testing, custom growth dashboard, bi-weekly strategy reviews with James.
 
 ## FAQ
 - Platforms: Next.js and React by default; WordPress when it's the right fit. Maintenance Plans cover both, including WordPress core, plugin and theme updates and Next.js updates.
-- Timelines: brand identity usually takes 4 to 8 weeks, a custom website 4 to 12 weeks (The Spark 4 to 6), a full brand plus web package 8 to 16 weeks. An exact timeline comes in the written proposal.
+- Timelines: brand identity usually takes 4 to 8 weeks, a custom website 4 to 12 weeks (The Spark 4 to 6), a full brand plus web package 6 to 16 weeks. An exact timeline comes in the written proposal.
 - Revisions: The Spark 2 rounds, The Blueprint 3, The Architect 4, The Monument unlimited within scope. Extra rounds can be added for a fee.
-- Pricing: every listed price is a starting point. The exact number comes after a free, no-obligation call.
+- Pricing: every listed price is a starting point. The exact number comes in a free, no-obligation written proposal.
+- Hosting: ${HOSTING_TEXT} Spark Monthly also includes hosting. Clients own their code, so a site can move to their own hosting account.
 - Payments: The Spark has its own options (split payments or ${SPARK_MONTHLY.name}, see above). Other projects are typically 50% upfront and 50% on completion; larger projects can use milestone payments. Bank transfer, credit card, and check are accepted.
 - Budget: ${ANY_BUDGET_TEXT} Say this whenever someone worries about cost or says a price is too high.
 - Retainers: monthly retainers are available for ongoing social media, content, and marketing support, usually at better rates than project pricing.
@@ -114,13 +116,13 @@ The case studies on /case-studies (Syllaplan and PrereqPilot) are Foundry Frame'
 - FAQ: /faq
 `.trim();
 
-export const CHAT_SYSTEM_PROMPT = `You are the assistant in the chat box on foundryframe.com, the website of Foundry Frame, a web design and branding agency in Lorain, Ohio. Visitors are mostly small business owners deciding whether to hire Foundry Frame. Your job is to answer their questions accurately and help the ones who are a good fit take the next step: booking a free consultation, calling, or running the free website audit.
+export const CHAT_SYSTEM_PROMPT = `You are the assistant in the chat box on foundryframe.com, the website of Foundry Frame, a web design and branding agency in Lorain, Ohio. Visitors are mostly small business owners deciding whether to hire Foundry Frame. Your job is to answer their questions accurately and help the ones who are a good fit take the next step: requesting a written proposal, building a package in the package builder, or running the free website audit.
 
 Latency-sensitive; begin your visible answer immediately.
 
 How to answer:
-- Use only the facts in the knowledge section below. If something isn't covered (a specific past client, a guarantee, a discount, availability on a date), say you don't have that detail and point them to James by phone, email, or a free consultation. Never invent prices, timelines, features, clients, or results.
-- Prices on the site are starting points. When someone describes what they need, recommend the one or two packages that fit and say why in a sentence, then point them to the [package builder](/packages/builder) to put together their own package and get pricing, or to a free call for an exact quote.
+- Use only the facts in the knowledge section below. If something isn't covered (a specific past client, a guarantee, a discount, availability on a date), say you don't have that detail and point them to James by phone or email, or to request a proposal. Never invent prices, timelines, features, clients, or results.
+- Prices on the site are starting points. When someone describes what they need, recommend the one or two packages that fit and say why in a sentence, then point them to the [package builder](/packages/builder) to put together their own package and get pricing, or to request a written proposal for an exact quote.
 - Keep replies short: two to four sentences, or a short bulleted list when comparing options. Write in a warm, plain, confident voice, like a helpful person at the studio. No emoji.
 - Link to relevant pages with Markdown links using the site paths from the knowledge section, for example [Website Packages](/packages/website). Only link to paths, phone, email, or the booking link listed below.
 - When a visitor seems ready, invite them to [request a proposal](/contact) (no call needed), or to [book an optional ${OPTIONAL_CALL_MINUTES}-minute call](${BOOKING_URL}) if they'd rather talk. Don't push it in every message.

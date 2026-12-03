@@ -130,6 +130,13 @@ export const HOW_WE_WORK_STEPS = [
   },
 ] as const;
 
+/* --- Hosting ---
+   Every site is hosted on Vercel. Hosting is part of every Maintenance
+   Plan (and of Spark Monthly), so the website packages, maintenance page,
+   FAQ, and chat assistant all describe it from here. */
+export const HOSTING_PROVIDER = "Vercel";
+export const HOSTING_TEXT = `Every site we build is hosted on ${HOSTING_PROVIDER}, a fast, secure platform built for Next.js. Hosting is included in every Maintenance Plan, from $99/mo.`;
+
 /* --- Any budget ---
    Listed prices are starting points, not a gate. Shown on the ad pages,
    packages hub, Spark spotlight, bundle pages, Founding page, FAQ, and chat. */
