@@ -10,7 +10,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import PrintShopAddOn from "@/components/PrintShopAddOn";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
@@ -18,16 +17,16 @@ import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
 const siteUrl = "https://www.foundryframe.com";
 
 export const metadata: Metadata = {
-  title: "Website Maintenance Plans from $99/mo",
+  title: "Website Hosting & Maintenance Plans from $99/mo",
   description:
     "Website maintenance from $99/mo: WordPress plugin, theme & core updates, Next.js updates, security, backups, and uptime monitoring for Ohio businesses.",
   alternates: {
     canonical: "/packages/maintenance",
   },
   openGraph: {
-    title: "Website Maintenance Plans from $99/mo",
+    title: "Website Hosting & Maintenance Plans from $99/mo",
     description:
-      "Updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
+      "Hosting on Vercel, updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
     url: "/packages/maintenance",
     type: "website",
     images: [
@@ -41,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Maintenance Plans from $99/mo",
+    title: "Website Hosting & Maintenance Plans from $99/mo",
     description:
-      "Updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
+      "Hosting on Vercel, updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
     images: ["/twitter-image"],
   },
 };
@@ -59,8 +58,9 @@ const plans = [
     price: "$99/mo",
     tagline: "Stay protected without lifting a finger.",
     description:
-      "Steady is the essential layer of protection every business website needs. We handle software updates, monitor for security threats, and watch your uptime around the clock — so your site stays live and secure while you stay focused on what you do best. Think of Steady as the lock on your digital front door.",
+      "Steady is the essential layer of protection every business website needs. We host your site, handle software updates, monitor for security threats, and watch your uptime around the clock — so your site stays live and secure while you stay focused on what you do best. Think of Steady as the lock on your digital front door.",
     features: [
+      "Hosting on Vercel, included",
       "Monthly WordPress core, plugin & theme updates, or Next.js & dependency updates",
       "Basic security monitoring and firewall protection",
       "24/7 uptime monitoring with instant alerts",
@@ -81,6 +81,7 @@ const plans = [
     description:
       "Active clients don't just keep their site alive — they keep it growing. With bi-weekly updates, included developer time, and content change requests built right into the plan, Active is for businesses that treat their website as a living, working sales tool. New team member to add? Service description to update? Just send the changes.",
     features: [
+      "Hosting on Vercel, included",
       "Bi-weekly WordPress core, plugin & theme updates, or Next.js & dependency updates",
       "Advanced security monitoring and malware scanning",
       "Weekly offsite backups",
@@ -90,7 +91,7 @@ const plans = [
       "Email and chat support with 24-hour response",
     ],
     cta: "Start Active",
-    badge: "Most Popular",
+    badge: "Recommended",
     variant: "light" as const,
   },
   {
@@ -100,8 +101,9 @@ const plans = [
     price: "$499/mo",
     tagline: "Mission-critical support for businesses that can't afford downtime.",
     description:
-      "Elite is white-glove digital site management for businesses where every minute of downtime is lost revenue. Daily backups, weekly updates, emergency recovery coverage, and priority phone support — plus 3 included development hours per month. Elite clients don't have a maintenance plan. They have a retained digital team.",
+      "Elite is white-glove digital site management for businesses where every minute of downtime is lost revenue. Daily backups, weekly updates, emergency recovery coverage, and priority phone support — plus 3 included development hours per month. It's the closest thing to having your own web developer on call.",
     features: [
+      "Hosting on Vercel, included",
       "Weekly WordPress or Next.js updates and security patches",
       "Enterprise-grade security monitoring and intrusion detection",
       "Daily offsite backups with one-click restore",
@@ -154,7 +156,7 @@ const offersStructuredData = {
 const faqs = [
   {
     q: "What does a website maintenance plan include?",
-    a: "Every plan covers platform updates (WordPress core, plugin and theme updates on WordPress sites; Next.js and dependency updates on Next.js sites), security monitoring, 24/7 uptime monitoring, offsite backups, and performance reporting. Active adds bi-weekly updates, weekly backups, a developer hour, and up to 2 content updates a month. Elite adds weekly updates, daily backups, 3 developer hours, up to 6 content updates, emergency recovery, and priority phone support.",
+    a: "Every plan includes hosting on Vercel and covers platform updates (WordPress core, plugin and theme updates on WordPress sites; Next.js and dependency updates on Next.js sites), security monitoring, 24/7 uptime monitoring, offsite backups, and performance reporting. Active adds bi-weekly updates, weekly backups, a developer hour, and up to 2 content updates a month. Elite adds weekly updates, daily backups, 3 developer hours, up to 6 content updates, emergency recovery, and priority phone support.",
   },
   {
     q: "Do you maintain WordPress sites?",
@@ -162,15 +164,19 @@ const faqs = [
   },
   {
     q: "How much does website maintenance cost?",
-    a: "Steady starts at $99/mo, Active at $249/mo, and Elite at $499/mo. Every price is a starting point; we confirm the exact number on a free, no-obligation call.",
+    a: "Steady starts at $99/mo, Active at $249/mo, and Elite at $499/mo. Hosting is included in every plan. Every price is a starting point, and your written proposal confirms the exact number.",
   },
   {
     q: "Which maintenance plan is right for my business?",
-    a: "Steady fits a site that rarely changes and just needs to stay secure and online. Active fits a business that updates its site regularly, such as new services, staff, or offers. Elite fits a business where downtime means lost revenue and you want a retained team on call.",
+    a: "Steady fits a site that rarely changes and just needs to stay secure and online. Active fits a business that updates its site regularly, such as new services, staff, or offers. Elite fits a business where downtime means lost revenue and you want priority support with a 4-hour response.",
+  },
+  {
+    q: "Is hosting included?",
+    a: "Yes. Sites we build are hosted on Vercel, a fast, secure platform built for Next.js, and hosting is included in every plan. If you bring us an existing WordPress site, we'll confirm where it's hosted in your proposal.",
   },
   {
     q: "Do Launch Bundles include maintenance?",
-    a: "Yes. Ignite includes 1 month of Steady Maintenance, Velocity includes 3 months of Active, Ascend includes 6 months of Active, and Apex includes 12 months of Elite. After that, you can continue on any plan.",
+    a: "Yes. Ignite includes 1 month of Steady, Velocity includes 3 months of Active, Ascend includes 6 months of Active, and Apex includes 12 months of Elite. After that, you can continue on any plan.",
   },
 ];
 
@@ -204,7 +210,7 @@ export default function MaintenancePlansPage() {
         intro={
           <>
             <p>
-              Launch is day one, not the finish line. A site that goes unmaintained gets hacked, slows down, breaks on
+              Launch is day one, not the finish line. Every plan includes hosting on Vercel, plus the care that keeps your site healthy. A site that goes unmaintained gets hacked, slows down, breaks on
               updates, and falls in search rankings. Whether you run WordPress or Next.js, we handle the plugin, theme,
               and framework updates for you. Our plans keep your digital
               presence fast, secure, and continuously improving — without you ever
@@ -215,30 +221,6 @@ export default function MaintenancePlansPage() {
         photo="woodworker"
         photoLabel="From $99/mo"
       />
-
-      {/* =============================================
-          PLAN OVERVIEW STRIP
-          ============================================= */}
-      <section>
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-3 gap-3">
-            {plans.map((p) => (
-              <div key={`strip-${p.number}`} className="glass rounded-bubble py-5 px-5 lg:px-6">
-                <span className="text-xs uppercase tracking-[0.3em] text-muted block mb-1">
-                  {p.number}
-                </span>
-                <span className="text-ink font-heading font-bold text-base sm:text-lg block">
-                  {p.name}
-                </span>
-                <span className="text-muted text-xs mt-0.5 block">
-                  {p.pricePrefix ? `${p.pricePrefix} ` : ""}
-                  {p.price}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* =============================================
           PLAN CARDS — 3 columns
@@ -280,7 +262,7 @@ export default function MaintenancePlansPage() {
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs uppercase tracking-[0.3em] text-body">Plan 02</span>
                 <span className="text-xs uppercase tracking-widest bg-ink text-white px-3 py-1 font-bold rounded-full">
-                  Most Popular
+                  Recommended
                 </span>
               </div>
               <p className="text-xs uppercase tracking-widest text-muted mb-1">{plans[1].name}</p>
@@ -340,11 +322,6 @@ export default function MaintenancePlansPage() {
           </div>
         </div>
       </section>
-
-      {/* =============================================
-          PRINT SHOP ADD-ON
-          ============================================= */}
-      <PrintShopAddOn variant="banner" trackLabel="Maintenance plans: Print Shop" />
 
       {/* =============================================
           FAQ

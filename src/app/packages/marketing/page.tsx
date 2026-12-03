@@ -10,7 +10,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import PrintShopAddOn from "@/components/PrintShopAddOn";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbList } from "@/lib/seo/schema";
@@ -78,18 +77,18 @@ const packages = [
     price: "$1,200/mo",
     tagline: "More visibility. More leads. More growth.",
     description:
-      "Momentum is the full marketing engine for businesses that are ready to grow — and mean it. Organic SEO that improves rankings month over month, consistent social content that builds your audience, regular email campaigns that keep customers coming back, and blog content that positions you as the expert in your field. All managed by one team. All pointing toward the same goals.",
+      "Momentum is the full marketing engine for businesses that are ready to grow — and mean it. Organic SEO that improves rankings month over month, consistent social content that builds your audience, regular email campaigns that keep customers coming back, and blog content that positions you as the expert in your field. All managed in one place. All pointing toward the same goals.",
     features: [
       "Ongoing SEO — keyword tracking, on-page optimization, monthly content, link building outreach",
       "Social media management — 3 platforms, 12 posts/month with custom graphics",
       "2 SEO-optimized blog posts per month (topic research, writing, publishing)",
       "Monthly email campaign to your list (copywriting, design, deployment)",
       "Google Analytics 4 performance dashboard",
-      "Monthly strategy call with your dedicated marketing manager",
+      "Monthly strategy review with James (a written report and recording, or a call if you prefer)",
       "Competitor keyword ranking updates",
     ],
     cta: "Build Momentum",
-    badge: "Most Popular",
+    badge: "Recommended",
     variant: "light" as const,
   },
   {
@@ -99,7 +98,7 @@ const packages = [
     price: "$2,500/mo",
     tagline: "Lead the search results. Lead the conversation.",
     description:
-      "Dominate is for brands that want to be the clear leader in their market. Full-funnel marketing at scale: technical SEO, paid search, paid social, long-form content, weekly email, and a dedicated strategist who manages it all. Instead of marketing that runs in disconnected pieces, yours is coordinated, optimized, and growing — every single week.",
+      "Dominate is for brands that want to be the clear leader in their market. Full-funnel marketing at scale: technical SEO, paid search, paid social, long-form content, weekly email, all planned and managed by James. Instead of marketing that runs in disconnected pieces, yours is coordinated, optimized, and growing — every single week.",
     features: [
       "Full SEO strategy and execution — technical audits, content sprints, authority link building",
       "Google Ads management (ad spend billed separately)",
@@ -109,7 +108,7 @@ const packages = [
       "Weekly email campaigns + 3 automation sequences built and managed",
       "Landing page A/B testing with monthly optimization cycle",
       "Custom growth dashboard with real-time performance metrics",
-      "Bi-weekly strategy calls with your dedicated growth strategist",
+      "Bi-weekly strategy reviews with James (written or on a call, your choice)",
     ],
     cta: "Start Dominate",
     badge: "Full Service",
@@ -175,30 +174,6 @@ export default function MarketingPackagesPage() {
       />
 
       {/* =============================================
-          PACKAGE OVERVIEW STRIP
-          ============================================= */}
-      <section>
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-3 gap-3">
-            {packages.map((p) => (
-              <div key={`strip-${p.number}`} className="glass rounded-bubble py-5 px-5 lg:px-6">
-                <span className="text-xs uppercase tracking-[0.3em] text-muted block mb-1">
-                  {p.number}
-                </span>
-                <span className="text-ink font-heading font-bold text-base sm:text-lg block">
-                  {p.name}
-                </span>
-                <span className="text-muted text-xs mt-0.5 block">
-                  {p.pricePrefix ? `${p.pricePrefix} ` : ""}
-                  {p.price}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =============================================
           PACKAGE CARDS — 3 columns
           ============================================= */}
       <section className="py-24 lg:py-32">
@@ -238,7 +213,7 @@ export default function MarketingPackagesPage() {
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs uppercase tracking-[0.3em] text-body">Plan 02</span>
                 <span className="text-xs uppercase tracking-widest bg-ink text-white px-3 py-1 font-bold rounded-full">
-                  Most Popular
+                  Recommended
                 </span>
               </div>
               <p className="text-xs uppercase tracking-widest text-muted mb-1">{packages[1].name}</p>
@@ -298,11 +273,6 @@ export default function MarketingPackagesPage() {
           </div>
         </div>
       </section>
-
-      {/* =============================================
-          PRINT SHOP ADD-ON
-          ============================================= */}
-      <PrintShopAddOn variant="banner" trackLabel="Marketing packages: Print Shop" />
 
       {/* =============================================
           CTA

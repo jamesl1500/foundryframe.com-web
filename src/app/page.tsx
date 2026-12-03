@@ -1,19 +1,19 @@
 /**
  * Homepage - Foundry Frame
  * =========================
- * Flat, photo-led landing page built to put The Spark (the entry-level
- * website package) in front of every visitor:
+ * Kept deliberately short: we sell websites, so the page shows websites
+ * and nothing else competes for attention.
  *
  *   1. Hero: headline, Spark CTA, and a pointer-reactive collage of demo
  *      sites (desktop + phone) with a Spark "ticket" and a Start Here badge
- *   2. Crossed ticker bands advertising The Spark
- *   3. The Spark showcase: price, what's included, an interactive preview
+ *   2. The Spark showcase: price, what's included, an interactive preview
  *      of the five pages, and the launch timeline
- *   4. Who The Spark is for (photo cards)
- *   5. How we work: the four-step, no-meetings process
- *   6. Stats, services (hover-reveal list), all website tiers, launch
- *      bundles + maintenance, reviews, industries, the free audit, and a
- *      contact form to start a project
+ *   3. All four website tiers, with one line on hosting and bundles
+ *   4. How we work: the four-step, no-meetings process
+ *   5. A contact form to start a project
+ *
+ * Bundles, maintenance, marketing, Print Shop, services, the audit,
+ * industries, and locations are linked from the footer and package pages.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -21,36 +21,24 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import AuditForm from "@/components/AuditForm";
 import ContactForm from "@/components/ContactForm";
 import { BrowserDemo, PhoneDemo } from "@/components/DemoSiteMockups";
 import HowWeWork from "@/components/HowWeWork";
-import GoogleReviews from "@/components/GoogleReviews";
-import PackageHighlights from "@/components/PackageHighlights";
-import BuilderCallout from "@/components/BuilderCallout";
 import SparkShowcase from "@/components/SparkShowcase";
 import Photo from "@/components/media/Photo";
 import FadeIn from "@/components/motion/FadeIn";
-import HoverRevealList, { type RevealItem } from "@/components/motion/HoverRevealList";
-import Marquee from "@/components/motion/Marquee";
 import PointerParallax from "@/components/motion/PointerParallax";
 import SpinBadge from "@/components/motion/SpinBadge";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 import { BOOKING_URL } from "@/lib/analytics";
-import { getPublishedServices } from "@/lib/cms/public-data";
-import { photoForService, type PhotoKey } from "@/lib/media/unsplash";
 import { getWebsitePackage, websitePackages } from "@/lib/packages/website";
 import {
-  FOUNDING_SPOTS_OPEN,
   GOOGLE_REVIEWS,
+  HOSTING_PROVIDER,
   OPTIONAL_CALL_LABEL,
   OPTIONAL_CALL_MINUTES,
+  SPARK_PRICE,
 } from "@/lib/site-facts";
-import PrintShopAddOn from "@/components/PrintShopAddOn";
-
-/* Reads from the Supabase CMS. Admin saves refresh this page right away
-   (see lib/cms/revalidate.ts); this is the fallback for other edits. */
-export const revalidate = 60;
 
 /* Launch timelines come from the package data, so the homepage, its share
    text, and the package pages can't disagree. */
@@ -60,7 +48,7 @@ const timelineWeeks = websitePackages.flatMap((pkg) =>
 );
 /** Fastest to slowest priced tier, e.g. "4–12". */
 const launchWeeksRange = `${Math.min(...timelineWeeks)}–${Math.max(...timelineWeeks)}`;
-const shareDescription = `Custom websites starting at $1,500, hand-coded and built to convert. The Spark goes live in ${sparkTimeline}. No meetings required.`;
+const shareDescription = `Custom websites starting at $${SPARK_PRICE.toLocaleString("en-US")}, hand-coded and built to convert. The Spark goes live in ${sparkTimeline}. No meetings required.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Foundry Frame | Ohio Web Design & Branding Agency" },
@@ -71,8 +59,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Foundry Frame | Ohio Web Design & Branding Agency",
-    description:
-      shareDescription,
+    description: shareDescription,
     url: "/",
     type: "website",
     images: [
@@ -92,83 +79,6 @@ export const metadata: Metadata = {
   },
 };
 
-/* ============================================================
-   DATA: Services
-   ============================================================ */
-const fallbackServices: RevealItem[] = [
-  {
-    title: "Web Design & Dev",
-    description: "Custom websites designed to convert visitors into loyal customers.",
-    href: "/services/web-design",
-    photo: "designDesk",
-  },
-  {
-    title: "Branding & Identity",
-    description:
-      "Distinctive brand systems that resonate with your audience and stand the test of time.",
-    href: "/services/branding",
-    photo: "swatches",
-  },
-  {
-    title: "Social Media",
-    description: "Strategic social management that builds community and drives reach.",
-    href: "/services/social-media",
-    photo: "socialIcons",
-  },
-  {
-    title: "Digital Strategy",
-    description: "Data-driven strategies that amplify your brand and maximize ROI.",
-    href: "/services/strategy",
-    photo: "strategyDesk",
-  },
-];
-
-const serviceDetailSlugs = new Set([
-  "web-design",
-  "branding",
-  "social-media",
-  "graphic-design",
-  "advertising",
-  "strategy",
-]);
-
-/* ============================================================
-   DATA: Who The Spark is for
-   ============================================================ */
-const sparkAudiencePhotos: PhotoKey[] = ["openSign", "consultant", "barber", "woodworker"];
-
-/* ============================================================
-   DATA: Industries
-   ============================================================ */
-const industries = [
-  "Fashion",
-  "Real Estate",
-  "Hospitality",
-  "Health & Wellness",
-  "Fitness",
-  "Food & Beverage",
-  "Technology",
-  "Automotive",
-  "Construction",
-  "E-Commerce",
-  "Tourism",
-  "Entertainment",
-] as const;
-
-/* ============================================================
-   DATA: Stats
-   ============================================================ */
-const stats = [
-  { value: "2026", label: "Founded in Ohio", href: undefined },
-  { value: "1:1", label: "Work direct with the founder", href: undefined },
-  { value: launchWeeksRange, label: "Weeks to launch", href: undefined },
-  {
-    value: String(FOUNDING_SPOTS_OPEN),
-    label: "Founding client spots open",
-    href: "/founding",
-  },
-] as const;
-
 const Star = ({ className = "" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-[0.6em] w-[0.6em] shrink-0 ${className}`}>
     <path
@@ -178,36 +88,12 @@ const Star = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
 /* ============================================================
    COMPONENT: Homepage
    ============================================================ */
-export default async function Home() {
-  const cmsServices = await getPublishedServices(4);
-  const services: RevealItem[] =
-    cmsServices.length > 0
-      ? cmsServices.map((service) => ({
-          title: service.name,
-          description:
-            service.short_description ||
-            service.description ||
-            "Custom service delivery aligned to your business goals.",
-          href: serviceDetailSlugs.has(service.slug) ? `/services/${service.slug}` : "/services",
-          photo: photoForService(service.slug, service.name),
-        }))
-      : fallbackServices;
-
+export default function Home() {
   const spark = getWebsitePackage("spark")!;
   const review = GOOGLE_REVIEWS[0];
-
-  const tickerItems = [
-    "The Spark",
-    `Custom 5-page websites ${spark.pricePrefix?.toLowerCase()} ${spark.price}`,
-    "Hand-coded, never templated",
-    `Live in ${spark.timeline}`,
-    "You own everything",
-  ];
 
   return (
     <>
@@ -221,7 +107,7 @@ export default async function Home() {
               element — paints immediately instead of after hydration. */}
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mb-8">
-              <span className="eyebrow">Creative Agency — Lorain, Ohio</span>
+              <span className="eyebrow">Web Design Studio — Lorain, Ohio</span>
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink">
                 <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
                   <span className="absolute inset-0 rounded-full bg-molten motion-safe:animate-ping opacity-60" />
@@ -244,9 +130,9 @@ export default async function Home() {
             </h1>
 
             <p className="mt-8 max-w-xl text-body text-lg leading-relaxed">
-              Custom websites, brand systems, and digital strategy for small
-              businesses and growth-focused brands across Ohio and beyond.
-              Founder-led, friendly, and focused on results you can measure.
+              Custom, hand-coded websites for small businesses across Ohio and
+              beyond. You work directly with James, the founder, from proposal
+              to launch, and you own everything when it&apos;s done.
             </p>
 
             <div className="flex flex-wrap gap-3 mt-10">
@@ -258,8 +144,12 @@ export default async function Home() {
                 Start with The Spark &middot; {spark.price}
                 <span aria-hidden="true">&rarr;</span>
               </Link>
-              <Link href="/audit" className="btn btn-glass min-h-14 px-7 text-base">
-                Get a free website audit
+              <Link
+                href="/packages/website"
+                data-track="Home hero: compare packages"
+                className="btn btn-glass min-h-14 px-7 text-base"
+              >
+                Compare website packages
               </Link>
             </div>
 
@@ -301,7 +191,7 @@ export default async function Home() {
               <div data-depth="-0.6" className="absolute left-[2%] top-[2%] z-10">
                 <SpinBadge
                   id="hero-badge"
-                  text="The Spark ✦ Start here ✦ From $1,500 ✦ "
+                  text={`The Spark ✦ Start here ✦ From ${spark.price} ✦ `}
                   className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-paper border-[1.5px] border-ink"
                   center={
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-molten text-ink text-2xl">
@@ -346,44 +236,6 @@ export default async function Home() {
             </div>
           </PointerParallax>
         </div>
-      </section>
-
-      {/* =============================================
-          TICKER BANDS
-          ============================================= */}
-      <section aria-label="The Spark at a glance" className="relative overflow-hidden py-10 sm:py-14">
-        <p className="sr-only">
-          The Spark: custom 5-page websites {spark.pricePrefix?.toLowerCase()} {spark.price},
-          hand-coded, live in {spark.timeline}, and you own everything.
-        </p>
-        <Link href="/industries" aria-hidden="true" className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[4.5deg] bg-ink py-3">
-          <Marquee
-            reverse
-            duration={50}
-            items={industries.map((industry) => (
-              <span key={industry} className="font-heading text-lg font-semibold uppercase tracking-[0.1em] text-white/70">
-                {industry}
-              </span>
-            ))}
-            separator={<Star className="mx-6 text-molten text-lg" />}
-          />
-        </Link>
-        <Link
-          href={`/packages/website/${spark.slug}`}
-          data-track="Home ticker: The Spark"
-          aria-label={`The Spark: custom 5-page websites ${spark.pricePrefix?.toLowerCase()} ${spark.price}`}
-          className="relative block -rotate-[3.5deg] border-y-[1.5px] border-ink bg-molten py-4 sm:py-5 mx-[-5%]"
-        >
-          <Marquee
-            duration={32}
-            items={tickerItems.map((item) => (
-              <span key={item} className="font-heading text-2xl sm:text-4xl font-bold uppercase tracking-[-0.02em] text-ink whitespace-nowrap">
-                {item}
-              </span>
-            ))}
-            separator={<Star className="mx-6 sm:mx-8 text-ink text-2xl sm:text-4xl" />}
-          />
-        </Link>
       </section>
 
       {/* =============================================
@@ -494,120 +346,6 @@ export default async function Home() {
       </section>
 
       {/* =============================================
-          WHO THE SPARK IS FOR
-          ============================================= */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <FadeIn className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div>
-              <span className="eyebrow">Who The Spark is for</span>
-              <h2 className="mt-5 max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-heading font-bold tracking-[-0.035em] leading-[0.95] text-ink">
-                Built for businesses that are{" "}
-                <em className="serif-accent text-molten-deep">just getting started.</em>
-              </h2>
-            </div>
-            <p className="max-w-sm text-body leading-relaxed">
-              You don&apos;t need a big budget to look like the best option in
-              town. You need a site that&apos;s fast, clear, and yours.
-            </p>
-          </FadeIn>
-
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {spark.bestFor.map((audience, i) => (
-              <StaggerItem key={audience}>
-                <Link
-                  href={`/packages/website/${spark.slug}`}
-                  className="group relative block aspect-[3/4] overflow-hidden rounded-card border-[1.5px] border-ink bg-sand lift"
-                >
-                  <Photo
-                    name={sparkAudiencePhotos[i % sparkAudiencePhotos.length]}
-                    alt=""
-                    sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
-                  />
-                  <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/10 to-transparent" />
-                  <span className="absolute left-5 top-5 font-mono text-xs text-white/80">
-                    0{i + 1}
-                  </span>
-                  <span className="absolute inset-x-0 bottom-0 p-5">
-                    <span className="block font-heading text-2xl font-bold leading-tight text-white">
-                      {capitalize(audience)}
-                    </span>
-                    <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-molten px-3 py-1.5 text-xs font-semibold text-ink translate-y-2 opacity-0 transition-[opacity,translate] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                      The Spark fits &rarr;
-                    </span>
-                  </span>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* =============================================
-          HOW WE WORK (NO MEETINGS)
-          ============================================= */}
-      <HowWeWork proposalHref="#start" trackLabel="Home how we work" />
-
-      {/* =============================================
-          STATS
-          ============================================= */}
-      <section className="pb-16 lg:pb-24">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-[1.5px] border-ink rounded-card overflow-hidden bg-paper">
-            {stats.map((stat, i) => {
-              const borders = `${i % 2 === 1 ? "border-l-[1.5px]" : ""} ${i >= 2 ? "border-t-[1.5px] lg:border-t-0" : ""} ${i === 2 ? "lg:border-l-[1.5px]" : ""} border-ink`;
-              const body = (
-                <>
-                  <span className="block font-heading text-5xl lg:text-7xl font-bold tracking-[-0.05em] leading-none">
-                    {stat.value}
-                  </span>
-                  <span className="mt-3 block text-sm">
-                    {stat.label}
-                    {stat.href && <span aria-hidden="true"> &rarr;</span>}
-                  </span>
-                </>
-              );
-              return stat.href ? (
-                <Link
-                  key={stat.label}
-                  href={stat.href}
-                  className={`block p-6 lg:p-9 bg-molten text-ink transition-colors hover:bg-ink hover:text-white ${borders}`}
-                >
-                  {body}
-                </Link>
-              ) : (
-                <div key={stat.label} className={`p-6 lg:p-9 text-ink ${borders}`}>
-                  {body}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =============================================
-          SERVICES
-          ============================================= */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <FadeIn className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-12">
-            <div>
-              <span className="eyebrow">Services</span>
-              <h2 className="mt-5 max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-heading font-bold tracking-[-0.035em] leading-[0.95] text-ink">
-                Web design, branding{" "}
-                <em className="serif-accent text-molten-deep">&amp; digital strategy</em>
-              </h2>
-            </div>
-            <Link href="/services" className="btn btn-glass shrink-0">
-              All services &rarr;
-            </Link>
-          </FadeIn>
-          <HoverRevealList items={services} />
-        </div>
-      </section>
-
-      {/* =============================================
           WEBSITE PACKAGES
           ============================================= */}
       <section className="py-16 lg:py-24">
@@ -697,101 +435,25 @@ export default async function Home() {
               );
             })}
           </StaggerContainer>
+          <p className="mt-10 max-w-3xl text-sm leading-relaxed text-body">
+            Every site is hosted on {HOSTING_PROVIDER}, with hosting and care
+            included in our{" "}
+            <Link href="/packages/maintenance" className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
+              Maintenance Plans
+            </Link>{" "}
+            from $99/mo. Need a logo and brand too?{" "}
+            <Link href="/packages/launch" className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
+              Launch Bundles
+            </Link>{" "}
+            pair a website with branding and print.
+          </p>
         </div>
       </section>
 
       {/* =============================================
-          PRINT SHOP ADD-ON (NEW)
+          HOW WE WORK (NO MEETINGS)
           ============================================= */}
-      <PrintShopAddOn variant="banner" trackLabel="Home: Print Shop" />
-
-      {/* =============================================
-          PACKAGE BUILDER (INSTANT QUOTE SHEET)
-          ============================================= */}
-      <BuilderCallout trackLabel="Home: Package builder" />
-
-      {/* =============================================
-          LAUNCH BUNDLES + MAINTENANCE
-          ============================================= */}
-      <PackageHighlights />
-
-      {/* =============================================
-          REVIEWS
-          ============================================= */}
-      <GoogleReviews />
-
-      {/* =============================================
-          INDUSTRIES
-          ============================================= */}
-      <section className="py-16 lg:py-24 overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 mb-10 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="eyebrow">Industries We Serve</h2>
-          <Link
-            href="/industries"
-            className="text-sm font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
-          >
-            Websites by industry &rarr;
-          </Link>
-        </div>
-        <Marquee
-          duration={45}
-          items={industries.slice(0, 6).map((industry) => (
-            <span key={industry} className="font-heading text-5xl sm:text-7xl lg:text-8xl font-bold tracking-[-0.045em] text-ink whitespace-nowrap">
-              {industry}
-            </span>
-          ))}
-          separator={<Star className="mx-6 sm:mx-10 text-molten text-4xl sm:text-6xl" />}
-        />
-        <Marquee
-          reverse
-          duration={45}
-          className="mt-2 sm:mt-4"
-          items={industries.slice(6).map((industry) => (
-            <span key={industry} className="serif-accent text-5xl sm:text-7xl lg:text-8xl text-ink-soft whitespace-nowrap">
-              {industry}
-            </span>
-          ))}
-          separator={<Star className="mx-6 sm:mx-10 text-ink text-4xl sm:text-6xl" />}
-        />
-      </section>
-
-      {/* =============================================
-          AUDIT LEAD CAPTURE
-          ============================================= */}
-      <section id="audit" className="py-16 lg:py-24 scroll-mt-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-panel border-[1.5px] border-ink bg-paper">
-            <div className="relative hidden lg:block lg:col-span-4 min-h-[28rem] border-r-[1.5px] border-ink">
-              <Photo name="codeDesk" alt="" sizes="33vw" />
-              <span className="sticker absolute left-6 top-6">Free tool</span>
-            </div>
-            <div className="lg:col-span-8 p-8 sm:p-12 lg:p-14">
-              <FadeIn className="max-w-2xl mb-10">
-                <span className="eyebrow">Free Website Audit</span>
-                <h2 className="mt-5 text-4xl sm:text-5xl font-heading font-bold tracking-[-0.035em] leading-[0.95] text-ink mb-4">
-                  Is your website{" "}
-                  <em className="serif-accent text-molten-deep">losing you clients?</em>
-                </h2>
-                <p className="text-body text-base leading-relaxed">
-                  Enter your URL and get a free website audit in about a minute —
-                  your SEO, speed, design, and accessibility scores, plus a
-                  prioritized fix list. No pitch, no obligation.{" "}
-                  <Link
-                    href="/audit"
-                    className="text-ink font-semibold underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep transition-colors"
-                  >
-                    See how the audit works
-                  </Link>
-                  .
-                </p>
-              </FadeIn>
-              <FadeIn delay={0.15}>
-                <AuditForm />
-              </FadeIn>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HowWeWork proposalHref="#start" trackLabel="Home how we work" />
 
       {/* =============================================
           START A PROJECT (CONTACT FORM)

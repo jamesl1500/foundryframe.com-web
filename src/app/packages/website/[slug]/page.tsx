@@ -17,12 +17,9 @@ import PageHero from "@/components/PageHero";
 import Photo from "@/components/media/Photo";
 import type { PhotoKey } from "@/lib/media/unsplash";
 import { BOOKING_URL } from "@/lib/analytics";
-import { PRINT_SHOP } from "@/lib/packages/print-shop";
 import { getWebsitePackage, websitePackages } from "@/lib/packages/website";
-import PrintShopAddOn from "@/components/PrintShopAddOn";
 import JsonLd from "@/components/seo/JsonLd";
 import { parsePriceSpecification } from "@/lib/schema-price";
-import { locations } from "@/lib/seo/locations";
 import {
   AREA_SERVED,
   ORGANIZATION_ID,
@@ -155,11 +152,6 @@ export default async function WebsitePackagePage({
           <>
             <p className="font-heading text-xl text-ink">&ldquo;{pkg.tagline}&rdquo;</p>
             <p className="text-base">{pkg.description}</p>
-            <p className="text-base">{pkg.intro}</p>
-            <p className="text-base">
-              Designed and built in Lorain, Ohio, for businesses across Northeast Ohio and
-              nationwide.
-            </p>
           </>
         }
         photo={heroPhoto}
@@ -203,14 +195,6 @@ export default async function WebsitePackagePage({
                 className={`btn flex text-center ${isSpark ? "btn-molten" : "btn-primary"}`}
               >
                 {pkg.cta}
-              </Link>
-              <Link
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-glass flex text-center mt-2"
-              >
-                {OPTIONAL_CALL_LABEL}
               </Link>
               {pkg.exampleCTA && pkg.exampleUrl && (
                 <Link
@@ -374,18 +358,6 @@ export default async function WebsitePackagePage({
       </section>
 
       {/* =============================================
-          PRINT SHOP ADD-ON
-          ============================================= */}
-      {isSpark ? (
-        <PrintShopAddOn
-          heading={`Pair The Spark with Print Shop for ${PRINT_SHOP.priceLabel}`}
-          trackLabel="Spark details: Print Shop"
-        />
-      ) : (
-        <PrintShopAddOn variant="banner" trackLabel={`${pkg.name} details: Print Shop`} />
-      )}
-
-      {/* =============================================
           UPGRADE + BUNDLE
           ============================================= */}
       <section className="py-24 lg:py-28">
@@ -488,20 +460,6 @@ export default async function WebsitePackagePage({
             })}
           </div>
         </nav>
-        <nav aria-label="Areas we serve" className="max-w-[1400px] mx-auto px-6 lg:px-10 mt-12">
-          <p className="eyebrow mb-6">Areas We Serve</p>
-          <div className="flex flex-wrap gap-3">
-            {locations.map((location) => (
-              <Link
-                key={location.slug}
-                href={`/locations/${location.slug}`}
-                className="glass rounded-full inline-flex items-center min-h-10 px-4 text-body text-xs hover:bg-paper hover:text-ink transition-colors"
-              >
-                {location.city} web design
-              </Link>
-            ))}
-          </div>
-        </nav>
       </section>
 
       {/* =============================================
@@ -544,9 +502,9 @@ export default async function WebsitePackagePage({
                 : `Ready to start ${pkg.name}?`}
             </h2>
             <p className="text-muted text-sm leading-relaxed mb-10 max-w-lg">
-              Tell us about your business and what you need the site to do. You&apos;ll talk with
-              James, the founder, and get an honest recommendation and an exact quote, even if you
-              don&apos;t hire us.
+              Tell us about your business and what you need the site to do. James, the founder,
+              replies with a written proposal: an honest recommendation and an exact quote, even if
+              you don&apos;t hire us. No call needed.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
@@ -566,19 +524,11 @@ export default async function WebsitePackagePage({
                   {pkg.exampleCTA}
                 </Link>
               )}
-              <Link
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-glass text-center"
-              >
-                {OPTIONAL_CALL_LABEL}
-              </Link>
             </div>
             <p className="mt-6 text-muted text-xs">
               Prefer to talk?{" "}
               <Link href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
-                Book a 15-min call
+                {OPTIONAL_CALL_LABEL}
               </Link>{" "}
               or{" "}
               <Link href="tel:+12168897822" className="underline hover:text-ink">

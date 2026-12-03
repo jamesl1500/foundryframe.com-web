@@ -490,9 +490,9 @@ export default async function LaunchBundlePage({
               Ready to launch with {bundle.name}?
             </h2>
             <p className="mt-6 text-white/80 text-base leading-relaxed max-w-lg">
-              Tell us about your business and your launch date. You&apos;ll talk with James, the
-              founder, and get an honest recommendation and an exact quote, even if you don&apos;t
-              hire us.
+              Tell us about your business and your launch date. James, the founder, replies with a
+              written proposal: an honest recommendation and an exact quote, even if you don&apos;t
+              hire us. No call needed.
             </p>
             <div className="flex flex-wrap gap-3 mt-10">
               <Link

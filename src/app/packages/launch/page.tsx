@@ -230,7 +230,7 @@ export default function LaunchBundlesPage() {
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs uppercase tracking-[0.3em] text-body">Bundle 02</span>
                 <span className="text-xs uppercase tracking-widest bg-ink text-white px-3 py-1 font-bold rounded-full">
-                  Most Popular
+                  Recommended
                 </span>
               </div>
               <p className="text-lg uppercase tracking-widest text-muted mb-2">{bundles[1].name}</p>

@@ -141,7 +141,7 @@ export default function BlogPage() {
         intro={
           <>
             <p>
-              Design, strategy, and business insights from the team at Foundry
+              Web design and small business insights from James at Foundry
               Frame — practical takeaways you can use today.
             </p>
           </>

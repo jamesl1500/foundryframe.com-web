@@ -11,33 +11,33 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/analytics";
-import { BUSINESS_HOURS_LINES } from "@/lib/site-facts";
+import { BUILDER_HREF, BUSINESS_HOURS_LINES, OPTIONAL_CALL_LABEL, SPARK_PRICE } from "@/lib/site-facts";
 
-/* --- Footer Navigation Columns --- */
+/* --- Footer Navigation Columns ---
+   The header only links to the website pages, so this is where every
+   other offer (bundles, maintenance, marketing, print, services) lives. */
 const footerColumns = [
   {
-    title: "Agency",
+    title: "Websites",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Services", href: "/services" },
-      { label: "Packages", href: "/packages" },
-      { label: "Launch Bundles", href: "/packages/launch" },
-      { label: "Maintenance Plans", href: "/packages/maintenance" },
-      { label: "Print Shop (New)", href: "/packages/print-shop" },
-      { label: "Free Website Audit", href: "/audit" },
+      { label: "The Spark", href: "/packages/website/spark" },
+      { label: "The Blueprint", href: "/packages/website/blueprint" },
+      { label: "The Architect", href: "/packages/website/architect" },
+      { label: "The Monument", href: "/packages/website/monument" },
+      { label: "Compare Packages", href: "/packages/website" },
+      { label: "Get a Quote", href: BUILDER_HREF },
       { label: "Founding Clients", href: "/founding" },
-      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Services",
+    title: "More Services",
     links: [
-      { label: "Web Design", href: "/services/web-design" },
-      { label: "Branding", href: "/services/branding" },
-      { label: "Social Media", href: "/services/social-media" },
-      { label: "Graphic Design", href: "/services/graphic-design" },
-      { label: "Advertising", href: "/services/advertising" },
-      { label: "Digital Strategy", href: "/services/strategy" },
+      { label: "Launch Bundles", href: "/packages/launch" },
+      { label: "Hosting & Maintenance", href: "/packages/maintenance" },
+      { label: "Marketing Packages", href: "/packages/marketing" },
+      { label: "Print Shop", href: "/packages/print-shop" },
+      { label: "Branding & Design", href: "/services" },
+      { label: "Free Website Audit", href: "/audit" },
     ],
   },
   {
@@ -46,19 +46,18 @@ const footerColumns = [
       { label: "Lorain Web Design", href: "/locations/lorain-oh" },
       { label: "Elyria Web Design", href: "/locations/elyria-oh" },
       { label: "Cleveland Web Design", href: "/locations/cleveland-oh" },
-      { label: "Westlake Web Design", href: "/locations/westlake-oh" },
-      { label: "Columbus Web Design", href: "/locations/columbus-oh" },
       { label: "All Areas We Serve", href: "/locations" },
-      { label: "Restaurant Websites", href: "/industries/restaurants" },
-      { label: "Contractor Websites", href: "/industries/contractors" },
-      { label: "All Industries", href: "/industries" },
+      { label: "Websites by Industry", href: "/industries" },
     ],
   },
   {
-    title: "Resources",
+    title: "Company",
     links: [
+      { label: "About", href: "/about" },
+      { label: "Work", href: "/case-studies" },
       { label: "Blog", href: "/blog" },
       { label: "FAQ", href: "/faq" },
+      { label: "Contact", href: "/contact" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
     ],
@@ -83,7 +82,7 @@ export default function Footer() {
           className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-molten text-ink px-6 lg:px-10 py-6 border-b-[1.5px] border-ink"
         >
           <span className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">
-            New business? Start with <em className="serif-accent">The Spark</em> &mdash; from $1,500.
+            New business? Start with <em className="serif-accent">The Spark</em> &mdash; from ${SPARK_PRICE.toLocaleString("en-US")}.
           </span>
           <span className="inline-flex items-center gap-3 text-sm font-semibold">
             See what&apos;s included
@@ -111,8 +110,8 @@ export default function Footer() {
                 />
               </Link>
               <p className="text-white/65 text-sm leading-relaxed max-w-xs">
-                A creative agency based in Ohio. We build brands,
-                craft visuals, and design digital experiences.
+                Custom, hand-coded websites for small businesses, designed and
+                built by James Latten in Lorain, Ohio.
               </p>
 
               {/* Contact */}
@@ -142,7 +141,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="btn btn-ghost-light mt-4 min-h-10 px-4 text-sm"
                 >
-                  Book a 15-min call &rarr;
+                  {OPTIONAL_CALL_LABEL} &rarr;
                 </a>
               </div>
 
