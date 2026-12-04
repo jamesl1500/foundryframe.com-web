@@ -80,12 +80,26 @@ export const GOOGLE_REVIEWS = [
   },
 ] as const;
 
-/* --- How we work: no meetings required ---
-   Every project runs in writing: a written proposal, a deposit, progress
-   in the client portal with short recorded walkthroughs instead of calls,
-   then sign-off and launch. A short call stays available for anyone who
-   wants one, but it's never a required step. The homepage strip, package
-   pages, contact page, and chat assistant all read from here. */
+/* --- How we work: built for busy owners ---
+   Fixed-price packages are bought online: pick a package, send everything
+   in one form (logo, domain, hours, service areas), and check out, paying
+   in full or monthly. James reaches out within one business day. From
+   there the project runs in writing: progress in the client portal with
+   short recorded walkthroughs instead of calls, then sign-off and launch.
+   Custom work starts with a written proposal instead. A short call stays
+   available for anyone who wants one, but it's never a required step. The
+   homepage strip, package pages, builder, FAQ, and chat all read from here. */
+export const EASY_START = {
+  /** Short promise for headlines and meta descriptions. */
+  promise: "Start your website in about 10 minutes. No meetings.",
+  /** One sentence on how it works. */
+  how: "Pick a package, send your logo and business details in one form, and check out online. Pay in full or monthly.",
+  /** The longer pitch for busy owners. */
+  pitch:
+    "You're busy running a business, so starting a website shouldn't mean sales calls, back-and-forth emails, or a week waiting on a quote. Pick a package, fill in one form with your logo, domain, hours, and service areas, and check out online. James reaches out within one business day, and the rest happens in writing on your schedule.",
+} as const;
+export const START_ONLINE_LABEL = "Start your website online";
+
 export const CLIENT_PORTAL = {
   name: "Binx",
   url: "https://www.binxportal.com",
@@ -97,27 +111,27 @@ export const PROPOSAL_CTA_LABEL = "Request a proposal";
 export const PROPOSAL_HREF = "/contact#start";
 
 /* --- Package builder ---
-   The fastest way to a price: build a package, get an itemized quote
-   sheet instantly (on screen and by email), then a written proposal
-   within one business day. Header, homepage, and packages pages link here. */
+   The fastest way to start: build a package and check out online, or get
+   an itemized quote sheet instantly (on screen and by email) and a written
+   proposal within one business day. Header, homepage, and packages pages
+   link here. */
 export const BUILDER_HREF = "/packages/builder";
 export const BUILDER_CTA_LABEL = "Build your package";
 export const BUILDER_STEPS = [
-  { title: "Build your package", detail: "Pick a website or bundle, add extras, and watch the price update as you go." },
-  { title: "Get your quote sheet", detail: "An itemized quote sheet appears instantly, ready to save as a PDF, with a copy sent to your inbox." },
-  { title: "Receive your proposal", detail: "James emails your written proposal with the confirmed price within one business day." },
+  { title: "Build your package", detail: "Pick a website or bundle, add extras like Print Shop, and watch the price update as you go." },
+  { title: "Send your details once", detail: "Your logo, domain, hours, and service areas in one short form. No calls, no back-and-forth emails." },
+  { title: "Check out online", detail: "Pay in full or monthly. James reaches out within one business day. Need something custom? Get a quote sheet instead." },
 ] as const;
 
 export const HOW_WE_WORK_STEPS = [
   {
-    step: "Proposal",
+    step: "Pick and check out",
     description:
-      "Tell us about your business in a short form. You get a written proposal with the scope, price, and timeline. No call needed.",
+      "Choose a package online, send your logo and business details in one form, and pay in full or monthly. Custom project? Request a written proposal instead.",
   },
   {
-    step: "Deposit",
-    description:
-      "Approve the proposal and pay the deposit. That reserves your spot, and work starts right away.",
+    step: "Kickoff in one business day",
+    description: `James reaches out within one business day with your ${CLIENT_PORTAL.name} client portal and a short questionnaire. No kickoff meeting needed.`,
   },
   {
     step: "Build with written updates",
@@ -165,6 +179,54 @@ export const SPARK_MONTHLY = {
 /** e.g. "$0 down, $149/mo for 12 months (about $1,788 total)". */
 export const SPARK_MONTHLY_PRICE_TEXT = `$0 down, ${usd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months (about ${usd(SPARK_MONTHLY.total)} total)`;
 export const SPARK_MONTHLY_TEXT = `${SPARK_MONTHLY_PRICE_TEXT}, with hosting and Steady care included. After ${SPARK_MONTHLY.months} months it drops to ${usd(SPARK_MONTHLY.after)}/mo, and the site is yours once the ${SPARK_MONTHLY.months}th payment is made.`;
+
+/* --- Website Monthly: The Blueprint and The Architect ---
+   The build price spread evenly over 12 or 24 months (rounded up to the
+   dollar), with Steady care and hosting bundled at its usual rate. After the
+   last payment the site is theirs outright and billing drops to Steady.
+   MONTHLY_PREMIUM_PERCENT adds a financing margin to the installment if
+   it's ever needed; at 0 the monthly route costs the same as paying up front. */
+export const STEADY_CARE_MONTHLY = 99;
+export const WEBSITE_MONTHLY_TERMS = [12, 24] as const;
+export type WebsiteMonthlyTerm = (typeof WEBSITE_MONTHLY_TERMS)[number];
+export const MONTHLY_PREMIUM_PERCENT = 0;
+
+/** The build part of a monthly payment, e.g. $2,500 over 24 months = $105. */
+export function websiteInstallment(buildPrice: number, months: number) {
+  return Math.ceil((buildPrice * (1 + MONTHLY_PREMIUM_PERCENT / 100)) / months);
+}
+
+/** The full monthly payment during the term: installment plus Steady care. */
+export function websiteMonthlyRate(buildPrice: number, months: number) {
+  return websiteInstallment(buildPrice, months) + STEADY_CARE_MONTHLY;
+}
+
+/** e.g. "$204/mo for 24 months, Steady care included, then $99/mo". */
+export function websiteMonthlyText(buildPrice: number, months: number) {
+  return `${usd(websiteMonthlyRate(buildPrice, months))}/mo for ${months} months with hosting and Steady care included, then ${usd(STEADY_CARE_MONTHLY)}/mo. The site is yours once the ${months}th payment is made`;
+}
+
+export const BLUEPRINT_PRICE = 2500;
+export const ARCHITECT_PRICE = 3500;
+
+/** e.g. "$308/mo for 12 months or $204/mo for 24 months". */
+export function websiteMonthlyOptionsText(buildPrice: number) {
+  return WEBSITE_MONTHLY_TERMS.map((months) => `${usd(websiteMonthlyRate(buildPrice, months))}/mo for ${months} months`).join(" or ");
+}
+
+/** How The Blueprint and The Architect can be paid for; FAQ, chat, and package pages. */
+export const WEBSITE_PAYMENT_TEXT = `The Blueprint and The Architect can be paid in full at checkout, or monthly with hosting and Steady care included: The Blueprint is ${websiteMonthlyOptionsText(BLUEPRINT_PRICE)}, and The Architect is ${websiteMonthlyOptionsText(ARCHITECT_PRICE)}. After the last payment the site is yours outright and billing drops to ${usd(STEADY_CARE_MONTHLY)}/mo for Steady care.`;
+
+/* --- Online checkout ---
+   Fixed-price packages (The Spark, The Blueprint, The Architect, and the
+   priced launch bundles) can be bought online. Checkout, the terms page,
+   and the confirmation emails all read the refund promise from here. */
+export const CHECKOUT_HREF = "/checkout";
+export const CHECKOUT_CTA_LABEL = "Continue to checkout";
+export const CHECKOUT_REFUND_TEXT =
+  "Change your mind before you approve your homepage design and we refund everything you've paid.";
+export const CHECKOUT_FOLLOW_UP = "one business day";
+export const CHECKOUT_TEXT = `The Spark, The Blueprint, The Architect, and the Ignite, Velocity, and Ascend launch bundles can be bought online: build the package, fill in your business details, logo, and domain, and pay securely. James reaches out within ${CHECKOUT_FOLLOW_UP}. ${CHECKOUT_REFUND_TEXT}`;
 
 /** Split-payment options when paying for a Spark site outright. */
 export function sparkSplitText(price: number = SPARK_PRICE) {

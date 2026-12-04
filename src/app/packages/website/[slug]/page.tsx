@@ -28,7 +28,16 @@ import {
   faqPage,
 } from "@/lib/seo/schema";
 import FoundingPriceTag from "@/components/FoundingPriceTag";
-import { OPTIONAL_CALL_LABEL, PROPOSAL_HREF, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
+import {
+  CHECKOUT_HREF,
+  EASY_START,
+  OPTIONAL_CALL_LABEL,
+  PROPOSAL_HREF,
+  SPARK_MONTHLY,
+  SPARK_PRICE,
+} from "@/lib/site-facts";
+import { checkoutEligibility } from "@/lib/checkout/plan";
+import { monthlyTermFor } from "@/lib/package-builder/catalog";
 
 /* Hero photo for each tier */
 const tierPhotos: Record<string, PhotoKey> = {
@@ -92,6 +101,36 @@ export default async function WebsitePackagePage({
   const priceLabel = pkg.pricePrefix ? `${pkg.pricePrefix} ${pkg.price}` : pkg.price;
   const isCustom = pkg.price === "Custom";
   const upgrade = pkg.upgrade ? getWebsitePackage(pkg.upgrade.slug) : undefined;
+  /* Fixed-price tiers are bought online; custom ones start with a proposal. */
+  const canBuyOnline = checkoutEligibility({ foundationId: pkg.slug, maintenanceId: null, marketingId: null, addons: {} }).ok;
+  const ctaHref = canBuyOnline ? `${CHECKOUT_HREF}?package=${pkg.slug}` : PROPOSAL_HREF;
+  const cheapestMonthly = (["monthly_24", "spark_monthly"] as const)
+    .map((plan) => monthlyTermFor(plan, pkg.slug))
+    .find((term) => term !== null);
+  const offers = [
+    {
+      "@type": "Offer",
+      name: pkg.name,
+      url: pageUrl,
+      priceSpecification: parsePriceSpecification(priceLabel),
+    },
+    ...(cheapestMonthly
+      ? [
+          {
+            "@type": "Offer",
+            name: `${pkg.name}, ${cheapestMonthly.months} monthly payments`,
+            url: pageUrl,
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: cheapestMonthly.rate,
+              priceCurrency: "USD",
+              unitText: "MONTH",
+              billingDuration: cheapestMonthly.months,
+            },
+          },
+        ]
+      : []),
+  ];
 
   const structuredData = [
     {
@@ -104,12 +143,7 @@ export default async function WebsitePackagePage({
       description: pkg.metaDescription,
       provider: { "@id": ORGANIZATION_ID },
       areaServed: AREA_SERVED,
-      offers: {
-        "@type": "Offer",
-        name: pkg.name,
-        url: pageUrl,
-        priceSpecification: parsePriceSpecification(priceLabel),
-      },
+      offers,
     },
     breadcrumbList([
       { name: "Packages", path: "/packages" },
@@ -188,14 +222,28 @@ export default async function WebsitePackagePage({
                   included.
                 </p>
               )}
+              {!isSpark && cheapestMonthly && (
+                <p className="text-sm text-body -mt-3 mb-5">
+                  Or from <span className="font-semibold text-ink">${cheapestMonthly.rate}/mo</span> over{" "}
+                  {cheapestMonthly.months} months, hosting and care included.
+                </p>
+              )}
               {isSpark && <FoundingPriceTag price={SPARK_PRICE} className="mb-5" />}
               <Link
-                href={PROPOSAL_HREF}
+                href={ctaHref}
                 data-track={`Package details hero: ${pkg.name}`}
                 className={`btn flex text-center ${isSpark ? "btn-molten" : "btn-primary"}`}
               >
                 {pkg.cta}
               </Link>
+              {canBuyOnline && (
+                <p className="mt-3 text-xs text-muted text-center">
+                  Buy online in about 10 minutes.{" "}
+                  <Link href={PROPOSAL_HREF} className="underline hover:text-ink">
+                    Or request a proposal
+                  </Link>
+                </p>
+              )}
               {pkg.exampleCTA && pkg.exampleUrl && (
                 <Link
                   href={pkg.exampleUrl}
@@ -502,18 +550,23 @@ export default async function WebsitePackagePage({
                 : `Ready to start ${pkg.name}?`}
             </h2>
             <p className="text-muted text-sm leading-relaxed mb-10 max-w-lg">
-              Tell us about your business and what you need the site to do. James, the founder,
-              replies with a written proposal: an honest recommendation and an exact quote, even if
-              you don&apos;t hire us. No call needed.
+              {canBuyOnline
+                ? `${EASY_START.how} James reaches out within one business day. Want to talk it through in writing first? Request a proposal for an honest recommendation, even if you don't hire us.`
+                : "Tell us about your business and what you need the site to do. James, the founder, replies with a written proposal: an honest recommendation and an exact quote, even if you don't hire us. No call needed."}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href={PROPOSAL_HREF}
+                href={ctaHref}
                 data-track={`Package details CTA: ${pkg.name}`}
                 className="btn btn-primary text-center"
               >
                 {pkg.cta}
               </Link>
+              {canBuyOnline && (
+                <Link href={PROPOSAL_HREF} className="btn btn-glass text-center">
+                  Request a proposal
+                </Link>
+              )}
               {pkg.exampleCTA && pkg.exampleUrl && (
                 <Link
                   href={pkg.exampleUrl}

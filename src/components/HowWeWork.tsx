@@ -1,8 +1,9 @@
 /**
  * How We Work - Foundry Frame
  * =============================
- * The no-meetings process as a four-step strip: proposal, deposit, build
- * with written updates, approve and launch. Below it, the three things that
+ * The no-meetings process as a four-step strip: pick and check out online,
+ * kickoff within a business day, build with written updates, approve and
+ * launch. Below it, the three things that
  * make it work: the Binx client portal, recorded walkthroughs instead of
  * calls, and an optional short call for anyone who'd rather talk.
  * Steps and links come from lib/site-facts.ts.
@@ -19,8 +20,10 @@ import {
   HOW_WE_WORK_STEPS,
   OPTIONAL_CALL_LABEL,
   OPTIONAL_CALL_MINUTES,
+  BUILDER_HREF,
   PROPOSAL_CTA_LABEL,
   PROPOSAL_HREF,
+  START_ONLINE_LABEL,
 } from "@/lib/site-facts";
 
 type HowWeWorkProps = {
@@ -89,9 +92,9 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
             </h2>
           </div>
           <p className="max-w-sm text-body leading-relaxed">
-            You&apos;re busy running a business. Every project runs in writing,
-            from the first proposal to launch day, so you never have to block
-            out an afternoon for a status call.
+            You&apos;re busy running a business. Start your website online in
+            about ten minutes, and everything after that runs in writing, so you
+            never have to block out an afternoon for a sales or status call.
           </p>
         </FadeIn>
 
@@ -132,13 +135,20 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
-            href={proposalHref}
-            data-track={`${trackLabel}: request a proposal`}
+            href={BUILDER_HREF}
+            data-track={`${trackLabel}: start online`}
             className="btn btn-molten min-h-14 px-7 text-base"
           >
-            {PROPOSAL_CTA_LABEL} <span aria-hidden="true">&rarr;</span>
+            {START_ONLINE_LABEL} <span aria-hidden="true">&rarr;</span>
           </Link>
-          <span className="text-sm text-muted">Takes about two minutes. No call needed.</span>
+          <Link
+            href={proposalHref}
+            data-track={`${trackLabel}: request a proposal`}
+            className="btn btn-glass min-h-14 px-7 text-base"
+          >
+            {PROPOSAL_CTA_LABEL}
+          </Link>
+          <span className="text-sm text-muted">Custom project? A written proposal takes about two minutes to request.</span>
         </div>
       </div>
     </section>

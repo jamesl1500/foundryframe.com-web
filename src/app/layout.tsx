@@ -131,7 +131,7 @@ export const metadata: Metadata = {
     template: "%s | Foundry Frame",
   },
   description:
-    "Foundry Frame is an Ohio web design and branding agency in Lorain. We build custom, conversion-focused websites and brand systems for small businesses and growth brands. Founded in 2026.",
+    "Foundry Frame is an Ohio web design agency in Lorain building custom websites for busy small business owners. Buy online in about 10 minutes, pay in full or monthly, no meetings.",
   keywords: [
     "Ohio web design agency",
     "Lorain web design",
@@ -158,7 +158,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Foundry Frame | Ohio Web Design & Branding Agency",
     description:
-      "An Ohio web design and branding agency building custom, conversion-focused websites for small businesses and growth brands. Founder-led, friendly, results-focused.",
+      "Custom websites for busy small business owners. Pick a package, send your details once, and check out online in about 10 minutes. Pay in full or monthly.",
     url: "/",
     type: "website",
     locale: "en_US",
@@ -176,7 +176,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Foundry Frame | Ohio Web Design & Branding Agency",
     description:
-      "An Ohio web design and branding agency building custom, conversion-focused websites for small businesses and growth brands.",
+      "Custom websites for busy small business owners. Buy online in about 10 minutes, pay in full or monthly, no meetings.",
     images: ["/twitter-image"],
   },
   /* Set via `other` rather than twitter.site: pages define their own

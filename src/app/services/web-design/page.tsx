@@ -17,7 +17,13 @@ import { websitePackages } from "@/lib/packages/website";
 import { citiesOf, locations } from "@/lib/seo/locations";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
-import { OPTIONAL_CALL_LABEL, PROPOSAL_CTA_LABEL, PROPOSAL_HREF } from "@/lib/site-facts";
+import {
+  BUILDER_HREF,
+  OPTIONAL_CALL_LABEL,
+  PROPOSAL_CTA_LABEL,
+  PROPOSAL_HREF,
+  START_ONLINE_LABEL,
+} from "@/lib/site-facts";
 import { BOOKING_URL } from "@/lib/analytics";
 
 const siteUrl = "https://www.foundryframe.com";
@@ -25,7 +31,7 @@ const siteUrl = "https://www.foundryframe.com";
 export const metadata: Metadata = {
   title: "Web Design & Development Services",
   description:
-    "Custom web design and development from Foundry Frame. Hand-coded, fast, mobile-first, SEO-ready websites built to convert, starting at $1,500. No templates.",
+    "Custom, hand-coded websites from $1,500 or $149/mo. Built for busy owners: buy online in about 10 minutes, send your details once, and get updates in writing. No meetings.",
   alternates: {
     canonical: "/services/web-design",
   },
@@ -281,16 +287,16 @@ export default function WebDesignServicePage() {
         }
         intro={
           <p>
-            Custom-coded, conversion-focused websites — built with Next.js and React, not templates. This is the work we&apos;re best known for.
+            Custom-coded, conversion-focused websites — built with Next.js and React, not templates. This is the work we&apos;re best known for, and you can start it online in about ten minutes without a single sales call.
           </p>
         }
         actions={
           <>
             <Link
-              href={PROPOSAL_HREF}
+              href={BUILDER_HREF}
               className="btn btn-primary min-h-13 px-7"
             >
-              {PROPOSAL_CTA_LABEL}
+              {START_ONLINE_LABEL}
             </Link>
             <Link
               href="/packages/website/spark"
@@ -605,12 +611,19 @@ export default function WebDesignServicePage() {
             <p className="text-body text-sm leading-relaxed mb-10 max-w-lg">
               Custom websites starting at $1,500. No templates, no fluff — built
               to convert visitors into paying clients and delivered in 4–12
-              weeks, with no meetings required.
+              weeks, with no meetings required. Buy a package online in about
+              ten minutes, or request a written proposal for anything custom.
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href={BUILDER_HREF}
+                className="btn btn-primary"
+              >
+                {START_ONLINE_LABEL}
+              </Link>
               <Link
                 href={PROPOSAL_HREF}
-                className="btn btn-primary"
+                className="btn btn-glass"
               >
                 {PROPOSAL_CTA_LABEL}
               </Link>

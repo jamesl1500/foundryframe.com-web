@@ -87,6 +87,26 @@ Quotes show up in `/admin/quotes`, where each one can be moved through New, Cont
 
 Before first use, apply `supabase/migrations/20260929000000_package_quotes.sql` to the Supabase project. Until then, quotes are still emailed but not saved.
 
+## Online Checkout
+
+Fixed-price packages (The Spark, The Blueprint, The Architect, and the Ignite, Velocity, and Ascend bundles) can be bought online. When a package in the builder qualifies, the builder shows **Continue to checkout**, which opens `/checkout?p=<selection>`. Package pages can also link straight to `/checkout?package=blueprint&plan=monthly_24`. The Monument, Apex, marketing plans, floor-priced add-ons (e-commerce setup, social media), and the Spark split and pay-after-design plans still go through a quote sheet and written proposal. `src/lib/checkout/plan.ts` holds these rules.
+
+How a purchase flows:
+
+1. `/checkout` collects the intake: contact, business name, website name, what the business does, service areas, hours, address, current site, domain (owned, to register, or undecided), page count (capped at the package's pages plus extra pages bought), logo upload (or "I don't have a logo yet"; optional for bundles, which include logo design), brand colors, sites they like, and acceptance of the terms at `/terms#checkout`.
+2. `/api/checkout` re-prices everything from the catalog, saves the order as `pending` in `website_orders`, stores the logo in the private `checkout-logos` bucket, and returns a Stripe Checkout URL.
+3. Stripe calls `/api/stripe/webhook`. On payment it marks the order `paid` and emails the client and jlatten@/leads@ (with a 7-day logo link). For monthly plans it also puts the subscription on a schedule that drops the build installment after the last payment, leaving only the care plan. That's the point the site becomes the client's.
+4. Orders are listed at `/admin/orders` (with logo downloads and a status picker). Refunds and subscription changes happen in the Stripe Dashboard.
+
+Payment plans: **Pay in full** (build and extras today; a chosen maintenance plan starts at launch from the saved card, as a manual step in Stripe), **Spark Monthly** ($149/mo × 12), and **12 or 24 monthly payments** for The Blueprint and The Architect (`ceil(price / months)` plus $99 Steady care, set in `site-facts.ts`, where `MONTHLY_PREMIUM_PERCENT` can add a financing margin). One-time extras such as Print Shop are charged with the first payment. The Founding Client discount is the `FOUNDING` promotion code, which takes 20% off The Spark and the launch bundles only.
+
+Setup, per Stripe account (test first, then live):
+
+1. Apply `supabase/migrations/20261204000000_website_orders.sql` (it also creates the `checkout-logos` bucket).
+2. `STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mts` creates the products (fixed IDs from `src/lib/checkout/products.ts`), the Founding coupon, and the `FOUNDING` code. Prices aren't stored in Stripe; checkout sends them from the catalog.
+3. In Stripe, add a webhook endpoint at `https://www.foundryframe.com/api/stripe/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, and `invoice.payment_failed`. Set its signing secret as `STRIPE_WEBHOOK_SECRET`. Locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+4. Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel. Without the secret key, checkout returns a friendly "email us" message.
+
 ## Founding Clients
 
 `/founding` is the landing page for the Founding Client offer, with a short application (name, email, business, current URL, timeline, budget range). `/api/founding` saves each application to the `founding_applications` table and emails it to jlatten@foundryframe.com and leads@foundryframe.com. Applications are listed at `/admin/founding`. The number of open spots lives in `src/lib/site-facts.ts` and feeds the homepage stat and the page copy.

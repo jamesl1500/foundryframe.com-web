@@ -7,18 +7,20 @@ import {
   FOUNDATIONS,
   MAINTENANCE_PLANS,
   MARKETING_PLANS,
-  PAYMENT_PLANS,
   addonUnavailableReason,
+  findFoundation,
   formatLineAmount,
   formatUsd,
   paymentPlanAvailable,
+  paymentPlansFor,
   priceQuote,
   type MonthlyOption,
   type PackageSelection,
   type PricedQuote,
 } from "@/lib/package-builder/catalog";
 import type { QuoteSheet } from "@/lib/package-builder/quote-sheet";
-import { ANY_BUDGET_TEXT, OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
+import { checkoutEligibility, encodeSelection } from "@/lib/checkout/plan";
+import { ANY_BUDGET_TEXT, CHECKOUT_CTA_LABEL, CHECKOUT_HREF, CHECKOUT_REFUND_TEXT, OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -270,6 +272,9 @@ export default function PackageBuilder() {
   const [emailed, setEmailed] = useState(false);
 
   const quote = useMemo(() => priceQuote(selection), [selection]);
+  const payOptions = paymentPlansFor(selection.foundationId);
+  const eligibility = checkoutEligibility(selection);
+  const checkoutHref = eligibility.ok ? `${CHECKOUT_HREF}?p=${encodeSelection(selection)}` : null;
   const websites = FOUNDATIONS.filter((option) => option.group === "website");
   const bundles = FOUNDATIONS.filter((option) => option.group === "bundle");
   const noWebsite = FOUNDATIONS.find((option) => option.group === "none");
@@ -290,7 +295,7 @@ export default function PackageBuilder() {
         onClick={() =>
           update({
             foundationId: option.id,
-            // Split and monthly options are Spark-only; reset when leaving it.
+            // Payment plans depend on the package; reset to Pay in full when one doesn't apply.
             ...(paymentPlanAvailable(selection.paymentPlan ?? "standard", option.id) ? {} : { paymentPlan: "standard" }),
           })
         }
@@ -389,12 +394,14 @@ export default function PackageBuilder() {
         >
           <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3">Websites</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">{websites.map(foundationCard)}</div>
-          {selection.foundationId === "spark" && (
+          {payOptions.length > 1 && (
             <div className="mb-8 rounded-card border-[1.5px] border-ink bg-molten-soft p-5">
-              <p className="text-xs uppercase tracking-[0.3em] text-ink mb-1">How do you want to pay for The Spark?</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-ink mb-1">
+                How do you want to pay for {findFoundation(selection.foundationId)?.name}?
+              </p>
               <p className="text-sm text-body mb-4">{ANY_BUDGET_TEXT}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {PAYMENT_PLANS.map((plan) => (
+                {payOptions.map((plan) => (
                   <OptionCard
                     key={plan.id}
                     selected={(selection.paymentPlan ?? "standard") === plan.id}
@@ -586,15 +593,34 @@ export default function PackageBuilder() {
 
       <aside className="lg:sticky lg:top-28 pt-10">
         <QuoteSummary quote={quote}>
-          <a
-            href="#pb-name"
-            className="btn btn-primary mt-6 flex text-center"
-          >
-            Get my quote sheet
-          </a>
-          <p className="mt-3 text-xs text-muted text-center">
-            Instant quote sheet &middot; Written proposal within one business day
-          </p>
+          {checkoutHref ? (
+            <>
+              <a href={checkoutHref} className="btn btn-primary mt-6 flex text-center">
+                {CHECKOUT_CTA_LABEL}
+              </a>
+              <p className="mt-3 text-xs text-muted text-center">
+                Share your project details and pay securely. {CHECKOUT_REFUND_TEXT}
+              </p>
+              <a
+                href="#pb-name"
+                className="mt-4 block text-sm text-center text-ink underline underline-offset-4 decoration-molten decoration-2"
+              >
+                Not ready? Get a free quote sheet instead
+              </a>
+            </>
+          ) : (
+            <>
+              <a href="#pb-name" className="btn btn-primary mt-6 flex text-center">
+                Get my quote sheet
+              </a>
+              <p className="mt-3 text-xs text-muted text-center">
+                Instant quote sheet &middot; Written proposal within one business day
+              </p>
+              {!eligibility.ok && quote.lines.length > 0 && (
+                <p className="mt-3 text-xs text-muted text-center">{eligibility.reason}</p>
+              )}
+            </>
+          )}
         </QuoteSummary>
       </aside>
     </div>

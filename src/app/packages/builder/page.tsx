@@ -2,9 +2,9 @@
  * Package Builder - Foundry Frame
  * =================================
  * Visitors assemble their own package (website or launch bundle, add-ons,
- * maintenance, marketing), see live pricing, and get an itemized quote
- * sheet to keep (on screen and by email). James follows up with a written
- * proposal within one business day.
+ * maintenance, marketing), see live pricing, and either check out online
+ * (fixed-price packages) or get an itemized quote sheet to keep (on screen
+ * and by email) with a written proposal within one business day.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -16,9 +16,9 @@ import { breadcrumbList } from "@/lib/seo/schema";
 import PackageBuilder from "@/components/PackageBuilder";
 import { BUILDER_STEPS } from "@/lib/site-facts";
 
-const pageTitle = "Build Your Package — Instant Website Quote";
+const pageTitle = "Build Your Website Package & Check Out Online";
 const pageDescription =
-  "Build your own website, branding, and marketing package, get an itemized quote sheet instantly, and receive a written proposal within one business day.";
+  "Build your website package, send your details in one form, and check out online, paying in full or monthly. Or get an instant quote sheet. No meetings.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -56,12 +56,12 @@ export default function PackageBuilderPage() {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-6">Package Builder</p>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold text-ink leading-[0.9] tracking-tight max-w-4xl">
-            Build your package. Get your quote.
+            Build your package. Start today.
           </h1>
           <p className="text-body text-base mt-6 max-w-2xl">
-            Pick exactly what your business needs and watch the total update as you go. Send it and you get an
-            itemized quote sheet on the spot, yours to save or print, plus a copy by email. James then sends your
-            written proposal within one business day. No meetings, no obligation.
+            Pick exactly what your business needs and watch the total update as you go. Ready? Check out online,
+            pay in full or monthly, and James reaches out within one business day. Still deciding? Get an itemized
+            quote sheet on the spot instead, with a written proposal to follow. No meetings either way.
           </p>
           <ol className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-3 max-w-5xl">
             {BUILDER_STEPS.map((step, index) => (

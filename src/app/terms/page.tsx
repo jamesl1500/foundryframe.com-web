@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbList } from "@/lib/seo/schema";
+import { CHECKOUT_REFUND_TEXT, SPARK_MONTHLY, STEADY_CARE_MONTHLY, WEBSITE_MONTHLY_TERMS } from "@/lib/site-facts";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -68,6 +69,45 @@ export default function TermsPage() {
             when applicable.
           </p>
 
+          <h2 id="checkout" className="pt-4 text-xl font-heading font-semibold text-ink scroll-mt-32">
+            Buying a Website Online
+          </h2>
+          <p>
+            When you buy a package at checkout, the price covers the scope listed
+            on that package&apos;s page, plus any extras you added. Work beyond that
+            scope is quoted in writing and only starts once you approve it.
+            Payments are processed by Stripe.
+          </p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>
+              <strong>Pay in full:</strong> the full package price is charged at
+              checkout. A maintenance plan you picked starts billing at launch,
+              using the card you paid with.
+            </li>
+            <li>
+              <strong>Monthly plans</strong> ({SPARK_MONTHLY.name}, and{" "}
+              {WEBSITE_MONTHLY_TERMS.join(" or ")} months for The Blueprint and The
+              Architect): the first payment is charged at checkout and the rest
+              monthly on the same date. Each payment includes hosting and Steady
+              care. After the final payment the site and its code are yours
+              outright, and billing continues at the Steady care rate ({`$${STEADY_CARE_MONTHLY}/mo`})
+              until you cancel it or move the site.
+            </li>
+            <li>
+              <strong>Ending a monthly plan early:</strong> you can cancel any time.
+              The remaining build balance must be paid before the site and code are
+              handed over to you; until then the site stays on our hosting.
+            </li>
+            <li>
+              <strong>Refunds:</strong> {CHECKOUT_REFUND_TEXT} After you approve the
+              homepage design, payments for work already done are non-refundable.
+            </li>
+            <li>
+              <strong>What you send us:</strong> you confirm you have the right to
+              use the logo, content, and domain you provide.
+            </li>
+          </ul>
+
           <h2 className="pt-4 text-xl font-heading font-semibold text-ink">
             Limitation of Liability
           </h2>
@@ -85,7 +125,7 @@ export default function TermsPage() {
           </p>
 
           <p className="pt-2 text-xs uppercase tracking-wider text-muted">
-            Last updated: May 2026
+            Last updated: December 2026
           </p>
         </div>
       </div>

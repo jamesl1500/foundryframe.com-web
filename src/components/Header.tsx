@@ -141,7 +141,7 @@ export default function Header() {
                 data-track="Header: Get a quote"
                 className="btn btn-primary min-h-10 px-5 text-sm"
               >
-                Get a Quote
+                Get Started
               </Link>
             </div>
 
@@ -218,7 +218,7 @@ export default function Header() {
                     className="btn btn-primary w-full"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    Get a Quote
+                    Get Started
                   </Link>
                 </div>
               </nav>

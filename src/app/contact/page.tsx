@@ -16,16 +16,18 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbList, ORGANIZATION_ID, webPage } from "@/lib/seo/schema";
 import { BOOKING_URL } from "@/lib/analytics";
 import {
+  BUILDER_HREF,
   BUSINESS_HOURS_LINES,
   BUSINESS_HOURS_PHRASE,
   OPTIONAL_CALL_LABEL,
   PROPOSAL_CTA_LABEL,
+  START_ONLINE_LABEL,
 } from "@/lib/site-facts";
 
 export const metadata: Metadata = {
   title: "Contact Us | Ohio Web Design Agency",
   description:
-    "Get in touch with Foundry Frame. Tell us about your project and let's create something extraordinary together. Based in Lorain, Ohio.",
+    "Contact Foundry Frame in Lorain, Ohio. Request a written proposal for custom work, or skip the back-and-forth and buy a website package online in about 10 minutes.",
   alternates: {
     canonical: "/contact",
   },
@@ -122,6 +124,13 @@ export default function ContactPage() {
               meetings. Rather talk first? James takes optional 15-minute calls{" "}
               {BUSINESS_HOURS_PHRASE}.
             </p>
+            <p>
+              Already know what you need?{" "}
+              <Link href={BUILDER_HREF} className="font-semibold text-ink underline underline-offset-4 hover:text-molten-deep">
+                {START_ONLINE_LABEL}
+              </Link>{" "}
+              in about ten minutes, with no proposal to wait on.
+            </p>
           </>
         }
         actions={
@@ -192,15 +201,15 @@ export default function ContactPage() {
                   {[
                     {
                       q: "How much does a custom website cost?",
-                      a: "Website packages start at $1,500 for a focused site. Most small business websites land between $2,500 and $3,500 depending on scope. Every number is a starting point — you'll get the exact figure in a written proposal, with no obligation.",
+                      a: "Website packages start at $1,500 for a focused site. Most small business websites land between $2,500 and $3,500 depending on scope. The Spark, The Blueprint, and The Architect can be bought online at the listed price, in full or monthly. Custom work gets an exact figure in a written proposal, with no obligation.",
                     },
                     {
                       q: "How quickly can we get started?",
-                      a: "Once the deposit is in, we typically kick off within a week. The Spark launches in 4–6 weeks and larger builds take up to 12. We take on a limited number of projects each quarter, so the sooner you send your details, the sooner we can reserve your slot.",
+                      a: "Buy a package online and James reaches out within one business day; custom projects kick off once the proposal is approved. The Spark launches in 4–6 weeks and larger builds take up to 12. We take on a limited number of projects each quarter, so the sooner you send your details, the sooner we can reserve your slot.",
                     },
                     {
                       q: "What does the process look like?",
-                      a: "Proposal → Deposit → Build with written updates → Approve and launch. You follow every milestone in your Binx client portal, design reviews come as short recorded walkthroughs instead of meetings, and nothing moves forward without your sign-off. An optional 15-minute call is there if you want one.",
+                      a: "Check out online (or approve a written proposal for custom work) → Kickoff in one business day → Build with written updates → Approve and launch. You follow every milestone in your Binx client portal, design reviews come as short recorded walkthroughs instead of meetings, and nothing moves forward without your sign-off. An optional 15-minute call is there if you want one.",
                     },
                   ].map(({ q, a }) => (
                     <details key={q} className="group border-b border-ink/10">

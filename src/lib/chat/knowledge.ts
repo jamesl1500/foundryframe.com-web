@@ -12,6 +12,8 @@
 
 import { BOOKING_URL } from "@/lib/analytics";
 import {
+  CHECKOUT_TEXT,
+  WEBSITE_PAYMENT_TEXT,
   BUSINESS_HOURS_LINES,
   CLIENT_PORTAL,
   ANY_BUDGET_TEXT,
@@ -48,7 +50,7 @@ Foundry Frame is a founder-led web design studio in Lorain, Ohio, founded in 202
 - Advertising (/services/advertising): campaign strategy, PPC and search, social ads, analytics.
 - Digital Strategy (/services/strategy): market research, content strategy, conversion optimization, quarterly reviews.
 
-Process (no meetings required): 1) Proposal: the client fills in a short form and gets a written proposal with scope, price, and timeline. 2) Deposit: approving the proposal and paying the deposit reserves the spot. 3) Build with written updates: progress is tracked in the client's Binx portal (${CLIENT_PORTAL.url}), and design reviews come as short recorded screen walkthroughs instead of calls. 4) Approve and launch: the client signs off in the portal and the site goes live. Nothing moves forward without the client's sign-off. Anyone who prefers to talk can book an optional ${OPTIONAL_CALL_MINUTES}-minute call, but it's never required.
+Process (no meetings required): 1) Pick and check out: the client builds a package, sends their logo and business details in one form, and pays online in full or monthly, in about 10 minutes (custom projects like The Monument get a written proposal instead). 2) Kickoff: James reaches out in writing within one business day to confirm details and reserve the build slot. 3) Build with written updates: progress is tracked in the client's Binx portal (${CLIENT_PORTAL.url}), and design reviews come as short recorded screen walkthroughs instead of calls. 4) Approve and launch: the client signs off in the portal and the site goes live. Nothing moves forward without the client's sign-off. Anyone who prefers to talk can book an optional ${OPTIONAL_CALL_MINUTES}-minute call, but it's never required.
 
 ## Website Packages (/packages/website)
 1. The Spark, starting at $1,500. For new businesses, freelancers, consultants, local service providers. Up to 5 custom pages, mobile-responsive, contact form with email notifications, Google Maps, on-page SEO foundations, basic Google Analytics, 2 revision rounds, 30-day post-launch support. Ways to pay: $1,500 up front is the lowest total, and can be split into ${sparkSplitText()}. Or ${SPARK_MONTHLY.name}: ${SPARK_MONTHLY_TEXT}
@@ -85,7 +87,8 @@ Every plan includes hosting on Vercel. Every plan covers WordPress core, plugin 
 - Revisions: The Spark 2 rounds, The Blueprint 3, The Architect 4, The Monument unlimited within scope. Extra rounds can be added for a fee.
 - Pricing: every listed price is a starting point. The exact number comes in a free, no-obligation written proposal.
 - Hosting: ${HOSTING_TEXT} Spark Monthly also includes hosting. Clients own their code, so a site can move to their own hosting account.
-- Payments: The Spark has its own options (split payments or ${SPARK_MONTHLY.name}, see above). Other projects are typically 50% upfront and 50% on completion; larger projects can use milestone payments. Bank transfer, credit card, and check are accepted.
+- Payments: The Spark has its own options (split payments or ${SPARK_MONTHLY.name}, see above). ${WEBSITE_PAYMENT_TEXT} Custom projects (The Monument, Apex) are typically 50% upfront and 50% on completion; larger projects can use milestone payments. Bank transfer, credit card, and check are accepted.
+- Online checkout: ${CHECKOUT_TEXT} Point people to the [package builder](/packages/builder) to build and check out, or to [checkout](/checkout) directly.
 - Budget: ${ANY_BUDGET_TEXT} Say this whenever someone worries about cost or says a price is too high.
 - Retainers: monthly retainers are available for ongoing social media, content, and marketing support, usually at better rates than project pricing.
 - Ownership: after full payment the client owns all final deliverables, including logos, designs, and code. Foundry Frame may show the work in its portfolio unless agreed otherwise.

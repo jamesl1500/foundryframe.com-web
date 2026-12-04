@@ -13,12 +13,21 @@
  */
 
 import { PRINT_SHOP } from "@/lib/packages/print-shop";
-import { SPARK_INSTALLMENTS, SPARK_MONTHLY } from "@/lib/site-facts";
+import {
+  SPARK_INSTALLMENTS,
+  SPARK_MONTHLY,
+  STEADY_CARE_MONTHLY,
+  websiteInstallment,
+  websiteMonthlyRate,
+} from "@/lib/site-facts";
 
 /* --- How the visitor wants to pay ---
-   "standard" works with anything. The other three are offered on The Spark
-   only (see site-facts); the quote falls back to "standard" otherwise. */
-export const PAYMENT_PLAN_IDS = ["standard", "split", "after_design", "spark_monthly"] as const;
+   "standard" works with anything: paid in full at online checkout for
+   fixed-price packages, or 50/50 in a written proposal otherwise. Split,
+   after-design, and Spark Monthly are The Spark's; the 12- and 24-month
+   plans belong to The Blueprint and The Architect (see site-facts). An
+   unavailable choice falls back to "standard". */
+export const PAYMENT_PLAN_IDS = ["standard", "split", "after_design", "spark_monthly", "monthly_12", "monthly_24"] as const;
 export type PaymentPlanId = (typeof PAYMENT_PLAN_IDS)[number];
 
 export type PaymentPlanOption = {
@@ -53,11 +62,89 @@ export const PAYMENT_PLANS: PaymentPlanOption[] = [
     price: `$0 down, $${SPARK_MONTHLY.monthly}/mo`,
     summary: `${SPARK_MONTHLY.months} monthly payments with hosting and Steady care included, then $${SPARK_MONTHLY.after}/mo.`,
   },
+  {
+    id: "monthly_12",
+    name: "12 monthly payments",
+    price: "Monthly",
+    summary: "Pay the build off over a year with hosting and Steady care included.",
+  },
+  {
+    id: "monthly_24",
+    name: "24 monthly payments",
+    price: "Monthly",
+    summary: "Pay the build off over two years with hosting and Steady care included.",
+  },
 ];
+
+const MONTHLY_PLAN_TERMS: Partial<Record<PaymentPlanId, number>> = { monthly_12: 12, monthly_24: 24 };
 
 /** Whether a payment plan can be used with a starting point. */
 export function paymentPlanAvailable(planId: PaymentPlanId, foundationId: string) {
-  return planId === "standard" || foundationId === "spark";
+  if (planId === "standard") return true;
+  const months = MONTHLY_PLAN_TERMS[planId];
+  if (months) return Boolean(findFoundation(foundationId)?.monthlyTerms?.includes(months));
+  return foundationId === "spark";
+}
+
+/** A monthly plan's numbers: the build installment, Steady care, and how long it runs. */
+export type MonthlyTerm = {
+  name: string;
+  months: number;
+  /** Build part of each payment. */
+  installment: number;
+  /** Steady care and hosting, bundled into each payment. */
+  care: number;
+  /** installment + care. */
+  rate: number;
+  /** Monthly care rate once the site is paid off. */
+  after: number;
+};
+
+/** The monthly terms behind a payment plan, or null for one-time plans. */
+export function monthlyTermFor(planId: PaymentPlanId, foundationId: string): MonthlyTerm | null {
+  if (!paymentPlanAvailable(planId, foundationId)) return null;
+  if (planId === "spark_monthly") {
+    return {
+      name: SPARK_MONTHLY.name,
+      months: SPARK_MONTHLY.months,
+      installment: SPARK_MONTHLY.monthly - SPARK_MONTHLY.after,
+      care: SPARK_MONTHLY.after,
+      rate: SPARK_MONTHLY.monthly,
+      after: SPARK_MONTHLY.after,
+    };
+  }
+  const months = MONTHLY_PLAN_TERMS[planId];
+  const price = findFoundation(foundationId)?.price;
+  if (!months || !price) return null;
+  return {
+    name: `${months} monthly payments`,
+    months,
+    installment: websiteInstallment(price, months),
+    care: STEADY_CARE_MONTHLY,
+    rate: websiteMonthlyRate(price, months),
+    after: STEADY_CARE_MONTHLY,
+  };
+}
+
+/** The payment choices shown for a starting point, priced for it. */
+export function paymentPlansFor(foundationId: string): PaymentPlanOption[] {
+  const foundation = findFoundation(foundationId);
+  if (!foundation || foundation.id === "none") return [];
+  const fixedPrice = foundation.price !== null;
+  return PAYMENT_PLANS.filter((plan) => paymentPlanAvailable(plan.id, foundation.id)).map((plan) => {
+    if (plan.id === "standard" && fixedPrice) {
+      return { ...plan, name: "Pay in full", summary: "Pay once at checkout. The lowest total, with nothing more owed for the build." };
+    }
+    const term = MONTHLY_PLAN_TERMS[plan.id] ? monthlyTermFor(plan.id, foundation.id) : null;
+    if (term) {
+      return {
+        ...plan,
+        price: `$${term.rate}/mo`,
+        summary: `${term.months} payments with hosting and Steady care included, then $${term.after}/mo. The site is yours after the last payment.`,
+      };
+    }
+    return plan;
+  });
 }
 
 export type FoundationGroup = "website" | "bundle" | "none";
@@ -75,6 +162,12 @@ export type FoundationOption = {
   includesEcommerce?: boolean;
   /** Launch bundles include Print Shop at no extra cost. */
   includesPrintShop?: boolean;
+  /** Launch bundles include logo design, so checkout doesn't need a logo. */
+  includesLogo?: boolean;
+  /** Pages included in the price; extra pages are an add-on. */
+  pageLimit?: number;
+  /** Monthly terms (in months) the build can be paid over. */
+  monthlyTerms?: readonly number[];
   href?: string;
 };
 
@@ -108,6 +201,7 @@ export const FOUNDATIONS: FoundationOption[] = [
     price: 1500,
     summary: "Up to 5 custom pages, mobile-first, SEO foundations, contact form.",
     timeline: "4 to 6 weeks",
+    pageLimit: 5,
     href: "/packages/website",
   },
   {
@@ -117,6 +211,8 @@ export const FOUNDATIONS: FoundationOption[] = [
     price: 2500,
     summary: "Up to 10 pages, custom design system, CMS, blog, GA4 conversion tracking.",
     timeline: "6 to 8 weeks",
+    pageLimit: 10,
+    monthlyTerms: [12, 24],
     href: "/packages/website",
   },
   {
@@ -127,6 +223,8 @@ export const FOUNDATIONS: FoundationOption[] = [
     summary: "Up to 20 pages, e-commerce, CRM and email integrations, technical SEO audit.",
     timeline: "8 to 12 weeks",
     includesEcommerce: true,
+    pageLimit: 20,
+    monthlyTerms: [12, 24],
     href: "/packages/website",
   },
   {
@@ -148,6 +246,8 @@ export const FOUNDATIONS: FoundationOption[] = [
     timeline: "6 to 8 weeks",
     includedMaintenanceMonths: 1,
     includesPrintShop: true,
+    includesLogo: true,
+    pageLimit: 5,
     href: "/packages/launch/ignite",
   },
   {
@@ -159,6 +259,8 @@ export const FOUNDATIONS: FoundationOption[] = [
     timeline: "8 to 12 weeks",
     includedMaintenanceMonths: 3,
     includesPrintShop: true,
+    includesLogo: true,
+    pageLimit: 10,
     href: "/packages/launch/velocity",
   },
   {
@@ -171,6 +273,8 @@ export const FOUNDATIONS: FoundationOption[] = [
     includedMaintenanceMonths: 6,
     includesEcommerce: true,
     includesPrintShop: true,
+    includesLogo: true,
+    pageLimit: 20,
     href: "/packages/launch/ascend",
   },
   {
@@ -326,7 +430,13 @@ export function addonUnavailableReason(
 }
 
 /** Plain-English payment schedule for the quote's notes. */
-function paymentNotes(plan: PaymentPlanId, oneTimeTotal: number): string[] {
+function paymentNotes(plan: PaymentPlanId, oneTimeTotal: number, term: MonthlyTerm | null): string[] {
+  if (term && plan !== "spark_monthly") {
+    return [
+      `${term.months} monthly payments of ${formatUsd(term.rate)} (${formatUsd(term.installment)} toward the build plus ${formatUsd(term.care)} for hosting and Steady care), then ${formatUsd(term.after)}/mo for Steady care. The site is yours after the ${term.months}th payment.`,
+      ...(oneTimeTotal > 0 ? ["Other one-time items are paid with your first monthly payment."] : []),
+    ];
+  }
   switch (plan) {
     case "split":
       return oneTimeTotal > 0
@@ -339,7 +449,7 @@ function paymentNotes(plan: PaymentPlanId, oneTimeTotal: number): string[] {
     case "spark_monthly":
       return [
         `${SPARK_MONTHLY.name}: $0 down, ${formatUsd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months (about ${formatUsd(SPARK_MONTHLY.total)} total), then ${formatUsd(SPARK_MONTHLY.after)}/mo for hosting and Steady care. The site is yours after the ${SPARK_MONTHLY.months}th payment.`,
-        ...(oneTimeTotal > 0 ? ["Other one-time items are paid 50% to start and 50% at launch."] : []),
+        ...(oneTimeTotal > 0 ? ["Other one-time items are paid with your first monthly payment."] : []),
       ];
     default:
       return [];
@@ -353,13 +463,13 @@ export function priceQuote(selection: PackageSelection): PricedQuote {
   const foundation = findFoundation(selection.foundationId) ?? findFoundation("none")!;
   const requestedPlan = selection.paymentPlan ?? "standard";
   const paymentPlan: PaymentPlanId = paymentPlanAvailable(requestedPlan, foundation.id) ? requestedPlan : "standard";
-  const sparkMonthly = paymentPlan === "spark_monthly";
+  const term = monthlyTermFor(paymentPlan, foundation.id);
 
-  if (sparkMonthly) {
+  if (term) {
     lines.push({
-      label: `${foundation.name} (${SPARK_MONTHLY.name})`,
-      detail: `${foundation.summary} Hosting and Steady care included. ${SPARK_MONTHLY.months} monthly payments, then $${SPARK_MONTHLY.after}/mo.`,
-      amount: SPARK_MONTHLY.monthly,
+      label: `${foundation.name} (${term.name})`,
+      detail: `${foundation.summary} Hosting and Steady care included. ${term.months} monthly payments, then $${term.after}/mo.`,
+      amount: term.rate,
       billing: "monthly",
       isFloor: false,
     });
@@ -389,15 +499,15 @@ export function priceQuote(selection: PackageSelection): PricedQuote {
   }
 
   const maintenance = MAINTENANCE_PLANS.find((plan) => plan.id === selection.maintenanceId);
-  if (maintenance && sparkMonthly) {
-    /* Spark Monthly already pays for Steady, so only an upgrade costs extra. */
+  if (maintenance && term) {
+    /* Monthly plans already pay for Steady, so only an upgrade costs extra. */
     if (maintenance.id === "steady") {
-      notes.push(`Steady care is already included in ${SPARK_MONTHLY.name}.`);
+      notes.push(`Steady care is already included in your monthly payment.`);
     } else {
       lines.push({
         label: `${maintenance.name} maintenance (upgrade from Steady)`,
         detail: maintenance.summary,
-        amount: maintenance.price - SPARK_MONTHLY.after,
+        amount: maintenance.price - term.care,
         billing: "monthly",
         isFloor: true,
       });
@@ -438,14 +548,14 @@ export function priceQuote(selection: PackageSelection): PricedQuote {
   const sum = (billing: QuoteLine["billing"]) =>
     lines.filter((line) => line.billing === billing).reduce((total, line) => total + (line.amount ?? 0), 0);
   const oneTimeTotal = sum("one_time");
-  notes.push(...paymentNotes(paymentPlan, oneTimeTotal));
+  notes.push(...paymentNotes(paymentPlan, oneTimeTotal, term));
 
   return {
     lines,
     oneTimeTotal,
     monthlyTotal: sum("monthly"),
     paymentPlan,
-    committedTotal: oneTimeTotal + (sparkMonthly ? SPARK_MONTHLY.total : 0),
+    committedTotal: oneTimeTotal + (term ? term.rate * term.months : 0),
     hasCustomItems: lines.some((line) => line.amount === null),
     hasFloorPrices: lines.some((line) => line.isFloor),
     timeline: foundation.timeline,
