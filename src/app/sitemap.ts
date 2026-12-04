@@ -16,12 +16,12 @@ export const revalidate = 60;
    stops trusting <lastmod> on sites that report "now" for every URL on every
    deploy, so bump this by hand after editing lib/seo/locations.ts,
    lib/seo/industries.ts, lib/seo/industry-areas.ts, or lib/packages/*. */
-const LANDING_CONTENT_UPDATED = new Date("2026-11-28");
+const LANDING_CONTENT_UPDATED = new Date("2026-12-04");
 
 /* Same idea for the hand-built pages (home, services, packages, blog posts,
    etc.): bump after a meaningful content or design change. Case studies use
    their real updated_at from the CMS. */
-const SITE_CONTENT_UPDATED = new Date("2026-11-28");
+const SITE_CONTENT_UPDATED = new Date("2026-12-04");
 
 const staticRoutes = [
   "",
@@ -60,29 +60,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : route === "/audit" ? 0.9 : 0.8,
   }));
 
-  const blogUrls: MetadataRoute.Sitemap = (await generateBlogStaticParams()).map(
-    ({ slug }: { slug: string }) => ({
-      url: `${SITE_URL}/blog/${slug}`,
-      lastModified: SITE_CONTENT_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })
-  );
+  const blogUrls: MetadataRoute.Sitemap = (
+    await generateBlogStaticParams()
+  ).map(({ slug }: { slug: string }) => ({
+    url: `${SITE_URL}/blog/${slug}`,
+    lastModified: SITE_CONTENT_UPDATED,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
 
-  const caseStudyUrls: MetadataRoute.Sitemap = (await getPublishedCaseStudies()).map(
-    ({ slug, updated_at }) => ({
-      url: `${SITE_URL}/case-studies/${slug}`,
-      lastModified: updated_at ? new Date(updated_at) : SITE_CONTENT_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })
-  );
+  const caseStudyUrls: MetadataRoute.Sitemap = (
+    await getPublishedCaseStudies()
+  ).map(({ slug, updated_at }) => ({
+    url: `${SITE_URL}/case-studies/${slug}`,
+    lastModified: updated_at ? new Date(updated_at) : SITE_CONTENT_UPDATED,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
 
   const landingUrls: MetadataRoute.Sitemap = [
     ...locations.map(({ slug }) => `/locations/${slug}`),
     ...industries.map(({ slug }) => `/industries/${slug}`),
     ...industryAreas.map(
-      ({ industrySlug, areaSlug }) => `/industries/${industrySlug}/${areaSlug}`
+      ({ industrySlug, areaSlug }) => `/industries/${industrySlug}/${areaSlug}`,
     ),
     ...websitePackages.map(({ slug }) => `/packages/website/${slug}`),
     ...launchBundles.map(({ slug }) => `/packages/launch/${slug}`),
