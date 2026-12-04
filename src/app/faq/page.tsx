@@ -13,20 +13,20 @@ import { breadcrumbList, faqPage } from "@/lib/seo/schema";
 import AuditCallout from "@/components/AuditCallout";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { PROPOSAL_CTA_LABEL, PROPOSAL_HREF } from "@/lib/site-facts";
+import { PROPOSAL_CTA_LABEL, PROPOSAL_HREF, WEBSITE_PAYMENT_TEXT } from "@/lib/site-facts";
 
 
 export const metadata: Metadata = {
   title: "Web Design & Pricing FAQ",
   description:
-    "Frequently asked questions about Foundry Frame's creative services, pricing, process, timelines, and more.",
+    "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of a busy owner's time a Foundry Frame build takes.",
   alternates: {
     canonical: "/faq",
   },
   openGraph: {
     title: "FAQ | Foundry Frame",
     description:
-      "Frequently asked questions about Foundry Frame's creative services, pricing, process, timelines, and more.",
+      "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of a busy owner's time a Foundry Frame build takes.",
     url: "/faq",
     type: "website",
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FAQ | Foundry Frame",
     description:
-      "Frequently asked questions about Foundry Frame's creative services, pricing, process, timelines, and more.",
+      "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of a busy owner's time a Foundry Frame build takes.",
     images: ["/twitter-image"],
   },
 };
@@ -81,7 +81,7 @@ const faqCategories = [
       },
       {
         q: "What does your creative process look like?",
-        a: "Four steps, and no meetings required: Proposal (you tell us about your business in a short form and get a written proposal with scope, price, and timeline), Deposit (approving the proposal and paying the deposit reserves your spot), Build with written updates (you follow every milestone in your Binx client portal, and design reviews come as short recorded walkthroughs you watch on your own time), and Approve and launch (you sign off in the portal and we take the site live). Prefer to talk? An optional 15-minute call is always available. You're involved at every stage and nothing moves forward without your sign-off.",
+        a: "Four steps, and no meetings required: Pick and check out (choose a package, send your logo and business details in one form, and pay in full or monthly online; custom projects get a written proposal instead), Kickoff in one business day (James reaches out in writing to confirm the details and reserve your build slot), Build with written updates (you follow every milestone in your Binx client portal, and design reviews come as short recorded walkthroughs you watch on your own time), and Approve and launch (you sign off in the portal and we take the site live). Prefer to talk? An optional 15-minute call is always available. You're involved at every stage and nothing moves forward without your sign-off.",
       },
       {
         q: "Do you build WordPress websites?",
@@ -89,7 +89,7 @@ const faqCategories = [
       },
       {
         q: "How long does a typical project take?",
-        a: "Timelines vary by project scope. A brand identity project typically takes 4-8 weeks, a custom website 4-12 weeks (The Spark usually 4-6), and a full brand + web package 6-16 weeks. Your written proposal includes a detailed timeline.",
+        a: "Timelines vary by project scope. A brand identity project typically takes 4-8 weeks, a custom website 4-12 weeks (The Spark usually 4-6), and a full brand + web package 6-16 weeks. The timeline for your package is listed on its page, and custom projects get one in a written proposal.",
       },
       {
         q: "How many revisions are included?",
@@ -102,7 +102,7 @@ const faqCategories = [
     questions: [
       {
         q: "How much do your services cost?",
-        a: "Website packages start at $1,500 (The Spark, or $0 down and $149/mo with Spark Monthly), $2,500 (The Blueprint), and $3,500 (The Architect), with The Monument scoped as a custom enterprise engagement. E-commerce can be added to The Spark or The Blueprint for an extra $1,000. We also offer Launch Bundles starting at $2,500, monthly Maintenance Plans from $99/mo, and Marketing Packages from $500/mo. Print Shop (business cards, postcards, envelopes, and brochures) is included with every launch bundle and can be added to any other package for $150. Every price is a starting point, and you'll get an exact number in a free, no-obligation written proposal. Visit our Packages page for details.",
+        a: "Website packages start at $1,500 (The Spark, or $0 down and $149/mo with Spark Monthly), $2,500 (The Blueprint), and $3,500 (The Architect), with The Monument scoped as a custom enterprise engagement. E-commerce can be added to The Spark or The Blueprint for an extra $1,000. We also offer Launch Bundles starting at $2,500, monthly Maintenance Plans from $99/mo, and Marketing Packages from $500/mo. Print Shop (business cards, postcards, envelopes, and brochures) is included with every launch bundle and can be added to any other package for $150. The Spark, The Blueprint, The Architect, and the launch bundles can be bought online at the listed price, in full or monthly. Anything custom gets an exact number in a free, no-obligation written proposal. Visit our Packages page for details.",
       },
       {
         q: "Do you offer printing, like business cards and brochures?",
@@ -113,8 +113,12 @@ const faqCategories = [
         a: "Every site we build is hosted on Vercel, a fast, secure platform built for Next.js. Hosting is included in every Maintenance Plan (from $99/mo) and in Spark Monthly. You own your site's code, so it can also move to your own hosting account.",
       },
       {
+        q: "Can I buy a website online?",
+        a: "Yes. The Spark, The Blueprint, The Architect, and the Ignite, Velocity, and Ascend launch bundles can be bought online in about 10 minutes: build your package, send your logo and business details in one form, and pay securely through Stripe, in full or monthly. If you change your mind before you approve your homepage design, we refund everything you've paid. The Monument and other custom work start with a written proposal.",
+      },
+      {
         q: "Do you offer payment plans?",
-        a: "Yes. The Spark ($1,500) can be paid in 3 payments of $500, or with nothing up front and 50% once you approve your homepage design, with the rest at launch. Spark Monthly is $0 down and $149/mo for 12 months (about $1,788 total) with hosting and Steady care included, then $99/mo. Other projects are typically 50% upfront and 50% on completion, with milestone payments available on larger builds. We work with any budget: tell us what you can spend and we'll work with you to get your business a new website. We accept bank transfers, credit cards, and checks.",
+        a: `Yes. The Spark ($1,500) can be paid in 3 payments of $500, or with nothing up front and 50% once you approve your homepage design, with the rest at launch. Spark Monthly is $0 down and $149/mo for 12 months (about $1,788 total) with hosting and Steady care included, then $99/mo. ${WEBSITE_PAYMENT_TEXT} Custom projects like The Monument are typically 50% upfront and 50% on completion, with milestone payments available on larger builds. We work with any budget: tell us what you can spend and we'll work with you to get your business a new website. We accept bank transfers, credit cards, and checks.`,
       },
       {
         q: "Do you offer retainer agreements?",
@@ -127,11 +131,15 @@ const faqCategories = [
     questions: [
       {
         q: "How do I get started?",
-        a: "Simply reach out through our Contact page or email us at jlatten@foundryframe.com. Tell us about your project and goals in writing, and we'll reply with a detailed proposal and timeline. No call is needed, but you can book an optional 15-minute call if you'd rather talk it through.",
+        a: "The fastest way is online: build your package, fill in one form with your logo, domain, hours, and service areas, and check out. It takes about 10 minutes, and James reaches out within one business day. Need something custom? Request a written proposal through our Contact page or email jlatten@foundryframe.com. No call is needed, but you can book an optional 15-minute call if you'd rather talk it through.",
+      },
+      {
+        q: "I'm busy running my business. How much of my time will this take?",
+        a: "Very little. Checkout takes about 10 minutes and collects everything we need up front, so there are no sales calls or discovery meetings. After that, updates come in writing in your Binx client portal and design reviews are short recorded walkthroughs you watch when it suits you. Your part is mostly reviewing designs and approving launch.",
       },
       {
         q: "What do you need from me to start?",
-        a: "To get started, we'll need a clear brief about your project goals, target audience, and any existing brand assets. We'll provide a detailed questionnaire during the onboarding process. The more context you can share about your vision, the better results we can deliver.",
+        a: "Your business and website name, contact details, domain (or the one you'd like us to register), logo, business hours, service areas, and the pages you want. The online checkout collects all of it in one form, so you only send it once. No logo yet? Tick the box and we'll talk about adding one.",
       },
       {
         q: "Will I own the final deliverables?",

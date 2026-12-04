@@ -21,6 +21,8 @@ import { parsePriceSpecification } from "@/lib/schema-price";
 import { AREA_SERVED, ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
 import {
   ANY_BUDGET_TEXT,
+  CHECKOUT_HREF,
+  EASY_START,
   FOUNDING_DISCOUNT_PERCENT,
   FOUNDING_SPOTS_OPEN,
   OPTIONAL_CALL_LABEL,
@@ -85,6 +87,9 @@ export default async function LaunchBundlePage({
   if (!bundle) notFound();
 
   const pageUrl = `${siteUrl}/packages/launch/${bundle.slug}`;
+  /* Fixed-price bundles are bought online; Apex is scoped in a proposal. */
+  const canBuyOnline = bundle.priceValue !== null && bundle.slug !== "apex";
+  const ctaHref = canBuyOnline ? `${CHECKOUT_HREF}?package=${bundle.slug}` : PROPOSAL_HREF;
   const website = getWebsitePackage(bundle.websiteSlug);
   const upgrade = bundle.upgrade ? getLaunchBundle(bundle.upgrade.slug) : undefined;
   const priceLabel = bundle.pricePrefix ? `${bundle.pricePrefix} ${bundle.price}` : bundle.price;
@@ -163,7 +168,7 @@ export default async function LaunchBundlePage({
               )}
               <p className="text-5xl font-heading font-bold text-ink mb-6">{bundle.price}</p>
               <Link
-                href={PROPOSAL_HREF}
+                href={ctaHref}
                 data-track={`Bundle details hero: ${bundle.name}`}
                 className="btn btn-primary flex text-center"
               >
@@ -490,13 +495,13 @@ export default async function LaunchBundlePage({
               Ready to launch with {bundle.name}?
             </h2>
             <p className="mt-6 text-white/80 text-base leading-relaxed max-w-lg">
-              Tell us about your business and your launch date. James, the founder, replies with a
-              written proposal: an honest recommendation and an exact quote, even if you don&apos;t
-              hire us. No call needed.
+              {canBuyOnline
+                ? `${EASY_START.how} James reaches out within one business day. No call needed.`
+                : "Tell us about your business and your launch date. James, the founder, replies with a written proposal: an honest recommendation and an exact quote, even if you don't hire us. No call needed."}
             </p>
             <div className="flex flex-wrap gap-3 mt-10">
               <Link
-                href={PROPOSAL_HREF}
+                href={ctaHref}
                 data-track={`Bundle details CTA: ${bundle.name}`}
                 className="btn btn-accent"
               >

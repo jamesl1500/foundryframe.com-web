@@ -24,7 +24,7 @@ const siteUrl = "https://www.foundryframe.com";
 export const metadata: Metadata = {
   title: "Website + Branding Launch Bundles",
   description:
-    "Launch bundles from $2,500: a custom website, logo and brand identity, SEO setup, and months of maintenance in one package for Ohio small businesses.",
+    "Launch bundles from $2,500: a custom website, logo and brand identity, print, and months of maintenance in one package. Buy online in about 10 minutes, no meetings.",
   alternates: {
     canonical: "/packages/launch",
   },
@@ -218,7 +218,7 @@ export default function LaunchBundlesPage() {
                 Full details: {bundles[0].name} &rarr;
               </Link>
               <Link
-                href="/contact"
+                href={`/checkout?package=${bundles[0].slug}`}
                 className="btn btn-primary flex text-center mt-4"
               >
                 {bundles[0].cta}
@@ -256,7 +256,7 @@ export default function LaunchBundlesPage() {
                 Full details: {bundles[1].name} &rarr;
               </Link>
               <Link
-                href="/contact"
+                href={`/checkout?package=${bundles[1].slug}`}
                 className="btn btn-primary flex text-center mt-4"
               >
                 {bundles[1].cta}
@@ -291,7 +291,7 @@ export default function LaunchBundlesPage() {
                 Full details: {bundles[2].name} &rarr;
               </Link>
               <Link
-                href="/contact"
+                href={`/checkout?package=${bundles[2].slug}`}
                 className="btn btn-primary flex text-center mt-4"
               >
                 {bundles[2].cta}

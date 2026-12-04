@@ -33,6 +33,8 @@ import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 import { BOOKING_URL } from "@/lib/analytics";
 import { getWebsitePackage, websitePackages } from "@/lib/packages/website";
 import {
+  CHECKOUT_HREF,
+  SPARK_MONTHLY,
   GOOGLE_REVIEWS,
   HOSTING_PROVIDER,
   OPTIONAL_CALL_LABEL,
@@ -48,12 +50,11 @@ const timelineWeeks = websitePackages.flatMap((pkg) =>
 );
 /** Fastest to slowest priced tier, e.g. "4–12". */
 const launchWeeksRange = `${Math.min(...timelineWeeks)}–${Math.max(...timelineWeeks)}`;
-const shareDescription = `Custom websites starting at $${SPARK_PRICE.toLocaleString("en-US")}, hand-coded and built to convert. The Spark goes live in ${sparkTimeline}. No meetings required.`;
+const shareDescription = `Custom websites from $${SPARK_PRICE.toLocaleString("en-US")} or $${SPARK_MONTHLY.monthly}/mo, bought online in about 10 minutes. The Spark goes live in ${sparkTimeline}. No meetings required.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Foundry Frame | Ohio Web Design & Branding Agency" },
-  description:
-    "Foundry Frame is an Ohio web design agency in Lorain building custom, conversion-focused websites for small businesses and growth brands.",
+  description: `Ohio web design for busy small business owners. Custom websites from $${SPARK_PRICE.toLocaleString("en-US")} or $${SPARK_MONTHLY.monthly}/mo: pick a package, send one form, and check out online. No meetings.`,
   alternates: {
     canonical: "/",
   },
@@ -130,9 +131,10 @@ export default function Home() {
             </h1>
 
             <p className="mt-8 max-w-xl text-body text-lg leading-relaxed">
-              Custom, hand-coded websites for small businesses across Ohio and
-              beyond. You work directly with James, the founder, from proposal
-              to launch, and you own everything when it&apos;s done.
+              Custom, hand-coded websites for busy small business owners across
+              Ohio and beyond. Pick a package, send your details in one form, and
+              check out online, paying in full or monthly. No sales calls. You work
+              directly with James, the founder, and own everything when it&apos;s done.
             </p>
 
             <div className="flex flex-wrap gap-3 mt-10">
@@ -286,7 +288,7 @@ export default function Home() {
 
                 <div className="mt-10 flex flex-wrap gap-3">
                   <Link
-                    href="/contact"
+                    href={`${CHECKOUT_HREF}?package=${spark.slug}`}
                     data-track="Home Spark showcase: get started"
                     className="btn btn-molten min-h-14 px-7 text-base"
                   >

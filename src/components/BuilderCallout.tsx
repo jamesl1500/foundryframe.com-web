@@ -2,8 +2,8 @@
  * Builder Callout - Foundry Frame
  * =================================
  * A full-width band that sends visitors to the package builder: build a
- * package, get an itemized quote sheet instantly, and a written proposal
- * within one business day. Used on the homepage and the packages page.
+ * package and check out online, or get an itemized quote sheet instead.
+ * Used on the homepage and the packages page.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -23,12 +23,12 @@ export default function BuilderCallout({ trackLabel }: Readonly<{ trackLabel: st
               id="builder-callout-heading"
               className="mt-5 text-4xl sm:text-5xl font-heading font-bold tracking-[-0.035em] leading-[0.95] text-ink"
             >
-              Price your project{" "}
-              <em className="serif-accent text-molten-deep">in two minutes.</em>
+              Start your website{" "}
+              <em className="serif-accent text-molten-deep">in ten minutes.</em>
             </h2>
             <p className="mt-5 text-body leading-relaxed max-w-md">
-              Pick what your business needs and get an itemized quote sheet the moment you send it. Your written
-              proposal follows within one business day. No meetings, no obligation.
+              Built for busy owners: pick what your business needs, send your details once, and check out online,
+              paying in full or monthly. Not ready to buy? Get an itemized quote sheet instead. No meetings either way.
             </p>
             <Link
               href={BUILDER_HREF}

@@ -25,7 +25,7 @@ const footerColumns = [
       { label: "The Architect", href: "/packages/website/architect" },
       { label: "The Monument", href: "/packages/website/monument" },
       { label: "Compare Packages", href: "/packages/website" },
-      { label: "Get a Quote", href: BUILDER_HREF },
+      { label: "Build & Check Out", href: BUILDER_HREF },
       { label: "Founding Clients", href: "/founding" },
     ],
   },

@@ -23,8 +23,10 @@ import {
   BUSINESS_HOURS_LINES,
   GOOGLE_MAPS_URL,
   isInHouseProduct,
+  BUILDER_HREF,
   PROPOSAL_CTA_LABEL,
   PROPOSAL_HREF,
+  START_ONLINE_LABEL,
 } from "@/lib/site-facts";
 import JsonLd from "@/components/seo/JsonLd";
 
@@ -115,10 +117,11 @@ export default function LandingPage({
               Get a Free Website Audit
             </Link>
             <Link
-              href={PROPOSAL_HREF}
+              href={BUILDER_HREF}
+              data-track="Landing hero: start online"
               className="btn btn-glass min-h-13 px-7"
             >
-              {PROPOSAL_CTA_LABEL}
+              {START_ONLINE_LABEL}
             </Link>
           </>
         }
@@ -337,13 +340,20 @@ export default function LandingPage({
               Work directly with the person who&apos;ll build your site.
             </h2>
             <p className="text-muted text-sm leading-relaxed mb-10 max-w-lg">
-              Tell James, the founder, about your business and get a written proposal with honest advice
-              on what your website needs, even if you don&apos;t hire us. No meetings required.
+              Know what you need? Pick a package, send your details once, and check out online in about
+              ten minutes. Not sure yet? Tell James, the founder, about your business and get a written
+              proposal with honest advice, even if you don&apos;t hire us. No meetings required.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href={PROPOSAL_HREF}
+                href={BUILDER_HREF}
                 className="btn btn-primary text-center"
+              >
+                {START_ONLINE_LABEL}
+              </Link>
+              <Link
+                href={PROPOSAL_HREF}
+                className="btn btn-glass text-center"
               >
                 {PROPOSAL_CTA_LABEL}
               </Link>

@@ -75,7 +75,7 @@ export const AD_PLANS: readonly AdPlan[] = [
 
 const FOUNDING_OFFER = `Founding Client offer: ${FOUNDING_OFFER_TEXT}.`;
 
-const COST_ANSWER = `The Spark is ${formatUsd(SPARK_PRICE)} up front, or ${SPARK_MONTHLY.name} is $0 down and ${formatUsd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months with hosting and care included. The Blueprint starts at $2,500. For anything bigger, build your package for an instant quote. And we work with any budget: tell us what you can spend and we'll work with you to get your business a new website. You get a firm price before any work starts.`;
+const COST_ANSWER = `The Spark is ${formatUsd(SPARK_PRICE)} up front, or ${SPARK_MONTHLY.name} is $0 down and ${formatUsd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months with hosting and care included. The Blueprint starts at $2,500. Ready now? Build your package and check out online in about 10 minutes, in full or monthly. And we work with any budget: tell us what you can spend and we'll work with you to get your business a new website. You get a firm price before any work starts.`;
 
 const EDIT_ANSWER =
   "On The Blueprint, yes: it includes a CMS and a recorded walkthrough, so changing hours, prices or photos takes a few minutes. On The Spark, send us the change and we make it for you.";

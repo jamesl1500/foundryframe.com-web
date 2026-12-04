@@ -28,6 +28,11 @@ export interface LooseSupabaseStorageBucket {
   }>;
   remove: (paths: string[]) => Promise<{ error: { message: string } | null }>;
   getPublicUrl: (path: string) => { data: { publicUrl: string } };
+  createSignedUrl: (
+    path: string,
+    expiresIn: number,
+    options?: { download?: boolean | string }
+  ) => Promise<{ data: { signedUrl: string } | null; error: { message: string } | null }>;
 }
 
 export interface LooseSupabaseStorage {

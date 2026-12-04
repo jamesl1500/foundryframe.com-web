@@ -19,25 +19,32 @@ import { parsePriceSpecification } from "@/lib/schema-price";
 import { absoluteUrl, breadcrumbList } from "@/lib/seo/schema";
 import FoundingPriceTag from "@/components/FoundingPriceTag";
 import {
+  ARCHITECT_PRICE,
+  BLUEPRINT_PRICE,
   BUILDER_HREF,
+  CHECKOUT_HREF,
   FOUNDING_SPARK_PRICE,
   HOSTING_PROVIDER,
   PROPOSAL_HREF,
   SPARK_MONTHLY,
   SPARK_PRICE,
+  websiteMonthlyRate,
 } from "@/lib/site-facts";
+
+/* Build prices for the tiers that can be paid monthly at checkout. */
+const monthlyFrom: Record<string, number> = { blueprint: BLUEPRINT_PRICE, architect: ARCHITECT_PRICE };
 
 export const metadata: Metadata = {
   title: "Custom Website Packages from $1,500",
   description:
-    "Custom website design packages from Foundry Frame — from a clean 5-page launch site to a full enterprise build. Starting at $1,500. No templates, no shortcuts.",
+    "Custom, hand-coded websites from $1,500 or $149/mo. Pick a package, send your logo and details in one form, and check out online. Pay in full or monthly.",
   alternates: {
     canonical: "/packages/website",
   },
   openGraph: {
     title: "Custom Website Packages from $1,500",
     description:
-      "Custom websites starting at $1,500, up to enterprise builds. No templates. Built to convert.",
+      "Custom websites from $1,500 or $149/mo. Buy online in about 10 minutes: one form, secure checkout, no meetings.",
     url: "/packages/website",
     type: "website",
     images: [
@@ -53,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Custom Website Packages from $1,500",
     description:
-      "Custom websites starting at $1,500, up to enterprise builds. No templates. Built to convert.",
+      "Custom websites from $1,500 or $149/mo. Buy online in about 10 minutes: one form, secure checkout, no meetings.",
     images: ["/twitter-image"],
   },
 };
@@ -137,8 +144,9 @@ export default function WebsitePackagesPage() {
         intro={
           <p>
             Every website we build is designed from scratch and hand-coded. No
-            templates, no shortcuts. Pick the size that fits your business today;
-            you can always grow into the next tier.
+            templates, no shortcuts. Pick the size that fits your business today
+            and check out online in about ten minutes, paying in full or monthly.
+            No sales calls, and you can always grow into the next tier.
           </p>
         }
         actions={
@@ -192,6 +200,11 @@ export default function WebsitePackagesPage() {
                     </span>
                   )}
                   <div className="text-5xl font-heading font-bold tracking-[-0.04em] text-ink mb-3">{pkg.price}</div>
+                  {pkg.slug in monthlyFrom && (
+                    <p className="text-sm text-ink-soft mb-3">
+                      or from ${websiteMonthlyRate(monthlyFrom[pkg.slug], 24)}/mo over 24 months, hosting and care included
+                    </p>
+                  )}
                   {isSpark && (
                     <>
                       <p className="text-sm text-ink mb-3">
@@ -216,7 +229,7 @@ export default function WebsitePackagesPage() {
                   </div>
                   <div className="mt-8 flex flex-wrap gap-3">
                     <Link
-                      href={PROPOSAL_HREF}
+                      href={pkg.slug === "monument" ? PROPOSAL_HREF : `${CHECKOUT_HREF}?package=${pkg.slug}`}
                       data-track={`Website packages: ${pkg.name} CTA`}
                       className="btn btn-primary"
                     >
@@ -293,13 +306,13 @@ export default function WebsitePackagesPage() {
               Not sure which one fits?
             </h2>
             <p className="text-muted text-sm mb-8 max-w-lg">
-              Build your package and get an itemized quote sheet instantly, or tell
-              us about your business and James will recommend a tier in a written
-              proposal.
+              Build your package and check out online in about ten minutes, or get an
+              itemized quote sheet instantly. Still torn? Tell us about your business
+              and James will recommend a tier in a written proposal.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href={BUILDER_HREF} className="btn btn-primary">
-                Get a Quote
+                Build your package
               </Link>
               <Link href={PROPOSAL_HREF} className="btn btn-glass">
                 Request a proposal

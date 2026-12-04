@@ -18,7 +18,13 @@ import {
   SPARK_MONTHLY,
   SPARK_MONTHLY_TEXT,
   SPARK_PRICE,
+  STEADY_CARE_MONTHLY,
+  ARCHITECT_PRICE,
+  BLUEPRINT_PRICE,
   sparkSplitText,
+  websiteMonthlyOptionsText,
+  websiteMonthlyRate,
+  websiteMonthlyText,
 } from "@/lib/site-facts";
 
 const formatUsd = (value: number) => `$${value.toLocaleString("en-US")}`;
@@ -159,8 +165,7 @@ export const websitePackages: WebsitePackage[] = [
     headline: "Custom 5-page websites for small businesses",
     linkLabel: "5-page small business website from $1,500",
     metaTitle: "The Spark: 5-Page Website from $1,500",
-    metaDescription:
-      "The Spark is a custom, hand-coded 5-page website from $1,500: mobile-first, SEO-ready, with a contact form, analytics, and 30 days of support.",
+    metaDescription: `A custom, hand-coded 5-page website from $1,500 or $${SPARK_MONTHLY.monthly}/mo with $0 down. Buy online in about 10 minutes, no meetings. Mobile-first and SEO-ready.`,
     intro:
       "Every Spark site is hand-coded with Next.js and React, the same stack we use on our largest builds. You get the speed, security, and clean code of a custom build at a price that makes sense for a business that's just getting started.",
     glance: [
@@ -171,14 +176,13 @@ export const websitePackages: WebsitePackage[] = [
     timeline: "4–6 weeks",
     process: [
       {
-        step: "Written proposal",
-        description:
-          "Tell us about your business in a short form. You get a written proposal with the scope, price, and timeline, and an honest note if The Spark isn't the right fit. No call needed.",
+        step: "Check out online",
+        description: `Send your business details, logo, and domain in one form and check out in about 10 minutes, paying up front or with ${SPARK_MONTHLY.name}. Want split payments or an honest second opinion first? Request a written proposal instead. No call needed.`,
       },
       {
         step: "Kickoff & questionnaire",
         description:
-          "Pick how you want to pay (up front, split, or Spark Monthly), and you get your Binx client portal and a short questionnaire about your brand, services, and goals. We map your five pages and outline what goes on each one.",
+          "Within one business day you get your Binx client portal and a short questionnaire about your brand, services, and goals. We map your five pages and outline what goes on each one.",
       },
       {
         step: "Design",
@@ -353,8 +357,7 @@ export const websitePackages: WebsitePackage[] = [
     headline: "Custom 10-page business websites with a CMS",
     linkLabel: "10-page business website with CMS from $2,500",
     metaTitle: "The Blueprint: Website with CMS from $2,500",
-    metaDescription:
-      "The Blueprint: up to 10 custom pages, your own design system, a CMS, a blog, advanced SEO, and GA4 conversion tracking, from $2,500.",
+    metaDescription: `Up to 10 custom pages with a CMS, blog, and GA4 tracking from $2,500, or $${websiteMonthlyRate(BLUEPRINT_PRICE, 24)}/mo with hosting included. Buy online, no meetings.`,
     intro:
       "The Blueprint is where a website starts doing real business work. You get a design system built for your brand, a CMS so your team can update pages and publish articles without calling a developer, and the SEO and tracking work that turns the site into a measurable source of leads.",
     glance: [
@@ -365,9 +368,9 @@ export const websitePackages: WebsitePackage[] = [
     timeline: "6–8 weeks",
     process: [
       {
-        step: "Written proposal",
+        step: "Check out online",
         description:
-          "Tell us about your business, your customers, and where your current site falls short. You get a written proposal with the scope, price, and timeline. No call needed.",
+          "Send your business details, logo, and domain in one form, then pay in full or monthly. Prefer a written proposal first? Request one instead. No call needed either way.",
       },
       {
         step: "Strategy & sitemap",
@@ -405,9 +408,8 @@ export const websitePackages: WebsitePackage[] = [
           "Because the site runs on its own design system, new pages slot in cleanly. Additional pages are $500 each, and blog posts are yours to publish in the CMS.",
       },
       {
-        title: "Simple payments",
-        description:
-          "Typically 50% to start and 50% at launch. We accept bank transfer, credit card, and check.",
+        title: "Pay in full or monthly",
+        description: `Buy online and pay in full, or spread it out: ${websiteMonthlyText(BLUEPRINT_PRICE, 24)}.`,
       },
       ownership,
       hosting,
@@ -447,6 +449,10 @@ export const websitePackages: WebsitePackage[] = [
       {
         q: "Can I add more pages later?",
         a: "Yes. New pages are built on your existing design system, so they match the rest of the site. Additional pages are $500 each.",
+      },
+      {
+        q: "Can I pay monthly?",
+        a: `Yes. Pay ${websiteMonthlyOptionsText(BLUEPRINT_PRICE)}, with hosting and Steady care included. After the last payment the site is yours outright and billing drops to $${STEADY_CARE_MONTHLY}/mo for Steady care. Or pay ${formatUsd(BLUEPRINT_PRICE)} in full at checkout.`,
       },
     ],
   },
@@ -532,8 +538,7 @@ export const websitePackages: WebsitePackage[] = [
     headline: "Growth websites with e-commerce and integrations",
     linkLabel: "E-commerce & growth website from $3,500",
     metaTitle: "The Architect: Growth Website from $3,500",
-    metaDescription:
-      "The Architect: a 20-page growth website with e-commerce, CRM and email integrations, a 90+ Lighthouse target, and SEO strategy, from $3,500.",
+    metaDescription: `A 20-page growth website with e-commerce and CRM integrations from $3,500, or $${websiteMonthlyRate(ARCHITECT_PRICE, 24)}/mo with hosting included. Buy online, no meetings.`,
     intro:
       "At this level the website is tied into how you sell: your store, your CRM, your email list, and the search traffic you're trying to win. We plan all of it before we design any of it.",
     glance: [
@@ -544,9 +549,9 @@ export const websitePackages: WebsitePackage[] = [
     timeline: "8–12 weeks",
     process: [
       {
-        step: "Written proposal",
+        step: "Check out online",
         description:
-          "Tell us about your business, your sales process, and what the website needs to deliver. You get a written proposal with the scope, price, and timeline. No call needed.",
+          "Send your business details, logo, and domain in one form, then pay in full or monthly. Need integrations scoped first? Request a written proposal instead. No call needed either way.",
       },
       {
         step: "Strategy brief",
@@ -588,9 +593,8 @@ export const websitePackages: WebsitePackage[] = [
           "The strategy brief and content brief shape everything that follows, so the pages we build are the ones that move revenue and rankings.",
       },
       {
-        title: "Flexible payments",
-        description:
-          "Larger projects like this can be paid in milestones instead of a 50/50 split. We accept bank transfer, credit card, and check.",
+        title: "Pay in full or monthly",
+        description: `Buy online and pay in full, or spread it out: ${websiteMonthlyText(ARCHITECT_PRICE, 24)}. Custom scope beyond the package is quoted before it starts.`,
       },
       ownership,
       hosting,
@@ -631,6 +635,10 @@ export const websitePackages: WebsitePackage[] = [
       {
         q: "How is The Architect different from The Monument?",
         a: "The Architect has a defined scope: up to 20 pages and standard integrations. The Monument has no page or feature limits and covers custom API integrations, multi-language sites, WCAG 2.1 AA accessibility, and a 6-month support retainer.",
+      },
+      {
+        q: "Can I pay monthly?",
+        a: `Yes. Pay ${websiteMonthlyOptionsText(ARCHITECT_PRICE)}, with hosting and Steady care included. After the last payment the site is yours outright and billing drops to $${STEADY_CARE_MONTHLY}/mo for Steady care. Or pay ${formatUsd(ARCHITECT_PRICE)} in full at checkout.`,
       },
     ],
   },

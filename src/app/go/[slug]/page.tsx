@@ -16,7 +16,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdPageForm from "@/components/AdPageForm";
 import { AD_PLANS, funnels, getFunnel } from "@/lib/funnels";
-import { ANY_BUDGET_HEADLINE, BUILDER_CTA_LABEL, BUILDER_HREF } from "@/lib/site-facts";
+import { ANY_BUDGET_HEADLINE, BUILDER_HREF } from "@/lib/site-facts";
 
 const PHONE_DISPLAY = "(216) 889-7822";
 const PHONE_HREF = "tel:+12168897822";
@@ -135,7 +135,7 @@ export default async function AdLandingPage({
               {funnel.form.submitLabel}
             </a>
             <Link href={BUILDER_HREF} className="btn btn-glass" data-track="Ad page: Package builder">
-              Need something else? {BUILDER_CTA_LABEL}
+              Ready now? Check out online in 10 minutes
             </Link>
           </div>
           {funnel.offer ? (

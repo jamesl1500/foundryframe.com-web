@@ -38,14 +38,14 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Web Design Packages & Pricing",
   description:
-    "Websites from $1,500 or $0 down and $149/mo, launch bundles from $2,500 with Print Shop included, maintenance from $99/mo, marketing from $500/mo, and Print Shop for $150 on any other package.",
+    "Buy your website online: from $1,500 or $149/mo with $0 down, larger sites over 12 or 24 months, launch bundles from $2,500. Maintenance from $99/mo. No meetings.",
   alternates: {
     canonical: "/packages",
   },
   openGraph: {
     title: "Web Design Packages & Pricing",
     description:
-      "Website packages, launch bundles, maintenance and marketing plans, plus the new $150 Print Shop add-on, with transparent starting prices.",
+      "Website packages you can buy online, in full or monthly, plus launch bundles, maintenance, marketing, and the $150 Print Shop add-on. No meetings.",
     url: "/packages",
     type: "website",
     images: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Web Design Packages & Pricing",
     description:
-      "Website packages, launch bundles, maintenance and marketing plans, plus the new $150 Print Shop add-on, with transparent starting prices.",
+      "Website packages you can buy online, in full or monthly, plus launch bundles, maintenance, marketing, and the $150 Print Shop add-on. No meetings.",
     images: ["/twitter-image"],
   },
 };

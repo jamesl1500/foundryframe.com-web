@@ -55,6 +55,12 @@ export default async function SecureAdminLayout({
             Package Quotes
           </Link>
           <Link
+            href="/admin/orders"
+            className="px-3 py-2 border border-emerald-300/30 text-[10px] uppercase tracking-widest text-emerald-200 hover:text-white hover:bg-emerald-500/10"
+          >
+            Website Orders
+          </Link>
+          <Link
             href="/admin/founding"
             className="px-3 py-2 border border-emerald-300/30 text-[10px] uppercase tracking-widest text-emerald-200 hover:text-white hover:bg-emerald-500/10"
           >
