@@ -18,6 +18,7 @@ import ConversionTracking from "@/components/ConversionTracking";
 import SiteChat from "@/components/SiteChat";
 import HideOnAdPages from "@/components/HideOnAdPages";
 import LeadSourceCapture from "@/components/LeadSourceCapture";
+import { Analytics } from "@vercel/analytics/next";
 import {
   BUSINESS_EMAIL,
   BUSINESS_PHONE,
@@ -204,6 +205,9 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/** Vercel Analytics */}
+        <Analytics /> 
+
         {/* The ~190 KB gtag.js library loads at idle so it doesn't compete
             with hydration on mobile; the tiny stub below defines gtag() early,
             so page views and trackEvent() calls queue in dataLayer until then. */}
