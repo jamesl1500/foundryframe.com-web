@@ -64,7 +64,8 @@ export type ConversionKind =
   | "founding"
   | "ad_page"
   | "booking"
-  | "call";
+  | "call"
+  | "successfulCheckoutBooking";
 
 /* Meta standard event names this site sends. Lead comes only from form API
    routes; /api/track only forwards the click events. */
@@ -78,6 +79,7 @@ const SERVER_SIDE_KINDS: ReadonlySet<ConversionKind> = new Set([
   "package_builder",
   "founding",
   "ad_page",
+  "successfulCheckoutBooking",
 ]);
 
 const CONVERSIONS: Record<
@@ -91,6 +93,7 @@ const CONVERSIONS: Record<
   ad_page: { ga: "generate_lead", gaParams: { method: "ad_landing_page" }, adsLabel: GOOGLE_ADS_LABELS.contact, meta: "Lead" },
   booking: { ga: "book_call_click", gaParams: {}, adsLabel: GOOGLE_ADS_LABELS.booking, meta: "Schedule" },
   call: { ga: "contact_click", gaParams: { method: "phone" }, adsLabel: GOOGLE_ADS_LABELS.call, meta: "Contact" },
+  successfulCheckoutBooking: { ga: "purchase", gaParams: {}, adsLabel: GOOGLE_ADS_LABELS.booking, meta: "Schedule" },
 };
 
 type EventParams = Record<string, string | number | boolean | undefined>;

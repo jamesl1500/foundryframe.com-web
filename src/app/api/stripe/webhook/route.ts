@@ -28,6 +28,7 @@ import { getOrder, logoDownloadUrl, settlePendingOrder, updateOrder } from "@/li
 import type { WebsiteOrderRecord } from "@/lib/checkout/types";
 import { getStripe, scheduleOwnershipHandoff } from "@/lib/server/stripe";
 import { BUSINESS_EMAIL } from "@/lib/site-facts";
+import { newConversionId, trackConversion } from "@/lib/analytics";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const FROM = "Foundry Frame <noreply@foundryframe.com>";
@@ -116,6 +117,12 @@ async function fulfil(sessionId: string) {
     paid_at: new Date().toISOString(),
   });
   if (paid) await notifyPaid(paid, scheduleWarning);
+
+  // Track Successful conversion
+  const conversionId = newConversionId();
+  if (conversionId) {
+    trackConversion("successfulCheckoutBooking", { eventId: conversionId });
+  }
 }
 
 async function alertTeam(subject: string, lines: string[]) {
