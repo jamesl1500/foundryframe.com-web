@@ -12,6 +12,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CheckoutDraftReset from "@/components/CheckoutDraftReset";
+import PurchaseTracking from "@/components/PurchaseTracking";
 import { getStripe, stripeConfigured } from "@/lib/server/stripe";
 import { BUSINESS_EMAIL, CHECKOUT_FOLLOW_UP, CHECKOUT_REFUND_TEXT, CLIENT_PORTAL } from "@/lib/site-facts";
 
@@ -28,6 +29,10 @@ async function loadSession(sessionId: string) {
     const session = await getStripe().checkout.sessions.retrieve(sessionId);
     return {
       paid: session.payment_status !== "unpaid",
+      id: session.id,
+      value: (session.amount_total ?? 0) / 100,
+      item: session.metadata?.foundation_id ?? "unknown",
+      plan: session.metadata?.payment_plan ?? "unknown",
       email: session.customer_details?.email ?? session.customer_email ?? null,
       business: session.metadata?.business_name ?? null,
     };
@@ -44,6 +49,9 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
   return (
     <section className="pt-32 pb-24 lg:pt-40">
       {session?.paid && <CheckoutDraftReset />}
+      {session?.paid && (
+        <PurchaseTracking id={session.id} value={session.value} item={session.item} plan={session.plan} />
+      )}
       <div className="max-w-3xl mx-auto px-6 lg:px-10">
         <p className="eyebrow mb-6">{processing ? "Payment processing" : "Order confirmed"}</p>
         <h1 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] tracking-tight">

@@ -10,7 +10,10 @@ const mocks = vi.hoisted(() => ({
   updateOrder: vi.fn(),
   logoDownloadUrl: vi.fn(),
   sendEmail: vi.fn(),
+  sendMetaPurchase: vi.fn(),
 }));
+
+vi.mock("@/lib/server/meta-capi", () => ({ sendMetaPurchase: mocks.sendMetaPurchase }));
 
 vi.mock("@/lib/server/stripe", () => ({
   getStripe: () => ({
@@ -118,6 +121,7 @@ describe("POST /api/stripe/webhook", () => {
     expect(team.html).toContain("Doe &lt;Bakery&gt;");
     expect(team.html).not.toContain("Doe <Bakery>");
     expect(mocks.updateOrder).toHaveBeenCalledWith(order.id, { email_sent: true });
+    expect(mocks.sendMetaPurchase).toHaveBeenCalledWith(expect.objectContaining({ sessionId: "cs_test_1", value: 204, email: order.email }));
   });
 
   it("does nothing for an order that's already been handled", async () => {
@@ -125,6 +129,7 @@ describe("POST /api/stripe/webhook", () => {
     await webhook("checkout.session.completed", { id: "cs_test_1" });
     expect(mocks.settlePendingOrder).not.toHaveBeenCalled();
     expect(mocks.sendEmail).not.toHaveBeenCalled();
+    expect(mocks.sendMetaPurchase).not.toHaveBeenCalled();
   });
 
   it("waits for bank payments to clear", async () => {

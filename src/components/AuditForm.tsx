@@ -16,7 +16,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AuditRead } from "@/lib/audit/types";
-import { newConversionId, trackConversion } from "@/lib/analytics";
+import { newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
 
 type Step = "url" | "contact" | "scanning" | "error";
 
@@ -64,6 +64,7 @@ export default function AuditForm() {
     setError("");
     setHasChangedStep(true);
     setStep("contact");
+    trackEvent("audit_url_submitted");
   }
 
   function stopTimers() {
@@ -84,12 +85,14 @@ export default function AuditForm() {
 
       if (data.status === "completed") {
         stopTimers();
+        trackEvent("audit_completed");
         router.push(`/audit/${auditId}`);
         return;
       }
 
       if (data.status === "failed") {
         stopTimers();
+        trackEvent("audit_failed", { reason: "scan" });
         setError(data.error_message ?? "The audit failed. Please try again.");
         setStep("error");
         return;
@@ -145,6 +148,7 @@ export default function AuditForm() {
       void pollAudit(data.id);
     } catch (err) {
       stopTimers();
+      trackEvent("form_error", { form: "audit" });
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setStep("error");
     }
@@ -161,7 +165,7 @@ export default function AuditForm() {
         {step === "url" && (
           <form
             key="url"
-            onSubmit={handleUrlSubmit}
+            data-form="audit" onSubmit={handleUrlSubmit}
             className={hasChangedStep ? "animate-step-in" : undefined}
           >
             <div className="flex flex-col sm:flex-row gap-3">

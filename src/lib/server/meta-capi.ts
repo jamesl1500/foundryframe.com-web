@@ -81,6 +81,14 @@ export async function sendMetaEvent(
   if (email.includes("@")) userData.em = [sha256(email)];
   if (firstName) userData.fn = [sha256(firstName)];
 
+  await postMetaEvent(event, sourceUrl, userData);
+}
+
+async function postMetaEvent(
+  event: { eventName: MetaEventName; eventId: string; contentName: string; value?: number },
+  sourceUrl: string,
+  userData: Record<string, string | string[]>
+): Promise<void> {
   const customData: Record<string, string | number> = { content_name: event.contentName };
   if (event.value !== undefined && Number.isFinite(event.value) && event.value >= 0) {
     customData.value = event.value;
@@ -116,6 +124,40 @@ export async function sendMetaEvent(
   } catch (error) {
     console.error("Meta CAPI request failed:", error);
   }
+}
+
+/** The buyer's browser details, saved on the Stripe session at checkout:
+    the webhook's own request comes from Stripe, not from them. */
+export function metaBrowserData(request: Request): Record<string, string> {
+  const data: Record<string, string | undefined> = {
+    fbp: cookie(request, "_fbp"),
+    fbc: cookie(request, "_fbc"),
+    client_ua: request.headers.get("user-agent") ?? undefined,
+  };
+  return Object.fromEntries(
+    Object.entries(data).flatMap(([key, value]) => (value ? [[key, value.slice(0, 450)]] : []))
+  );
+}
+
+/** Purchase, sent from the Stripe webhook so it counts even if the buyer
+    never reaches the success page. The event ID is the Stripe session ID. */
+export async function sendMetaPurchase(purchase: {
+  sessionId: string;
+  contentName: string;
+  value: number;
+  email: string;
+  browser: Record<string, string | undefined>;
+}): Promise<void> {
+  if (!metaCapiEnabled) return;
+  const userData: Record<string, string | string[]> = { em: [sha256(purchase.email.trim().toLowerCase())] };
+  if (purchase.browser.fbp) userData.fbp = purchase.browser.fbp;
+  if (purchase.browser.fbc) userData.fbc = purchase.browser.fbc;
+  if (purchase.browser.client_ua) userData.client_user_agent = purchase.browser.client_ua;
+  await postMetaEvent(
+    { eventName: "Purchase", eventId: purchase.sessionId, contentName: purchase.contentName, value: purchase.value },
+    `${FALLBACK_SOURCE_URL}checkout`,
+    userData
+  );
 }
 
 /** Sends a Lead event for a form that was just submitted successfully. */

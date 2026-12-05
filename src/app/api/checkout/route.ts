@@ -23,6 +23,8 @@ import { parseSelection } from "@/lib/package-builder/catalog";
 import { leadSourceFromRequest } from "@/lib/server/lead-source";
 import { ipBucket, isSameSiteRequest, throttleHit } from "@/lib/server/request-guard";
 import { createCheckoutSession, stripeConfigured } from "@/lib/server/stripe";
+import { metaBrowserData } from "@/lib/server/meta-capi";
+import { META_PIXEL_ID } from "@/lib/analytics";
 import { BUSINESS_EMAIL } from "@/lib/site-facts";
 
 const PER_IP_LIMIT = 10; // checkout attempts per IP per hour
@@ -126,6 +128,7 @@ export async function POST(request: Request) {
       orderId,
       plan,
       intake,
+      tracking: META_PIXEL_ID ? metaBrowserData(request) : {},
       successUrl: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancelUrl: `${origin}/checkout?p=${encodeSelection(selection)}&canceled=1`,
     });

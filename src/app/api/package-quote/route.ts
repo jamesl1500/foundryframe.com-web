@@ -32,7 +32,6 @@ import { sendMetaLead } from "@/lib/server/meta-capi";
 import { leadSourceEmailHtml, leadSourceFromRequest } from "@/lib/server/lead-source";
 import { ipBucket, isSameSiteRequest, throttleHit } from "@/lib/server/request-guard";
 import type { LeadSource } from "@/lib/lead-source";
-import { newConversionId, trackConversion } from "@/lib/analytics";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 // BUSINESS_EMAIL is jlatten@foundryframe.com: James gets every quote.
@@ -288,12 +287,6 @@ export async function POST(request: Request) {
         { error: "We couldn't send your package just now. Please try again or email jlatten@foundryframe.com." },
         { status: 500 }
       );
-    }
-
-    // Track leads
-    const conversionId = newConversionId();
-    if (conversionId) {
-      trackConversion("package_builder", { eventId: conversionId });
     }
 
     await sendMetaLead(request, body, {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
-import { BOOKING_URL, newConversionId, trackConversion } from "@/lib/analytics";
+import { BOOKING_URL, newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
 import { OPTIONAL_CALL_MINUTES } from "@/lib/site-facts";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -35,6 +35,7 @@ export default function ContactForm() {
       setStatus("success");
       form.reset();
     } catch (err) {
+      trackEvent("form_error", { form: "contact" });
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
     }
@@ -58,7 +59,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit}>
+    <form data-form="contact" className="space-y-6" onSubmit={handleSubmit}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label
