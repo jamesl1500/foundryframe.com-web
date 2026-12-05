@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type SubmitEvent, type ReactNode } from "react";
-import { BOOKING_URL, newConversionId, trackConversion } from "@/lib/analytics";
+import { BOOKING_URL, newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
 import {
   ADDONS,
   FOUNDATIONS,
@@ -332,6 +332,7 @@ export default function PackageBuilder() {
       setStatus("success");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
+      trackEvent("form_error", { form: "package_builder" });
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
     }
@@ -515,7 +516,7 @@ export default function PackageBuilder() {
           title="Get your quote sheet"
           hint="Tell us where to send it. Your itemized quote sheet appears the moment you send, a copy lands in your inbox, and James emails your written proposal within one business day."
         >
-          <form className="space-y-6" onSubmit={handleSubmit}>
+          <form data-form="package_builder" className="space-y-6" onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="pb-name" className={labelClass}>

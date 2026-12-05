@@ -19,7 +19,7 @@ import SiteChat from "@/components/SiteChat";
 import HideOnAdPages from "@/components/HideOnAdPages";
 import HideOnAdmin from "@/components/HideOnAdmin";
 import LeadSourceCapture from "@/components/LeadSourceCapture";
-import { Analytics } from "@vercel/analytics/next";
+import VercelAnalytics from "@/components/VercelAnalytics";
 import {
   BUSINESS_EMAIL,
   BUSINESS_PHONE,
@@ -206,8 +206,7 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/** Vercel Analytics */}
-        <Analytics /> 
+        <VercelAnalytics />
 
         {/* The ~190 KB gtag.js library loads at idle so it doesn't compete
             with hydration on mobile; the tiny stub below defines gtag() early,
@@ -221,6 +220,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            if (/^\\/admin(\\/|$)/.test(location.pathname)) window[${JSON.stringify(`ga-disable-${GA_MEASUREMENT_ID}`)}] = true;
             gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)});
             ${GOOGLE_ADS_ID ? `gtag('config', ${JSON.stringify(GOOGLE_ADS_ID)});` : ""}
           `}
@@ -242,8 +242,10 @@ export default function RootLayout({
               n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
               t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
               document,'script','https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', ${JSON.stringify(META_PIXEL_ID)});
-              fbq('track', 'PageView');
+              if (!/^\\/admin(\\/|$)/.test(location.pathname)) {
+                fbq('init', ${JSON.stringify(META_PIXEL_ID)});
+                fbq('track', 'PageView');
+              }
             `}
           </Script>
         ) : null}

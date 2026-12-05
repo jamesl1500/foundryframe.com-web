@@ -89,3 +89,20 @@ describe("trackConversion", () => {
     expect(() => trackConversion("call")).not.toThrow();
   });
 });
+
+describe("checkout tracking", () => {
+  it("reports a purchase with the Stripe session id everywhere", async () => {
+    const { trackPurchase } = await loadAnalytics(true);
+    trackPurchase({ id: "cs_test_123", value: 204, item: "blueprint", plan: "monthly_24" });
+    expect(gtag).toHaveBeenCalledWith("event", "purchase", expect.objectContaining({ transaction_id: "cs_test_123", value: 204 }));
+    expect(fbq).toHaveBeenCalledWith("track", "Purchase", expect.objectContaining({ value: 204 }), { eventID: "cs_test_123" });
+  });
+
+  it("records nothing on admin pages", async () => {
+    const { trackEvent } = await loadAnalytics(true);
+    window.history.pushState({}, "", "/admin/orders");
+    trackEvent("cta_click");
+    window.history.pushState({}, "", "/");
+    expect(gtag).not.toHaveBeenCalled();
+  });
+});

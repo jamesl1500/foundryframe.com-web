@@ -16,7 +16,6 @@
 import { META_CLICK_EVENT_NAMES } from "@/lib/analytics";
 import { metaCapiEnabled, parseEventId, sendMetaEvent } from "@/lib/server/meta-capi";
 import { ipBucket, isSameSiteRequest, throttleHit } from "@/lib/server/request-guard";
-import { track } from "@vercel/analytics";
 
 const CLICK_LIMIT_PER_HOUR = 10;
 
@@ -51,9 +50,6 @@ export async function POST(request: Request) {
       eventId,
       contentName: body.eventName === "Schedule" ? "booking" : "call",
     });
-
-    // Track events in vercel
-    track(body.eventName, { eventName: body.eventName, eventId, contentName: body.eventName === "Schedule" ? "booking" : "call" });
   } catch (error) {
     console.error("Track request failed:", error);
   }

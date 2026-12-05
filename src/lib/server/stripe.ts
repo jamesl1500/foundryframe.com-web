@@ -54,6 +54,8 @@ export async function createCheckoutSession(args: {
   intake: CheckoutIntake;
   successUrl: string;
   cancelUrl: string;
+  /** Ad-matching details kept on the session for the webhook. */
+  tracking?: Record<string, string>;
 }): Promise<Stripe.Checkout.Session> {
   const { orderId, plan, intake } = args;
   const metadata = {
@@ -69,7 +71,7 @@ export async function createCheckoutSession(args: {
     line_items: checkoutLineItems(plan),
     customer_email: intake.email,
     client_reference_id: orderId,
-    metadata,
+    metadata: { ...metadata, ...args.tracking },
     allow_promotion_codes: true,
     billing_address_collection: "auto",
     success_url: args.successUrl,

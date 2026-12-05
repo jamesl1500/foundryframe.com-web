@@ -12,7 +12,7 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
-import { BOOKING_URL, newConversionId, trackConversion } from "@/lib/analytics";
+import { BOOKING_URL, newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
 import type { Funnel } from "@/lib/funnels";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -47,6 +47,7 @@ export default function AdPageForm({ funnel }: { funnel: Funnel }) {
       setStatus("success");
       form.reset();
     } catch (err) {
+      trackEvent("form_error", { form: "ad_page" });
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
     }
@@ -73,7 +74,7 @@ export default function AdPageForm({ funnel }: { funnel: Funnel }) {
   }
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit}>
+    <form data-form="ad_page" className="space-y-6" onSubmit={handleSubmit}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label htmlFor="ad-name" className={labelClass}>

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, refresh: vi.fn() }) }));
 const trackConversion = vi.fn();
-vi.mock("@/lib/analytics", () => ({ newConversionId: () => "conv-123", trackConversion }));
+vi.mock("@/lib/analytics", () => ({ newConversionId: () => "conv-123", trackConversion, trackEvent: vi.fn() }));
 
 const { default: AuditForm } = await import("@/components/AuditForm");
 

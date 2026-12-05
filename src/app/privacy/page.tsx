@@ -69,6 +69,54 @@ export default function PrivacyPage() {
           </p>
 
           <h2 className="pt-4 text-xl font-heading font-semibold text-ink">
+            Analytics and Advertising
+          </h2>
+          <p>
+            We use these services to see how visitors find and use this website
+            and to measure our advertising:
+          </p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>
+              <strong>Google Analytics and Google Tag Manager:</strong> pages
+              viewed, actions such as button clicks, form progress and
+              purchases, the site or campaign that brought you, and general
+              device and location information.
+            </li>
+            <li>
+              <strong>Google Ads:</strong> whether a visit that followed one of
+              our ads led to an inquiry or other action.
+            </li>
+            <li>
+              <strong>Meta Pixel and Conversions API (Facebook and Instagram):</strong>{" "}
+              pages viewed and actions such as inquiries, calls, bookings,
+              checkouts and purchases. Our server also sends Meta some of these
+              events, which can include your IP address, browser details, Meta
+              cookie identifiers, and a hashed (scrambled) form of your email
+              address and first name.
+            </li>
+            <li>
+              <strong>Vercel Analytics:</strong> page views and actions on the
+              site, without using cookies.
+            </li>
+          </ul>
+          <p>
+            Google and Meta use cookies or similar technology and may use this
+            information to show you relevant ads, as described in their own
+            policies.
+          </p>
+          <h2 className="pt-4 text-xl font-heading font-semibold text-ink">
+            Your Choices
+          </h2>
+          <p>
+            You can block or delete cookies in your browser settings. You can
+            also manage Google ad personalization in{" "}
+            <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">My Ad Center</a>, install the{" "}
+            <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Google Analytics opt-out add-on</a>, and manage Meta
+            ads in your{" "}
+            <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Meta ad preferences</a>.
+          </p>
+
+          <h2 className="pt-4 text-xl font-heading font-semibold text-ink">
             How We Use Information
           </h2>
           <p>
@@ -82,8 +130,11 @@ export default function PrivacyPage() {
           </h2>
           <p>
             We do not sell personal information. We only share data with trusted
-            service providers when required to operate our website or deliver
-            services.
+            service providers to operate our website, deliver services, and
+            measure our marketing. These include Vercel (hosting), Supabase (data storage),
+            Resend (email), Stripe (payments), Anthropic (the AI behind our chat and website audits), and the analytics and advertising
+            providers described above. Card details are entered on Stripe&apos;s
+            payment page and are not stored by us.
           </p>
 
           <h2 className="pt-4 text-xl font-heading font-semibold text-ink">
@@ -94,7 +145,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="pt-2 text-xs uppercase tracking-wider text-muted">
-            Last updated: October 2026
+            Last updated: December 2026
           </p>
         </div>
       </div>

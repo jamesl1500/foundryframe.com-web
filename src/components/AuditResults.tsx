@@ -24,12 +24,17 @@ import {
   toScore,
   toTitleCase,
 } from "@/lib/audit/present";
-import { track } from "@vercel/analytics";
+import { useEffect } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 const easeOut = [0.16, 1, 0.3, 1] as const;
 
 export default function AuditResults({ audit }: { audit: AuditRead }) {
   const overallScore = toScore(audit.overall_score) ?? 0;
+
+  useEffect(() => {
+    trackEvent("audit_report_viewed", { score: overallScore });
+  }, [audit.id, overallScore]);
   const tone = scoreTone(overallScore);
 
   const categoryEntries = Object.entries(asRecord(audit.category_scores))
@@ -48,9 +53,6 @@ export default function AuditResults({ audit }: { audit: AuditRead }) {
 
   const lighthouseMetrics = Object.entries(asRecord(audit.lighthouse_metrics));
   const lighthouseOpportunities = extractList(audit.lighthouse_opportunities).slice(0, 6);
-
-  // Track when Audit is read
-  track("Audit Read", { auditId: audit.id });
 
   return (
     <div className="space-y-8">

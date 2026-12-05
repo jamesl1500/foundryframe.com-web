@@ -14,6 +14,7 @@
  */
 
 import Link from "next/link";
+import { trackBeginCheckout, trackEvent } from "@/lib/analytics";
 import { useEffect, useMemo, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 import {
   DOMAIN_STATUSES,
@@ -134,6 +135,13 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
     }
   }, []);
 
+  /* Back from Stripe without paying. */
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("canceled")) {
+      trackEvent("checkout_canceled", { item: initialSelection.foundationId ?? "unknown" });
+    }
+  }, [initialSelection.foundationId]);
+
   useEffect(() => {
     if (!restored.current) return;
     try {
@@ -217,6 +225,7 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
       const res = await fetch("/api/checkout", { method: "POST", body });
       const json = (await res.json().catch(() => null)) as { url?: string; error?: string; fields?: Record<string, string> } | null;
       if (!res.ok || !json?.url) {
+        trackEvent("form_error", { form: "checkout", status: res.status });
         setErrors(json?.fields ?? {});
         setFormError(json?.error || "Something went wrong. Please try again.");
         setSending(false);
@@ -224,8 +233,10 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
         if (firstField) document.getElementById(`co-${firstField}`)?.focus();
         return;
       }
+      if (plan) trackBeginCheckout({ item: plan.foundationId, plan: plan.paymentPlan, value: plan.dueToday });
       window.location.assign(json.url);
     } catch {
+      trackEvent("form_error", { form: "checkout", status: "network" });
       setFormError("We couldn't reach the server. Check your connection and try again.");
       setSending(false);
     }
@@ -235,7 +246,7 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-10 items-start mt-6">
-      <form onSubmit={handleSubmit} noValidate className="min-w-0">
+      <form data-form="checkout" onSubmit={handleSubmit} noValidate className="min-w-0">
         <Section number="01" title="Your details" hint="Who James should contact about your project.">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {input("contactName", "Your name *", { required: true, autoComplete: "name", placeholder: "Jane Doe" })}
