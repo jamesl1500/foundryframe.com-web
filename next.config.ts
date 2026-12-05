@@ -56,6 +56,17 @@ const securityHeaders = [
 const adTrackingEnabled =
   process.env.VERCEL_ENV === "production" || process.env.AD_TRACKING_ENABLED === "true";
 
+/* Files Search Console reports as unindexed pages. They're meant to be
+   fetched but never listed in search results, so say that outright. Don't
+   block them in robots.txt (Google needs them to render pages and previews).
+   The favicon is left alone so it can still show beside search results. */
+const nonPageFiles = [
+  "/manifest.webmanifest",
+  "/_next/static/:path*.woff2",
+  "/:path*/opengraph-image",
+  "/:path*/twitter-image",
+];
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   /* Playwright and the serverless Chromium binary load files at runtime that
@@ -87,6 +98,10 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      ...nonPageFiles.map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
     ];
   },
 };
