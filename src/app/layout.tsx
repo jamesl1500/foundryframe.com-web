@@ -17,6 +17,7 @@ import Footer from "@/components/Footer";
 import ConversionTracking from "@/components/ConversionTracking";
 import SiteChat from "@/components/SiteChat";
 import HideOnAdPages from "@/components/HideOnAdPages";
+import HideOnAdmin from "@/components/HideOnAdmin";
 import LeadSourceCapture from "@/components/LeadSourceCapture";
 import { Analytics } from "@vercel/analytics/next";
 import {
@@ -268,9 +269,11 @@ export default function RootLayout({
         {/* Main content area - pages render here */}
         <main className="flex-1">{children}</main>
 
-        {/* Site-wide footer (left off ad landing pages) */}
+        {/* Site-wide footer (left off ad landing pages and the admin area) */}
         <HideOnAdPages>
-          <Footer />
+          <HideOnAdmin>
+            <Footer />
+          </HideOnAdmin>
         </HideOnAdPages>
 
         {/* Floating AI chat that answers visitor questions */}

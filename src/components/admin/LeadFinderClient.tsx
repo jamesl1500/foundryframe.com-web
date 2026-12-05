@@ -29,15 +29,15 @@ const statusTabs: Array<{ id: ProspectStatus; label: string }> = [
   { id: "dismissed", label: "Dismissed" },
 ];
 
-const inputClass = "w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm";
-const labelClass = "block text-xs uppercase tracking-widest text-gray-400 mb-2";
+const inputClass = "admin-input w-full";
+const labelClass = "block text-xs uppercase text-body mb-2 tracking-wider font-semibold";
 const smallButton =
-  "px-3 py-2 border border-white/20 text-[10px] uppercase tracking-widest text-white hover:bg-white/5 disabled:opacity-40";
+  "btn btn-glass btn-sm disabled:opacity-40";
 
 function scoreTone(score: number) {
-  if (score >= 60) return "border-emerald-300/40 text-emerald-200 bg-emerald-500/10";
-  if (score >= 35) return "border-amber-300/40 text-amber-200 bg-amber-500/10";
-  return "border-white/20 text-gray-300";
+  if (score >= 60) return "border-emerald-600/40 text-emerald-800 bg-emerald-50";
+  if (score >= 35) return "border-amber-600/40 text-amber-800 bg-amber-50";
+  return "border-ink/25 text-ink-soft";
 }
 
 function formatDate(value: string | null) {
@@ -169,8 +169,8 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-1 xl:grid-cols-[1.1fr_1fr] gap-6">
-        <form onSubmit={runSearch} className="border border-white/10 p-6 lg:p-8 bg-black space-y-4">
-          <h2 className="text-xl font-heading font-bold text-white">Find prospects</h2>
+        <form onSubmit={runSearch} className="p-6 lg:p-8 space-y-4 glass rounded-card">
+          <h2 className="text-xl font-heading font-bold text-ink tracking-tight">Find prospects</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <label>
               <span className={labelClass}>Type of business *</span>
@@ -198,7 +198,7 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
             <span className={labelClass}>Sources</span>
             <div className="flex flex-wrap gap-4">
               {(Object.keys(sourceLabels) as ProspectSource[]).map((source) => (
-                <label key={source} className="flex items-center gap-2 text-sm text-gray-300">
+                <label key={source} className="flex items-center gap-2 text-sm text-ink-soft">
                   <input
                     type="checkbox"
                     checked={selectedSources.includes(source)}
@@ -207,7 +207,7 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
                   />
                   {sourceLabels[source]}
                   {!sources[source] && (
-                    <span className="text-[10px] uppercase tracking-widest text-amber-300">
+                    <span className="text-[11px] uppercase text-amber-800 tracking-wider font-semibold">
                       {source === "google_places" ? "needs GOOGLE_PLACES_API_KEY" : "needs ANTHROPIC_API_KEY"}
                     </span>
                   )}
@@ -216,7 +216,7 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
             </div>
           </fieldset>
 
-          <label className="flex items-center gap-2 text-sm text-gray-300">
+          <label className="flex items-center gap-2 text-sm text-ink-soft">
             <input type="checkbox" checked={saveSearch} onChange={(event) => setSaveSearch(event.target.checked)} />
             Save this search and re-run it daily
           </label>
@@ -224,33 +224,33 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
           <button
             type="submit"
             disabled={running || selectedSources.length === 0}
-            className="px-6 py-3 bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-gray-200 disabled:opacity-50"
+            className="btn btn-primary btn-md disabled:opacity-50"
           >
             {running ? "Searching… this can take a couple of minutes" : "Run Search"}
           </button>
         </form>
 
-        <div className="border border-white/10 p-6 lg:p-8 bg-black">
-          <h2 className="text-xl font-heading font-bold text-white mb-1">Daily searches</h2>
-          <p className="text-xs text-gray-500 mb-4">Active searches re-run once a day and add any new businesses they find.</p>
+        <div className="p-6 lg:p-8 glass rounded-card">
+          <h2 className="text-xl font-heading font-bold text-ink mb-1 tracking-tight">Daily searches</h2>
+          <p className="text-xs text-muted mb-4">Active searches re-run once a day and add any new businesses they find.</p>
           {searches.length === 0 ? (
-            <p className="text-sm text-gray-400">No saved searches yet.</p>
+            <p className="text-sm text-body">No saved searches yet.</p>
           ) : (
-            <ul className="divide-y divide-white/10">
+            <ul className="divide-y divide-line">
               {searches.map((search) => (
                 <li key={search.id} className="py-3 flex flex-col gap-2">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm text-white">
-                        {search.query} <span className="text-gray-500">in</span> {search.location}
+                      <p className="text-sm text-ink">
+                        {search.query} <span className="text-muted">in</span> {search.location}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-muted">
                         {search.sources.map((source) => sourceLabels[source]).join(" + ")} · last run{" "}
                         {formatDate(search.last_run_at)}
                         {search.last_run_found !== null && ` · ${search.last_run_found} new`}
                         {!search.is_active && " · paused"}
                       </p>
-                      {search.last_run_error && <p className="text-xs text-amber-300 mt-1">{search.last_run_error}</p>}
+                      {search.last_run_error && <p className="text-xs text-amber-800 mt-1">{search.last_run_error}</p>}
                     </div>
                     <div className="flex gap-2 shrink-0">
                       <button type="button" className={smallButton} disabled={busyId === search.id} onClick={() => rerunSearch(search.id)}>
@@ -271,8 +271,8 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
         </div>
       </div>
 
-      {notice && <div className="border border-emerald-300/30 bg-emerald-500/10 p-4 text-sm text-emerald-100">{notice}</div>}
-      {error && <div className="border border-red-400/30 bg-red-500/10 p-4 text-sm text-red-200">{error}</div>}
+      {notice && <div className="border border-emerald-600/40 bg-emerald-50 p-4 text-sm text-emerald-900 rounded-bubble">{notice}</div>}
+      {error && <div className="border border-red-600/40 bg-red-50 p-4 text-sm text-red-800 rounded-bubble">{error}</div>}
 
       <div>
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
@@ -282,31 +282,31 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-3 py-2 border text-[10px] uppercase tracking-widest ${
-                  activeTab === tab.id ? "border-white bg-white text-black" : "border-white/20 text-gray-300 hover:bg-white/5"
+                className={`px-3.5 py-2 rounded-full border text-sm transition-colors ${
+                  activeTab === tab.id ? "border-ink bg-ink font-semibold text-white" : "border-ink/25 text-ink-soft hover:border-ink hover:text-ink"
                 }`}
               >
                 {tab.label} ({counts[tab.id]})
               </button>
             ))}
           </div>
-          <label className="flex items-center gap-3 text-xs uppercase tracking-widest text-gray-400">
+          <label className="flex items-center gap-3 text-xs uppercase text-body tracking-wider font-semibold">
             Min score {minScore}
             <input type="range" min={0} max={90} step={5} value={minScore} onChange={(event) => setMinScore(Number(event.target.value))} />
           </label>
         </div>
 
         {visible.length === 0 ? (
-          <div className="border border-white/10 p-8 text-sm text-gray-400 bg-black">
+          <div className="p-8 text-sm text-body glass rounded-card">
             {prospects.length === 0 ? "No prospects yet. Run a search to find some." : "Nothing here with the current filters."}
           </div>
         ) : (
-          <div className="overflow-x-auto border border-white/10">
-            <table className="min-w-full text-sm bg-black">
-              <thead className="bg-white/5">
+          <div className="overflow-x-auto glass rounded-card">
+            <table className="min-w-full text-sm bg-paper">
+              <thead className="bg-sand/60">
                 <tr>
                   {["Score", "Business", "Website", "Why", "Contact", "Actions"].map((label) => (
-                    <th key={label} className="px-4 py-3 text-left text-[10px] uppercase tracking-widest text-gray-400">
+                    <th key={label} className="px-4 py-3 text-left text-[11px] uppercase text-body tracking-wider font-semibold">
                       {label}
                     </th>
                   ))}
@@ -314,32 +314,32 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
               </thead>
               <tbody>
                 {visible.map((prospect) => (
-                  <tr key={prospect.id} className="border-t border-white/10 align-top hover:bg-white/[0.02]">
+                  <tr key={prospect.id} className="border-t border-line align-top hover:bg-canvas">
                     <td className="px-4 py-3">
-                      <span className={`inline-block min-w-[3rem] text-center px-2 py-1 border text-sm font-bold ${scoreTone(prospect.score)}`}>
+                      <span className={`inline-block min-w-[3rem] text-center px-2 py-1 rounded-full border text-sm font-bold ${scoreTone(prospect.score)}`}>
                         {prospect.score}
                       </span>
                     </td>
                     <td className="px-4 py-3 min-w-[200px]">
-                      <p className="text-white">{prospect.business_name}</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-ink">{prospect.business_name}</p>
+                      <p className="text-xs text-muted">
                         {[prospect.category, prospect.address ?? prospect.location].filter(Boolean).join(" · ")}
                       </p>
-                      <p className="text-[10px] uppercase tracking-widest text-gray-600 mt-1">
+                      <p className="text-[11px] uppercase text-muted mt-1 tracking-wider font-semibold">
                         {sourceLabels[prospect.source]}
                         {prospect.review_count !== null && ` · ${prospect.review_count} reviews`}
                       </p>
                     </td>
                     <td className="px-4 py-3 max-w-[220px]">
                       {prospect.website_url ? (
-                        <a href={prospect.website_url} target="_blank" rel="noreferrer" className="text-gray-300 hover:text-white break-all">
+                        <a href={prospect.website_url} target="_blank" rel="noreferrer" className="text-ink-soft hover:text-molten-deep break-all">
                           {prospect.domain ?? prospect.website_url}
                         </a>
                       ) : (
-                        <span className="text-amber-200">No website</span>
+                        <span className="text-amber-800">No website</span>
                       )}
                       {prospect.source_url && (
-                        <a href={prospect.source_url} target="_blank" rel="noreferrer" className="block text-xs text-gray-500 hover:text-white mt-1">
+                        <a href={prospect.source_url} target="_blank" rel="noreferrer" className="block text-xs text-muted hover:text-molten-deep mt-1">
                           Where it was found ↗
                         </a>
                       )}
@@ -347,16 +347,16 @@ export default function LeadFinderClient({ prospects, searches, sources }: Props
                     <td className="px-4 py-3 min-w-[260px] max-w-[380px]">
                       <ul className="space-y-1">
                         {prospect.score_reasons.slice(0, 5).map((reason) => (
-                          <li key={reason.signal} className="text-xs text-gray-300">
-                            <span className="text-gray-500">+{reason.points}</span> {reason.signal}
+                          <li key={reason.signal} className="text-xs text-ink-soft">
+                            <span className="text-muted">+{reason.points}</span> {reason.signal}
                           </li>
                         ))}
                       </ul>
                     </td>
-                    <td className="px-4 py-3 text-xs text-gray-300 whitespace-nowrap">
+                    <td className="px-4 py-3 text-xs text-ink-soft whitespace-nowrap">
                       {prospect.phone && <p>{prospect.phone}</p>}
                       {prospect.email && <p>{prospect.email}</p>}
-                      {!prospect.phone && !prospect.email && <span className="text-gray-600">-</span>}
+                      {!prospect.phone && !prospect.email && <span className="text-muted">-</span>}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-2">

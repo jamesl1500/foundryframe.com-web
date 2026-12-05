@@ -50,66 +50,66 @@ export default function LeadCreateForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-white/10 p-6 lg:p-8 bg-black space-y-4">
+    <form onSubmit={handleSubmit} className="p-6 lg:p-8 space-y-4 glass rounded-card">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <label>
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Lead Name *</span>
-          <input name="name" required className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm" />
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Lead Name *</span>
+          <input name="name" required className="admin-input w-full" />
         </label>
 
         <label>
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Company Name</span>
-          <input name="company_name" className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm" />
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Company Name</span>
+          <input name="company_name" className="admin-input w-full" />
         </label>
 
         <label className="lg:col-span-2">
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Website URL *</span>
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Website URL *</span>
           <input
             name="website_url"
             type="url"
             required
             placeholder="https://example.com"
-            className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm"
+            className="admin-input w-full"
           />
         </label>
 
         <label>
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Industry</span>
-          <input name="industry" className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm" />
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Industry</span>
+          <input name="industry" className="admin-input w-full" />
         </label>
 
         <label>
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Company Size</span>
-          <input name="company_size" className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm" />
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Company Size</span>
+          <input name="company_size" className="admin-input w-full" />
         </label>
 
         <label>
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Contact Email</span>
-          <input name="contact_email" type="email" className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm" />
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Contact Email</span>
+          <input name="contact_email" type="email" className="admin-input w-full" />
         </label>
 
         <label>
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Contact Phone</span>
-          <input name="contact_phone" className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm" />
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Contact Phone</span>
+          <input name="contact_phone" className="admin-input w-full" />
         </label>
 
         <label className="lg:col-span-2">
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Location</span>
-          <input name="location" className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm" />
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Location</span>
+          <input name="location" className="admin-input w-full" />
         </label>
 
         <label className="lg:col-span-2">
-          <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Notes</span>
-          <textarea name="notes" rows={4} className="w-full bg-white/5 border border-white/20 px-4 py-3 text-white text-sm" />
+          <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Notes</span>
+          <textarea name="notes" rows={4} className="admin-input w-full" />
         </label>
       </div>
 
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
+      {error ? <p className="text-sm text-red-700">{error}</p> : null}
 
       <button
         type="submit"
         disabled={loading}
-        className="px-6 py-3 bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-gray-200 disabled:opacity-60"
+        className="btn btn-primary btn-md disabled:opacity-60"
       >
         {loading ? "Creating..." : "Create Lead"}
       </button>

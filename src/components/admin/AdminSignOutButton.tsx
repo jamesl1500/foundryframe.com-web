@@ -21,7 +21,7 @@ export default function AdminSignOutButton() {
       type="button"
       onClick={onSignOut}
       disabled={loading}
-      className="px-4 py-2 border border-white/20 text-white text-xs uppercase tracking-wider hover:bg-white/5 disabled:opacity-60"
+      className="btn btn-glass btn-sm disabled:opacity-60"
     >
       {loading ? "Signing Out..." : "Sign Out"}
     </button>

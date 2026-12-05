@@ -17,6 +17,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import HideOnAdmin from "@/components/HideOnAdmin";
 import { BUILDER_HREF, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
 
 const sparkPrice = `$${SPARK_PRICE.toLocaleString("en-US")}`;
@@ -63,32 +64,34 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      {/* --- Announcement bar: The Spark --- */}
-      <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled || mobileMenuOpen ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
-        }`}
-      >
-        <div className="overflow-hidden">
-          <Link
-            href="/packages/website/spark"
-            inert={scrolled || mobileMenuOpen}
-            data-track="Announcement bar: The Spark"
-            className="group flex items-center justify-center gap-3 bg-ink px-4 py-2 text-xs sm:text-sm text-white"
-          >
-            <span className="truncate sm:hidden">
-              <span className="font-semibold">The Spark:</span> custom website from {sparkPrice}
-            </span>
-            <span className="truncate hidden sm:inline">
-              <span className="font-semibold">The Spark:</span> a custom 5-page website from {sparkPrice},
-              or ${SPARK_MONTHLY.monthly}/mo with $0 down
-            </span>
-            <span className="hidden md:inline font-semibold text-molten underline-offset-4 group-hover:underline">
-              See what&apos;s included &rarr;
-            </span>
-          </Link>
+      {/* --- Announcement bar: The Spark (left off the admin area) --- */}
+      <HideOnAdmin>
+        <div
+          className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            scrolled || mobileMenuOpen ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <Link
+              href="/packages/website/spark"
+              inert={scrolled || mobileMenuOpen}
+              data-track="Announcement bar: The Spark"
+              className="group flex items-center justify-center gap-3 bg-ink px-4 py-2 text-xs sm:text-sm text-white"
+            >
+              <span className="truncate sm:hidden">
+                <span className="font-semibold">The Spark:</span> custom website from {sparkPrice}
+              </span>
+              <span className="truncate hidden sm:inline">
+                <span className="font-semibold">The Spark:</span> a custom 5-page website from {sparkPrice},
+                or ${SPARK_MONTHLY.monthly}/mo with $0 down
+              </span>
+              <span className="hidden md:inline font-semibold text-molten underline-offset-4 group-hover:underline">
+                See what&apos;s included &rarr;
+              </span>
+            </Link>
+          </div>
         </div>
-      </div>
+      </HideOnAdmin>
 
       <div className="px-3 sm:px-6 pt-3">
         <div

@@ -23,12 +23,12 @@ export default async function LeadFinderPage() {
     <section className="py-10 lg:py-12">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="mb-8">
-          <Link href="/admin/leads" className="text-xs uppercase tracking-widest text-gray-400 hover:text-white">
+          <Link href="/admin/leads" className="text-xs uppercase text-body hover:text-molten-deep tracking-wider font-semibold">
             ← Back to Leads
           </Link>
-          <p className="text-xs uppercase tracking-[0.3em] text-gray-500 mt-4 mb-3">AI Prospecting</p>
-          <h1 className="text-4xl sm:text-5xl font-heading font-bold text-white mb-2">Lead Finder</h1>
-          <p className="text-sm text-gray-400 max-w-3xl">
+          <p className="eyebrow mt-4 mb-3">AI Prospecting</p>
+          <h1 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-2 tracking-tight">Lead Finder</h1>
+          <p className="text-sm text-body max-w-3xl">
             Search the web for small businesses and brands that need a new website. Each prospect is scored on
             how outdated or missing its site is and on any public buying signals. Promote the good ones into the
             Leads workbench to analyze and pitch them.
@@ -36,7 +36,7 @@ export default async function LeadFinderPage() {
         </div>
 
         {loadError ? (
-          <div className="border border-red-400/30 bg-red-500/10 p-6 text-sm text-red-200">
+          <div className="border border-red-600/40 bg-red-50 p-6 text-sm text-red-800 rounded-bubble">
             {loadError}. If the Lead Finder tables don&apos;t exist yet, run
             <code className="mx-1">supabase/migrations/20260923000000_lead_finder.sql</code>
             against the Supabase project.
