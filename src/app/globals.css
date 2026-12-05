@@ -15,7 +15,8 @@
  * previous glass theme so every page picks up the flat look without
  * rewriting markup; they now draw solid, flat surfaces.
  *
- * The admin area keeps the original dark theme (see .admin-theme below).
+ * The admin area uses the same theme, plus a few form and button classes
+ * for its denser screens (see ADMIN CONTROLS below).
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -74,7 +75,8 @@
 :root {
   /* Announcement bar + nav bar */
   --site-header-height: 6.25rem;
-  --admin-safe-top: calc(var(--site-header-height) + 1.5rem);
+  /* The admin area has no announcement bar, only the nav */
+  --admin-safe-top: 5.75rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -476,21 +478,58 @@ button[type="submit"]{
 }
 
 /* ============================================================
-   ADMIN THEME
+   ADMIN CONTROLS
    ------------------------------------------------------------
-   The CMS keeps the original dark look.
+   Compact versions of the site's buttons and form fields.
    ============================================================ */
-.admin-theme {
-  min-height: 100vh;
-  background-color: #000;
-  color: #E5E5E5;
-}
-.admin-theme select {
-  color-scheme: dark;
-}
-.admin-theme select option {
-  background-color: #000;
-  color: #fff;
+@layer components {
+  .btn-md {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: 0.875rem;
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0 1rem;
+    font-size: 0.8125rem;
+  }
+  .btn-danger {
+    color: #B91C1C;
+    border-color: #B91C1C;
+  }
+  .btn-danger:hover {
+    background-color: #FEF2F2;
+    box-shadow: 4px 4px 0 #B91C1C;
+  }
+  .btn:disabled {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .admin-input {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease;
+  }
+  .admin-input::placeholder {
+    color: var(--color-muted);
+  }
+  .admin-input:focus {
+    border-color: var(--color-accent);
+  }
+  .admin-input-sm {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-bubble);
+  }
+  .admin-input-bare {
+    border-color: transparent;
+    background-color: transparent;
+    padding-inline: 0;
+  }
 }
 
 /* --- Package builder quote sheet ---

@@ -33,46 +33,46 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <section className="min-h-screen flex items-start py-14 lg:py-12">
+    <section className="flex items-start py-14 lg:py-20">
       <div className="max-w-lg mx-auto w-full px-6">
-        <div className="border border-white/10 p-8 bg-black">
-          <p className="text-xs uppercase tracking-[0.3em] text-gray-500 mb-4">Foundry Frame CMS</p>
-          <h1 className="text-4xl font-heading font-bold text-white mb-3">Admin Access</h1>
-          <p className="text-sm text-gray-400 mb-8">
+        <div className="p-8 glass rounded-card">
+          <p className="eyebrow mb-4">Foundry Frame CMS</p>
+          <h1 className="text-4xl font-heading font-bold text-ink mb-3 tracking-tight">Admin Access</h1>
+          <p className="text-sm text-body mb-8">
             Sign in with your Supabase account to manage case studies, services, packages, and clients.
           </p>
 
           <form onSubmit={onSubmit} className="space-y-4">
             <label className="block">
-              <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Email</span>
+              <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Email</span>
               <input
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 type="email"
                 required
-                className="w-full bg-white/5 border border-white/20 text-white text-sm px-4 py-3 placeholder:text-gray-500 focus:outline-none focus:border-white/50"
+                className="admin-input w-full"
                 placeholder="admin@foundryframe.com"
               />
             </label>
 
             <label className="block">
-              <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Password</span>
+              <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">Password</span>
               <input
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 type="password"
                 required
-                className="w-full bg-white/5 border border-white/20 text-white text-sm px-4 py-3 placeholder:text-gray-500 focus:outline-none focus:border-white/50"
+                className="admin-input w-full"
                 placeholder="Your secure password"
               />
             </label>
 
-            {error && <p className="text-sm text-red-300">{error}</p>}
+            {error && <p className="text-sm text-red-700">{error}</p>}
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-6 py-3 bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-gray-200 disabled:opacity-60"
+              className="btn btn-primary btn-md w-full disabled:opacity-60"
             >
               {loading ? "Signing in..." : "Sign in to CMS"}
             </button>

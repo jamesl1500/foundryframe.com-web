@@ -291,16 +291,16 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
     <section className="py-10 lg:py-12">
       <div className="max-w-[1100px] mx-auto px-6 lg:px-10">
         <div className="mb-7 lg:mb-8">
-          <Link href={`/admin/${entity}`} className="text-xs uppercase tracking-widest text-gray-400 hover:text-white">
+          <Link href={`/admin/${entity}`} className="text-xs uppercase text-body hover:text-molten-deep tracking-wider font-semibold">
             ← Back to {config.label}
           </Link>
-          <h1 className="text-4xl sm:text-5xl font-heading font-bold text-white mt-4 mb-2">
+          <h1 className="text-4xl sm:text-5xl font-heading font-bold text-ink mt-4 mb-2 tracking-tight">
             {mode === "create" ? `New ${config.singularLabel}` : titleValue || `Edit ${config.singularLabel}`}
           </h1>
-          <p className="text-gray-400 text-sm">{config.description}</p>
+          <p className="text-body text-sm">{config.description}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="border border-white/10 p-6 lg:p-8 bg-black">
+        <form onSubmit={handleSubmit} className="p-6 lg:p-8 glass rounded-card">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
             {config.fields.map((field) => {
               const raw = state[field.key];
@@ -308,14 +308,14 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
 
               if (field.type === "checkbox") {
                 return (
-                  <label key={field.key} className="flex items-center gap-3 border border-white/10 px-4 py-3 bg-white/[0.02]">
+                  <label key={field.key} className="flex items-center gap-3 px-4 py-3 glass rounded-bubble">
                     <input
                       type="checkbox"
                       checked={Boolean(raw)}
                       onChange={(event) => updateField(field.key, event.target.checked)}
                       className="h-4 w-4"
                     />
-                    <span className="text-sm text-white">{field.label}</span>
+                    <span className="text-sm text-ink">{field.label}</span>
                   </label>
                 );
               }
@@ -324,7 +324,7 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
 
               return (
                 <label key={field.key} className={isFullWidth ? "lg:col-span-2" : ""}>
-                  <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">
+                  <span className="block text-xs uppercase text-body mb-2 tracking-wider font-semibold">
                     {field.label}
                     {field.required ? " *" : ""}
                   </span>
@@ -334,10 +334,10 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
                       required={field.required}
                       value={String(raw ?? "")}
                       onChange={(event) => updateField(field.key, event.target.value)}
-                      className="w-full bg-white/5 border border-white/20 text-white text-sm px-4 py-3 focus:outline-none focus:border-white/50"
+                      className="admin-input w-full"
                     >
                       {field.options?.map((option) => (
-                        <option key={option.value} value={option.value} className="bg-black">
+                        <option key={option.value} value={option.value} className="bg-paper">
                           {option.label}
                         </option>
                       ))}
@@ -349,7 +349,7 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
                       value={String(raw ?? "")}
                       onChange={(event) => updateField(field.key, event.target.value)}
                       placeholder={field.placeholder}
-                      className="w-full bg-white/5 border border-white/20 text-white text-sm px-4 py-3 placeholder:text-gray-500 focus:outline-none focus:border-white/50"
+                      className="admin-input w-full"
                     />
                   ) : (
                     <input
@@ -358,13 +358,13 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
                       value={String(raw ?? "")}
                       onChange={(event) => updateField(field.key, event.target.value)}
                       placeholder={field.placeholder}
-                      className="w-full bg-white/5 border border-white/20 text-white text-sm px-4 py-3 placeholder:text-gray-500 focus:outline-none focus:border-white/50"
+                      className="admin-input w-full"
                     />
                   )}
 
                   {isImageUrlField(field) ? (
                     <div className="mt-3 space-y-3">
-                      <label className="inline-flex items-center gap-3 px-3 py-2 border border-white/20 text-xs uppercase tracking-widest text-gray-300 hover:bg-white/5 cursor-pointer">
+                      <label className="btn btn-glass btn-sm inline-flex cursor-pointer">
                         <span>
                           {uploadingField === field.key ? "Uploading..." : "Upload Image"}
                         </span>
@@ -388,7 +388,7 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
                           alt={`${field.label} preview`}
                           width={1200}
                           height={700}
-                          className="w-full max-h-56 object-cover border border-white/10"
+                          className="w-full max-h-56 object-cover glass rounded-bubble"
                         />
                       ) : null}
                     </div>
@@ -396,7 +396,7 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
 
                   {isGalleryArrayField(field) ? (
                     <div className="mt-3 space-y-3">
-                      <label className="inline-flex items-center gap-3 px-3 py-2 border border-white/20 text-xs uppercase tracking-widest text-gray-300 hover:bg-white/5 cursor-pointer">
+                      <label className="btn btn-glass btn-sm inline-flex cursor-pointer">
                         <span>
                           {uploadingField === field.key ? "Uploading..." : "Upload Gallery Images"}
                         </span>
@@ -424,14 +424,14 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
                                 alt={`${field.label} image ${index + 1}`}
                                 width={900}
                                 height={700}
-                                className="w-full h-28 object-cover border border-white/10"
+                                className="w-full h-28 object-cover glass rounded-bubble"
                               />
                               <div className="flex items-center gap-2">
                                 <button
                                   type="button"
                                   onClick={() => moveGalleryImage(field.key, index, "up")}
                                   disabled={index === 0}
-                                  className="px-2 py-1 border border-white/20 text-[10px] uppercase tracking-widest text-gray-300 hover:bg-white/5 disabled:opacity-40"
+                                  className="btn btn-glass btn-sm disabled:opacity-40"
                                 >
                                   Up
                                 </button>
@@ -439,14 +439,14 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
                                   type="button"
                                   onClick={() => moveGalleryImage(field.key, index, "down")}
                                   disabled={index === galleryPreviewUrls.length - 1}
-                                  className="px-2 py-1 border border-white/20 text-[10px] uppercase tracking-widest text-gray-300 hover:bg-white/5 disabled:opacity-40"
+                                  className="btn btn-glass btn-sm disabled:opacity-40"
                                 >
                                   Down
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => removeGalleryImage(field.key, index)}
-                                  className="ml-auto px-2 py-1 border border-red-400/30 text-[10px] uppercase tracking-widest text-red-300 hover:bg-red-500/10"
+                                  className="btn btn-danger btn-sm ml-auto"
                                 >
                                   Remove
                                 </button>
@@ -458,26 +458,26 @@ export default function CmsEditorClient({ entity, mode, id, initialItem }: Props
                     </div>
                   ) : null}
 
-                  {field.description && <span className="block text-xs text-gray-500 mt-2">{field.description}</span>}
+                  {field.description && <span className="block text-xs text-muted mt-2">{field.description}</span>}
                 </label>
               );
             })}
           </div>
 
-          {error && <p className="mt-5 text-sm text-red-300">{error}</p>}
-          {success && <p className="mt-5 text-sm text-green-300">{success}</p>}
+          {error && <p className="mt-5 text-sm text-red-700">{error}</p>}
+          {success && <p className="mt-5 text-sm text-green-800">{success}</p>}
 
           <div className="mt-7 lg:mt-8 flex flex-col sm:flex-row gap-3">
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-3 bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-gray-200 disabled:opacity-60"
+              className="btn btn-primary btn-md disabled:opacity-60"
             >
               {saving ? "Saving..." : mode === "create" ? `Create ${config.singularLabel}` : `Save ${config.singularLabel}`}
             </button>
             <Link
               href={`/admin/${entity}`}
-              className="px-6 py-3 border border-white/20 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/5 text-center"
+              className="btn btn-glass btn-md text-center"
             >
               Return to List
             </Link>

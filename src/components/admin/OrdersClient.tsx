@@ -31,8 +31,8 @@ function Detail({ label, value }: { label: string; value: string | null | undefi
   if (!value) return null;
   return (
     <div>
-      <dt className="text-[10px] uppercase tracking-widest text-gray-500">{label}</dt>
-      <dd className="text-white whitespace-pre-wrap break-words">{value}</dd>
+      <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">{label}</dt>
+      <dd className="text-ink whitespace-pre-wrap break-words">{value}</dd>
     </div>
   );
 }
@@ -81,8 +81,8 @@ export default function OrdersClient({ orders }: { orders: WebsiteOrderRecord[] 
             key={tab}
             type="button"
             onClick={() => setActiveTab(tab)}
-            className={`px-3 py-2 border text-[10px] uppercase tracking-widest ${
-              activeTab === tab ? "border-white bg-white text-black" : "border-white/20 text-gray-300 hover:bg-white/5"
+            className={`px-3.5 py-2 rounded-full border text-sm transition-colors ${
+              activeTab === tab ? "border-ink bg-ink font-semibold text-white" : "border-ink/25 text-ink-soft hover:border-ink hover:text-ink"
             }`}
           >
             {tab === "all" ? "All" : statusLabels[tab]} ({counts[tab] ?? 0})
@@ -90,12 +90,12 @@ export default function OrdersClient({ orders }: { orders: WebsiteOrderRecord[] 
         ))}
       </div>
 
-      {error && <p className="mb-4 text-sm text-red-300">{error}</p>}
+      {error && <p className="mb-4 text-sm text-red-700">{error}</p>}
 
       {visible.length === 0 ? (
-        <div className="border border-white/10 p-10 text-center text-sm text-gray-500">No orders here yet.</div>
+        <div className="p-10 text-center text-sm text-muted glass rounded-card">No orders here yet.</div>
       ) : (
-        <div className="divide-y divide-white/10 border border-white/10">
+        <div className="divide-y divide-line glass rounded-card">
           {visible.map((order) => {
             const expanded = expandedId === order.id;
             const { intake } = order;
@@ -108,19 +108,19 @@ export default function OrdersClient({ orders }: { orders: WebsiteOrderRecord[] 
                     className="flex-1 text-left"
                     aria-expanded={expanded}
                   >
-                    <p className="text-white font-bold">
+                    <p className="text-ink font-bold">
                       {order.business_name}
-                      <span className="text-gray-400 font-normal"> · {order.contact_name}</span>
+                      <span className="text-body font-normal"> · {order.contact_name}</span>
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-muted mt-1">
                       {formatDate(order.created_at)} · {order.plan.foundationName} · {billing(order)}
                     </p>
                   </button>
                   <div className="text-right">
-                    <p className="text-white font-heading font-bold">
+                    <p className="text-ink font-heading font-bold tracking-tight">
                       {order.amount_paid_cents !== null ? formatUsd(order.amount_paid_cents / 100) : formatUsd(order.due_today)}
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-body">
                       {order.amount_paid_cents !== null ? "paid" : "due at checkout"}
                       {order.promotion_code ? ` · ${order.promotion_code}` : ""}
                     </p>
@@ -129,7 +129,7 @@ export default function OrdersClient({ orders }: { orders: WebsiteOrderRecord[] 
                     value={order.status}
                     disabled={busyId === order.id}
                     onChange={(event) => setStatus(order.id, event.target.value as OrderStatus)}
-                    className="bg-black border border-white/20 px-3 py-2 text-xs uppercase tracking-widest text-white"
+                    className="admin-input admin-input-sm"
                     aria-label={`Status for ${order.business_name}`}
                   >
                     {ORDER_STATUSES.map((status) => (
@@ -144,8 +144,8 @@ export default function OrdersClient({ orders }: { orders: WebsiteOrderRecord[] 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6 text-sm">
                     <dl className="space-y-3">
                       <div>
-                        <dt className="text-[10px] uppercase tracking-widest text-gray-500">Contact</dt>
-                        <dd className="text-white">
+                        <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Contact</dt>
+                        <dd className="text-ink">
                           {intake.contactName} ·{" "}
                           <a href={`mailto:${intake.email}`} className="underline">
                             {intake.email}
@@ -173,14 +173,14 @@ export default function OrdersClient({ orders }: { orders: WebsiteOrderRecord[] 
                     </dl>
                     <dl className="space-y-3">
                       <div>
-                        <dt className="text-[10px] uppercase tracking-widest text-gray-500">Logo</dt>
-                        <dd className="text-white">
+                        <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Logo</dt>
+                        <dd className="text-ink">
                           {order.logo_path ? (
                             <a href={`/api/admin/orders/${order.id}/logo`} className="underline" target="_blank" rel="noreferrer">
                               Download logo
                             </a>
                           ) : intake.noLogo ? (
-                            <span className="text-amber-200">No logo yet: follow up about logo design</span>
+                            <span className="text-amber-800">No logo yet: follow up about logo design</span>
                           ) : (
                             "Designed as part of the bundle"
                           )}
@@ -190,11 +190,11 @@ export default function OrdersClient({ orders }: { orders: WebsiteOrderRecord[] 
                       <Detail label="Sites they like" value={intake.inspiration} />
                       <Detail label="Notes" value={intake.notes} />
                       <div>
-                        <dt className="text-[10px] uppercase tracking-widest text-gray-500">Charged</dt>
+                        <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Charged</dt>
                         <dd>
                           <ul className="space-y-1">
                             {order.plan.items.map((item) => (
-                              <li key={`${item.product}-${item.role}`} className="flex justify-between gap-4 text-white">
+                              <li key={`${item.product}-${item.role}`} className="flex justify-between gap-4 text-ink">
                                 <span>
                                   {item.label}
                                   {item.quantity > 1 ? ` × ${item.quantity}` : ""}
@@ -211,10 +211,10 @@ export default function OrdersClient({ orders }: { orders: WebsiteOrderRecord[] 
                       <Detail label="Stripe" value={[order.stripe_customer_id, order.stripe_subscription_id, order.stripe_schedule_id].filter(Boolean).join(" · ")} />
                       <Detail label="Source" value={describeLeadSource(order.source)} />
                       {order.status !== "pending" && !order.email_sent && (
-                        <p className="text-xs text-amber-200">The confirmation emails for this order did not all send.</p>
+                        <p className="text-xs text-amber-800">The confirmation emails for this order did not all send.</p>
                       )}
                       {order.plan.term && order.stripe_subscription_id && !order.stripe_schedule_id && (
-                        <p className="text-xs text-amber-200">
+                        <p className="text-xs text-amber-800">
                           No ownership schedule on this subscription: end the installment after {order.plan.term.months} payments in Stripe.
                         </p>
                       )}

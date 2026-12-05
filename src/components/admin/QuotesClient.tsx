@@ -62,8 +62,8 @@ export default function QuotesClient({ quotes }: { quotes: PackageQuoteRecord[] 
             key={tab}
             type="button"
             onClick={() => setActiveTab(tab)}
-            className={`px-3 py-2 border text-[10px] uppercase tracking-widest ${
-              activeTab === tab ? "border-white bg-white text-black" : "border-white/20 text-gray-300 hover:bg-white/5"
+            className={`px-3.5 py-2 rounded-full border text-sm transition-colors ${
+              activeTab === tab ? "border-ink bg-ink font-semibold text-white" : "border-ink/25 text-ink-soft hover:border-ink hover:text-ink"
             }`}
           >
             {tab === "all" ? "All" : statusLabels[tab]} ({counts[tab] ?? 0})
@@ -71,12 +71,12 @@ export default function QuotesClient({ quotes }: { quotes: PackageQuoteRecord[] 
         ))}
       </div>
 
-      {error && <p className="mb-4 text-sm text-red-300">{error}</p>}
+      {error && <p className="mb-4 text-sm text-red-700">{error}</p>}
 
       {visible.length === 0 ? (
-        <div className="border border-white/10 p-10 text-center text-sm text-gray-500">No quotes here yet.</div>
+        <div className="p-10 text-center text-sm text-muted glass rounded-card">No quotes here yet.</div>
       ) : (
-        <div className="divide-y divide-white/10 border border-white/10">
+        <div className="divide-y divide-line glass rounded-card">
           {visible.map((quote) => {
             const expanded = expandedId === quote.id;
             const plus = quote.quote.hasFloorPrices ? "+" : "";
@@ -89,21 +89,21 @@ export default function QuotesClient({ quotes }: { quotes: PackageQuoteRecord[] 
                     className="flex-1 text-left"
                     aria-expanded={expanded}
                   >
-                    <p className="text-white font-bold">
+                    <p className="text-ink font-bold">
                       {quote.name}
-                      {quote.company ? <span className="text-gray-400 font-normal"> · {quote.company}</span> : null}
+                      {quote.company ? <span className="text-body font-normal"> · {quote.company}</span> : null}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-muted mt-1">
                       {formatDate(quote.created_at)} · {quote.quote.lines.map((line) => line.label).join(", ")}
                     </p>
                   </button>
                   <div className="text-right">
-                    <p className="text-white font-heading font-bold">
+                    <p className="text-ink font-heading font-bold tracking-tight">
                       {formatUsd(quote.one_time_total)}
                       {plus}
                       {quote.quote.hasCustomItems ? " + custom" : ""}
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-body">
                       {formatUsd(quote.monthly_total)}
                       {quote.monthly_total > 0 ? plus : ""}/mo
                     </p>
@@ -112,7 +112,7 @@ export default function QuotesClient({ quotes }: { quotes: PackageQuoteRecord[] 
                     value={quote.status}
                     disabled={busyId === quote.id}
                     onChange={(event) => setStatus(quote.id, event.target.value as QuoteStatus)}
-                    className="bg-black border border-white/20 px-3 py-2 text-xs uppercase tracking-widest text-white"
+                    className="admin-input admin-input-sm"
                     aria-label={`Status for ${quote.name}`}
                   >
                     {QUOTE_STATUSES.map((status) => (
@@ -127,18 +127,18 @@ export default function QuotesClient({ quotes }: { quotes: PackageQuoteRecord[] 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6 text-sm">
                     <dl className="space-y-2">
                       <div>
-                        <dt className="text-[10px] uppercase tracking-widest text-gray-500">Email</dt>
+                        <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Email</dt>
                         <dd>
-                          <a href={`mailto:${quote.email}`} className="text-white underline">
+                          <a href={`mailto:${quote.email}`} className="text-ink underline">
                             {quote.email}
                           </a>
                         </dd>
                       </div>
                       {quote.phone && (
                         <div>
-                          <dt className="text-[10px] uppercase tracking-widest text-gray-500">Phone</dt>
+                          <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Phone</dt>
                           <dd>
-                            <a href={`tel:${quote.phone}`} className="text-white underline">
+                            <a href={`tel:${quote.phone}`} className="text-ink underline">
                               {quote.phone}
                             </a>
                           </dd>
@@ -146,34 +146,34 @@ export default function QuotesClient({ quotes }: { quotes: PackageQuoteRecord[] 
                       )}
                       {quote.website_url && (
                         <div>
-                          <dt className="text-[10px] uppercase tracking-widest text-gray-500">Current website</dt>
-                          <dd className="text-white break-all">{quote.website_url}</dd>
+                          <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Current website</dt>
+                          <dd className="text-ink break-all">{quote.website_url}</dd>
                         </div>
                       )}
                       <div>
-                        <dt className="text-[10px] uppercase tracking-widest text-gray-500">Preferred meeting</dt>
-                        <dd className="text-white">
+                        <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Preferred meeting</dt>
+                        <dd className="text-ink">
                           {quote.preferred_date
                             ? `${quote.preferred_date}${quote.preferred_window ? `, ${quote.preferred_window}` : ""}`
                             : "No preference"}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[10px] uppercase tracking-widest text-gray-500">Timeline shown</dt>
-                        <dd className="text-white">{quote.quote.timeline}</dd>
+                        <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Timeline shown</dt>
+                        <dd className="text-ink">{quote.quote.timeline}</dd>
                       </div>
                       <div>
-                        <dt className="text-[10px] uppercase tracking-widest text-gray-500">Source</dt>
-                        <dd className="text-gray-300">{describeLeadSource(quote.source)}</dd>
+                        <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Source</dt>
+                        <dd className="text-ink-soft">{describeLeadSource(quote.source)}</dd>
                       </div>
                       {quote.notes && (
                         <div>
-                          <dt className="text-[10px] uppercase tracking-widest text-gray-500">Notes</dt>
-                          <dd className="text-gray-300 whitespace-pre-wrap">{quote.notes}</dd>
+                          <dt className="text-[11px] uppercase text-muted tracking-wider font-semibold">Notes</dt>
+                          <dd className="text-ink-soft whitespace-pre-wrap">{quote.notes}</dd>
                         </div>
                       )}
                       {!quote.email_sent && (
-                        <p className="text-xs text-amber-200">The notification email for this quote did not send.</p>
+                        <p className="text-xs text-amber-800">The notification email for this quote did not send.</p>
                       )}
                     </dl>
                     <div>
@@ -181,15 +181,15 @@ export default function QuotesClient({ quotes }: { quotes: PackageQuoteRecord[] 
                         {quote.quote.lines.map((line) => (
                           <li key={line.label} className="flex justify-between gap-4">
                             <span>
-                              <span className="text-white">{line.label}</span>
-                              <span className="block text-xs text-gray-500">{line.detail}</span>
+                              <span className="text-ink">{line.label}</span>
+                              <span className="block text-xs text-muted">{line.detail}</span>
                             </span>
-                            <span className="text-white whitespace-nowrap">{formatLineAmount(line)}</span>
+                            <span className="text-ink whitespace-nowrap">{formatLineAmount(line)}</span>
                           </li>
                         ))}
                       </ul>
                       {quote.quote.notes.map((note) => (
-                        <p key={note} className="text-xs text-gray-500 mt-3">
+                        <p key={note} className="text-xs text-muted mt-3">
                           {note}
                         </p>
                       ))}
