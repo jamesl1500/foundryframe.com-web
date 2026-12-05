@@ -71,9 +71,9 @@ const posts: {
   },
   {
     slug: "5-web-design-trends-dominating",
-    title: "5 Web Design Trends Dominating This Year",
+    title: "5 Web Design Trends: Which Are Worth Paying For?",
     excerpt:
-      "From immersive 3D to bold typography, these trends are shaping how brands connect online.",
+      "3D, big type, dark mode, animation and AI layouts: what is worth a small business's money, and what to skip.",
     category: "Web Design",
     date: "April 5, 2026",
     image: "/images/stock/service-web-design.jpg",

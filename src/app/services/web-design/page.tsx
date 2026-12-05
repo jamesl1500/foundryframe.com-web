@@ -562,6 +562,12 @@ export default function WebDesignServicePage() {
             >
               Graphic Design &rarr;
             </Link>
+            <Link
+              href="/blog/5-web-design-trends-dominating"
+              className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
+            >
+              Which design trends are worth paying for? &rarr;
+            </Link>
           </div>
 
           <p className="eyebrow mt-12 mb-6">

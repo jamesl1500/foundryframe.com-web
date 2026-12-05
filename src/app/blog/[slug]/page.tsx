@@ -53,21 +53,29 @@ const blogPosts: Record<
     ],
   },
   "5-web-design-trends-dominating": {
-    title: "5 Web Design Trends Dominating This Year",
+    title: "5 Web Design Trends: Which Are Worth Paying For?",
     category: "Web Design",
     date: "April 5, 2026",
-    readTime: "5 min read",
+    readTime: "3 min read",
     author: "James Latten",
     authorRole: "Founder & Creative Director",
     authorImage: "/james-latten.jpg",
     image: "/images/stock/service-web-design.jpg",
     content: [
-      "Web design is evolving at a blistering pace, and staying ahead of the curve is crucial for brands that want to make an impact online. Here are the five biggest web design trends we're seeing dominate in 2026.",
-      "1. Immersive 3D Experiences — Three-dimensional elements are no longer reserved for gaming and entertainment. Brands are integrating interactive 3D product viewers, animated environments, and augmented reality features directly into their websites. This creates memorable experiences that keep visitors engaged.",
-      "2. Bold, Oversized Typography — Hero sections with massive, expressive typography are replacing traditional image-heavy hero banners. These typographic statements make an immediate impact and work beautifully across all screen sizes. The key is choosing fonts that have personality while maintaining readability.",
-      "3. Dark Mode as Default — The dark aesthetic has moved from a toggle option to the primary design direction for many brands, especially in tech, luxury, and creative industries. Dark backgrounds make colors pop, reduce eye strain, and create an air of sophistication.",
-      "4. Micro-Interactions & Scroll Animations — Subtle animations triggered by user actions create a sense of delight and encourage exploration. From button hover effects to parallax scrolling and reveal animations, these micro-interactions make websites feel alive and responsive to the user.",
-      "5. AI-Personalized Layouts — Websites are becoming smarter, adapting their layout, content, and calls-to-action based on visitor behavior, preferences, and intent. This level of personalization drives significantly higher conversion rates and creates a more relevant browsing experience.",
+      "Most web design trend lists are written to impress other designers. If you run a small business, the question is simpler: will this help a customer trust you and get in touch, and is it worth what it costs? Here is my take on five trends that are getting attention in 2026.",
+      "## 1. 3D and immersive effects: skip it, in most cases",
+      "A product you can spin around or a scene that moves as you scroll looks great in a portfolio. It also takes longer to build, adds weight to every page, and can struggle on the older phones some of your customers carry. If the shape of your product is the thing people are buying, such as custom furniture, a 3D view may earn its place. If you are a plumber, a salon or an accountant, clear photos of real work will do more for you than any 3D model.",
+      "## 2. Oversized typography: worth it",
+      "Large, confident headlines are one of the few trends that can make a site both look current and load quickly, because text is far lighter than a full-screen video or photo slider. The catch is that big type makes weak writing obvious. A headline should say what you do and where you do it. \"Roof repair in Lorain County\" will serve you better than \"Elevating excellence\", however large you set it. Check it on a phone, too: a headline that looks bold on a laptop can fill an entire small screen and push everything useful out of sight.",
+      "## 3. Dark mode as the default: only if it fits your brand",
+      "Dark designs can look sharp for a bar, a photographer or a tattoo studio, where the mood is part of what you sell. They are not automatically easier to read, especially for long stretches of text or outdoors in bright light. Choose the colors that suit your business and your customers, then make sure text stands out clearly against its background. That matters far more than whether the background is black or white.",
+      "## 4. Small animations and scroll effects: yes, with restraint",
+      "A button that responds when you tap it, or a form that clearly confirms your message was sent, helps people understand what just happened. That is animation doing a job. Content that fades in slowly as you scroll, or a page that takes over your scrolling, mostly makes visitors wait. A good test: if you removed the animation, would anyone be more confused? If not, keep it subtle or leave it out. Your site should also respect the reduced-motion setting that some people turn on because movement makes them uncomfortable.",
+      "## 5. AI-personalized layouts: not yet, for most small sites",
+      "The idea is a website that rearranges itself for each visitor. To do that well, it needs a lot of visitors to learn from, and someone to check what it is showing them. A local business site usually has neither. You will get further by building a clear page for each service and each kind of customer you want, so people land on the right information from the start.",
+      "## What to spend money on first",
+      "Before any trend, get these right: pages that load quickly on a phone, a plain statement of what you do and where, photos of your actual work, and an obvious way to call, book or send a message. Google measures part of this through its Core Web Vitals, which track how fast the main content appears, how quickly the page responds to a tap, and whether things jump around while loading. You can test your own site for free with Google's PageSpeed Insights.",
+      "If your current site misses on any of those, fix that first. You can [run a free website audit](/audit) to see where you stand, or [compare our website packages](/packages/website) if you already know it is time to rebuild.",
     ],
   },
   "social-media-strategy-small-business": {
@@ -107,6 +115,21 @@ const blogPosts: Record<
     ],
   },
 };
+
+/** Turns [label](/path) in a paragraph into an internal link. */
+function withLinks(paragraph: string) {
+  /* Splitting on two capture groups yields text, label, path, text, ... */
+  const parts = paragraph.split(/\[([^\]]+)\]\((\/[^)]*)\)/);
+  return parts.map((part, i) => {
+    if (i % 3 === 2) return null;
+    if (i % 3 === 0) return part;
+    return (
+      <Link key={i} href={parts[i + 1]} className="font-semibold text-ink underline underline-offset-4 hover:text-molten-deep">
+        {part}
+      </Link>
+    );
+  });
+}
 
 /* ============================================================
    METADATA
@@ -284,16 +307,25 @@ export default async function BlogPostPage({
       <section className="py-20 lg:py-28">
         <article className="max-w-3xl mx-auto px-6 lg:px-10">
           <div className="space-y-6">
-            {post.content.map((paragraph, index) => (
-              <p
-                key={index}
-                className={`text-body text-lg leading-relaxed ${
-                  index === 0 ? "text-ink-soft text-xl" : ""
-                }`}
-              >
-                {paragraph}
-              </p>
-            ))}
+            {post.content.map((paragraph, index) =>
+              paragraph.startsWith("## ") ? (
+                <h2
+                  key={index}
+                  className="pt-6 text-2xl sm:text-3xl font-heading font-bold text-ink tracking-tight"
+                >
+                  {paragraph.slice(3)}
+                </h2>
+              ) : (
+                <p
+                  key={index}
+                  className={`text-body text-lg leading-relaxed ${
+                    index === 0 ? "text-ink-soft text-xl" : ""
+                  }`}
+                >
+                  {withLinks(paragraph)}
+                </p>
+              )
+            )}
           </div>
         </article>
       </section>
