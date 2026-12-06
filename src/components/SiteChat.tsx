@@ -265,7 +265,7 @@ export default function SiteChat() {
                     key={s}
                     type="button"
                     onClick={() => send(s)}
-                    className="text-xs border border-accent/40 text-accent-deep bg-paper px-3 py-1.5 rounded-full hover:bg-accent hover:text-ink transition-colors text-left"
+                    className="text-xs border border-accent/40 text-accent-deep bg-paper px-3 py-1.5 rounded-full hover:bg-molten-fill hover:text-white transition-colors text-left"
                   >
                     {s}
                   </button>

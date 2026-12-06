@@ -25,7 +25,8 @@ const sparkPrice = `$${SPARK_PRICE.toLocaleString("en-US")}`;
 /* --- Navigation Links Data --- */
 const navLinks: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Websites", href: "/packages/website" },
-  { label: "Work", href: "/case-studies" },
+  { label: "Services", href: "/services" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];

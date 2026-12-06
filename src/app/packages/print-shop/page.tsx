@@ -319,19 +319,19 @@ export default function PrintShopPage() {
           ============================================= */}
       <section className="py-16 lg:py-24">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="overflow-hidden rounded-panel border-[1.5px] border-ink bg-molten grid grid-cols-1 lg:grid-cols-12">
+          <div className="overflow-hidden rounded-panel border-[1.5px] border-ink bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16">
               <span className="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white -rotate-2">
                 The perfect pairing
               </span>
-              <h2 className="mt-6 text-5xl sm:text-6xl font-heading font-bold tracking-[-0.045em] leading-[0.92] text-ink">
+              <h2 className="mt-6 text-5xl sm:text-6xl font-heading font-bold tracking-[-0.045em] leading-[0.92] text-white">
                 The Spark + Print Shop
               </h2>
-              <p className="mt-5 text-xl text-ink font-heading">
+              <p className="mt-5 text-xl text-white font-heading">
                 A custom website from {sparkPrice}, and your print pieces for{" "}
                 <span className="font-bold">{PRINT_SHOP.priceLabel}</span> more.
               </p>
-              <p className="mt-4 max-w-xl text-ink/80 leading-relaxed">
+              <p className="mt-4 max-w-xl text-white/90 leading-relaxed">
                 The Spark is built for new businesses, freelancers, and local service providers
                 getting their brand out for the first time. That&apos;s exactly when you need
                 business cards to hand out, postcards to announce your launch, envelopes for your
@@ -349,7 +349,7 @@ export default function PrintShopPage() {
                 <Link
                   href="/contact"
                   data-track="Print Shop page: Spark + Print Shop"
-                  className="btn btn-glass min-h-13 px-7 hover:bg-ink hover:text-white"
+                  className="btn btn-glass min-h-13 px-7 text-white border-white hover:bg-ink hover:text-white"
                 >
                   Get The Spark + Print Shop
                 </Link>

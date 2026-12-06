@@ -254,7 +254,7 @@ export default async function PackagesPage() {
           data-track="Packages hero: Print Shop"
           className="group inline-flex min-h-11 items-center gap-3 rounded-full border-[1.5px] border-ink bg-paper py-1.5 pl-1.5 pr-4 text-sm text-ink"
         >
-          <span className="shrink-0 rounded-full bg-molten px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
+          <span className="shrink-0 rounded-full bg-molten-fill px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
             New
           </span>
           <span>

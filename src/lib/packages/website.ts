@@ -15,6 +15,7 @@
 import {
   HOSTING_PROVIDER,
   HOSTING_TEXT,
+  WORDPRESS_HOSTING_PROVIDER,
   SPARK_MONTHLY,
   SPARK_MONTHLY_TEXT,
   SPARK_PRICE,
@@ -68,8 +69,8 @@ export type WebsitePackage = {
   process: { step: string; description: string }[];
   fromYou: string[];
   goodToKnow: { title: string; description: string }[];
-  /** The launch bundle built on this tier. */
-  bundle: { name: string; price: string; pitch: string };
+  /** The launch bundle built on this tier. WordPress packages have none. */
+  bundle?: { name: string; price: string; pitch: string };
   /** The next tier up, and why someone would move to it. */
   upgrade: { slug: string; reason: string } | null;
   faqs: Faq[];
@@ -818,6 +819,413 @@ export const websitePackages: WebsitePackage[] = [
   },
 ];
 
+/* ============================================================
+   WORDPRESS PACKAGES
+   ------------------------------------------------------------
+   WordPress builds for businesses that want to edit their own
+   site. Same page layout as the tiers above, but scoped and
+   quoted in a written proposal. A care plan (Steady, from
+   $99/mo) is required with every WordPress build.
+   ============================================================ */
+const WP_CARE_TEXT =
+  `Every WordPress build requires a Maintenance Plan, starting with Steady at $99/mo. It covers hosting on ${WORDPRESS_HOSTING_PROVIDER}, WordPress core, plugin and theme updates, security monitoring, uptime monitoring, and backups, which is what keeps a WordPress site fast and safe.`;
+
+const wpHosting = {
+  title: "A care plan is required",
+  description: WP_CARE_TEXT,
+};
+
+const wpProcess = [
+  {
+    step: "Request a proposal",
+    description:
+      "Tell us about your business and what you want to be able to do on the site. James replies in writing with a recommendation, including whether WordPress is the right fit, and an exact quote. No call needed.",
+  },
+  {
+    step: "Kickoff & questionnaire",
+    description:
+      "Within one business day you get your Binx client portal and a short questionnaire about your brand, services, and goals. We map your pages and the content you want to manage yourself.",
+  },
+  {
+    step: "Design",
+    description:
+      "We design the homepage first and send a short screen recording walking you through it, then the remaining pages. You leave feedback in the portal.",
+  },
+  {
+    step: "Build & test",
+    description:
+      "We build on a lightweight block theme with a short list of vetted plugins, on a private staging copy, and test speed, forms, and every page on phones, tablets, and desktops.",
+  },
+  {
+    step: "Approve & launch",
+    description:
+      "You approve the finished site in the portal, we go live, and you get a recorded walkthrough of how to edit your own pages. Your care plan starts at launch.",
+  },
+];
+
+const wpFromYou = [
+  "Your logo and any brand colors or fonts you already use",
+  "Text for each page. Rough notes are a fine place to start.",
+  "Photos of your work, team, or location",
+  "Access to your domain, or a domain name you'd like to register",
+  "One decision-maker who can give consolidated feedback at each review",
+];
+
+export const wordpressPackages: WebsitePackage[] = [
+  {
+    slug: "wordpress-essentials",
+    tier: "W1",
+    name: "WordPress Essentials",
+    pricePrefix: "Starting at",
+    price: "$1,000",
+    tagline: "A WordPress site you can actually edit, built the careful way.",
+    description:
+      "WordPress Essentials is our entry-level WordPress build: a clean, fast, custom-designed site on a lightweight block theme, set up so you can update your own pages without calling a developer. No bloated template, no pile of plugins.",
+    bestFor: [
+      "Small businesses that want to edit their own pages",
+      "local service providers",
+      "freelancers & consultants",
+      "anyone replacing an old WordPress site",
+    ],
+    badge: "Most affordable WordPress",
+    features: [
+      {
+        label: "Up to 5 custom-designed pages",
+        title: "Up to 5 custom-designed pages",
+        detail:
+          "Usually Home, About, Services, Contact, and one more page of your choosing. Each one is laid out around your content on a lightweight block theme, not poured into a purchased template.",
+      },
+      {
+        label: "Lightweight block theme with a short list of vetted plugins",
+        title: "Lightweight theme, few plugins",
+        detail:
+          "Most slow and hacked WordPress sites have a heavy theme and a stack of plugins. We keep yours lean, so it loads fast and there's less to break.",
+      },
+      {
+        label: "Edit your own pages, with a recorded walkthrough",
+        title: "Edit it yourself",
+        detail:
+          "Change text, swap photos, and update hours from the WordPress editor. You get a recorded walkthrough made for your site, so you can do it without us.",
+      },
+      {
+        label: "Mobile-first, with a contact form and Google Maps",
+        title: "Mobile-first, contact form, map",
+        detail:
+          "Designed for phones first and tested on every screen size. Inquiries go straight to your inbox, and a map helps local customers find you.",
+      },
+      {
+        label: "On-page SEO foundations and Google Analytics",
+        title: "SEO foundations and analytics",
+        detail:
+          "Written titles and descriptions, clean headings, schema markup, and Google Analytics, so the site is ready to be found and you can see whether it's working.",
+      },
+      {
+        label: "Security hardening and automatic backups",
+        title: "Security hardening and backups",
+        detail:
+          "Login protection, spam filtering, and offsite backups are set up before launch, so a bad update or an attack can be undone.",
+      },
+      {
+        label: "2 structured revision rounds and 30 days of support",
+        title: "2 revision rounds, 30 days of support",
+        detail:
+          "You review at set checkpoints and send consolidated feedback. For 30 days after launch we fix bugs and answer questions at no extra cost.",
+      },
+    ],
+    cta: "Request a WordPress proposal",
+    variant: "dark",
+    headline: "Custom WordPress websites for small businesses",
+    linkLabel: "Custom WordPress website from $1,000",
+    metaTitle: "WordPress Essentials: Custom Site from $1,000",
+    metaDescription:
+      "A custom 5-page WordPress website from $1,000: fast, secure, and easy to edit yourself. Care plan from $99/mo required. Written proposal, no call needed.",
+    intro:
+      "We build WordPress the careful way: a lightweight block theme, a short list of vetted plugins, and a care plan that keeps it updated, backed up, and monitored. You get a site you can edit yourself that doesn't slow down or break.",
+    glance: [
+      { label: "Pages", value: "Up to 5" },
+      { label: "Revisions", value: "2 rounds" },
+      { label: "Support", value: "30 days" },
+    ],
+    timeline: "3–4 weeks",
+    process: wpProcess,
+    fromYou: wpFromYou,
+    goodToKnow: [
+      {
+        title: "Priced in a written proposal",
+        description:
+          "$1,000 is the starting price for the scope on this page. You get an exact number in a free, no-obligation written proposal.",
+      },
+      wpHosting,
+      ownership,
+      {
+        title: "Is WordPress the right fit?",
+        description:
+          "If your pages rarely change, a custom-coded site like The Spark is usually faster and cheaper to maintain. We'll tell you which fits before you commit.",
+      },
+    ],
+    upgrade: {
+      slug: "wordpress-business",
+      reason: "Need a blog, more pages, or booking and quote forms?",
+    },
+    faqs: [
+      {
+        q: "Why WordPress instead of a custom-coded site?",
+        a: "A custom-coded site is faster and has less to maintain, and it's our default. WordPress is better when you want to edit pages yourself, run a blog, or rely on a specific plugin. We'll recommend whichever fits you.",
+      },
+      {
+        q: "Will my WordPress site be slow?",
+        a: "Not by default. Most slow WordPress sites have a heavy theme and too many plugins. We build on a lightweight block theme with a short plugin list and check speed before launch.",
+      },
+      {
+        q: "Is a care plan really required?",
+        a: "Yes. Updates, backups, and security monitoring are what keep a WordPress site safe, so every build comes with a Maintenance Plan. Steady starts at $99/mo and includes hosting on AWS.",
+      },
+      {
+        q: "What if I need more than 5 pages?",
+        a: "Additional pages are quoted in your proposal. If you need several more, or a blog, WordPress Business is usually the better value.",
+      },
+      {
+        q: "Can I move my existing WordPress site instead?",
+        a: "Yes. If you already have a WordPress site that needs fixing, our WordPress rescue and migration service starts at $500.",
+      },
+    ],
+  },
+  /* ---------------------------------------------------------- */
+  {
+    slug: "wordpress-business",
+    tier: "W2",
+    name: "WordPress Business",
+    pricePrefix: "Starting at",
+    price: "$2,000",
+    tagline: "A WordPress site that works as hard as you do.",
+    description:
+      "WordPress Business is for companies that publish content and take leads online. It adds a blog, more pages, and booking and quote forms to the Essentials build, with a custom design system and speed work that keeps the site quick as it grows.",
+    bestFor: [
+      "Established small businesses",
+      "service companies with several offerings",
+      "businesses investing in content and SEO",
+      "teams that will publish regularly",
+    ],
+    badge: "Recommended",
+    features: [
+      {
+        label: "Up to 10 custom-designed pages",
+        title: "Up to 10 custom-designed pages",
+        detail:
+          "Room for your full service lineup, an About page with real depth, a portfolio or case studies, and FAQs. Every page is designed for its own job.",
+      },
+      {
+        label: "Custom block theme with your own design system",
+        title: "Custom block theme and design system",
+        detail:
+          "Your colors, typography, and a library of reusable blocks and patterns. New pages you add later look like they've always been there.",
+      },
+      {
+        label: "Blog with categories, search, and an author workflow",
+        title: "Blog with categories and search",
+        detail:
+          "A publishing section for articles, guides, or news. Regular, useful content is one of the most reliable ways to grow search traffic over time.",
+      },
+      {
+        label: "Quote, booking, and lead forms with email and CRM routing",
+        title: "Quote, booking, and lead forms",
+        detail:
+          "Forms built around how you take work, with notifications to your inbox and, if you use one, a connection to your CRM or email list.",
+      },
+      {
+        label: "Advanced SEO setup, schema, and Search Console",
+        title: "Advanced SEO setup",
+        detail:
+          "SEO plugin configuration, structured data for your business and services, a sitemap, and Google Search Console connected and verified.",
+      },
+      {
+        label: "Speed optimization with caching and image tuning",
+        title: "Speed optimization",
+        detail:
+          "Caching, image compression, and script trimming tested against Core Web Vitals, so the site stays fast as you add content.",
+      },
+      {
+        label: "3 revision rounds and 60 days of support",
+        title: "3 revision rounds, 60 days of support",
+        detail:
+          "Three structured rounds at set checkpoints, then 60 days of post-launch fixes and questions at no extra cost.",
+      },
+    ],
+    cta: "Request a WordPress proposal",
+    variant: "dark-accent",
+    headline: "WordPress with a blog, forms, and room to grow",
+    linkLabel: "WordPress website with blog and forms from $2,000",
+    metaTitle: "WordPress Business: Custom Site from $2,000",
+    metaDescription:
+      "A custom 10-page WordPress website from $2,000 with a blog, quote and booking forms, and advanced SEO. Care plan from $99/mo required. Written proposal.",
+    intro:
+      "Business takes everything in Essentials and adds the pieces a growing company needs: more pages, a blog, forms that route leads where they belong, and speed and SEO work that makes the site earn its keep.",
+    glance: [
+      { label: "Pages", value: "Up to 10" },
+      { label: "Revisions", value: "3 rounds" },
+      { label: "Support", value: "60 days" },
+    ],
+    timeline: "4–6 weeks",
+    process: wpProcess,
+    fromYou: wpFromYou,
+    goodToKnow: [
+      {
+        title: "Priced in a written proposal",
+        description:
+          "$2,000 is the starting price for the scope on this page. Extra pages and integrations are quoted in your proposal.",
+      },
+      wpHosting,
+      ownership,
+      {
+        title: "Selling products?",
+        description:
+          "If you need a shopping cart and online payments, WordPress Commerce adds a full WooCommerce store.",
+      },
+    ],
+    upgrade: {
+      slug: "wordpress-commerce",
+      reason: "Want to sell products online with a WooCommerce store?",
+    },
+    faqs: [
+      {
+        q: "How is Business different from Essentials?",
+        a: "Business adds up to 10 pages instead of 5, a blog, quote and booking forms with lead routing, advanced SEO setup, speed optimization, three revision rounds, and 60 days of support.",
+      },
+      {
+        q: "Can you migrate my existing blog and pages?",
+        a: "Yes. We inventory your current content, move it across, and redirect every old URL so your search rankings carry over.",
+      },
+      {
+        q: "Can my team publish without breaking the design?",
+        a: "Yes. We build your design as reusable blocks and patterns, and give you a recorded walkthrough, so editors can add pages and posts that stay on-brand.",
+      },
+      {
+        q: "Is a care plan really required?",
+        a: "Yes. Every WordPress build includes a Maintenance Plan, starting with Steady at $99/mo, covering hosting on AWS, updates, backups, and security monitoring. Active is a good fit if you publish often.",
+      },
+    ],
+  },
+  /* ---------------------------------------------------------- */
+  {
+    slug: "wordpress-commerce",
+    tier: "W3",
+    name: "WordPress Commerce",
+    pricePrefix: "Starting at",
+    price: "$3,500",
+    tagline: "Sell online on a platform you own.",
+    description:
+      "WordPress Commerce is a full WooCommerce store on top of a custom WordPress site: product pages, a cart and checkout, payments, shipping, and tax, set up and tested before launch. It's for businesses that want to sell online without paying a platform a cut of every order.",
+    bestFor: [
+      "Retailers and makers selling products",
+      "businesses moving off a marketplace",
+      "shops adding online ordering",
+      "stores replacing an old WooCommerce site",
+    ],
+    badge: null,
+    features: [
+      {
+        label: "WooCommerce store with up to 25 products set up",
+        title: "WooCommerce store, up to 25 products",
+        detail:
+          "Product pages, categories, variations, and photos, entered and organized for you. Need more? Bulk import for larger catalogs is quoted in your proposal.",
+      },
+      {
+        label: "Cart, checkout, and payments through Stripe or PayPal",
+        title: "Cart, checkout, and payments",
+        detail:
+          "A fast checkout with the payment methods your customers expect, connected to your own Stripe or PayPal account, so the money goes straight to you.",
+      },
+      {
+        label: "Shipping, tax, and order email setup",
+        title: "Shipping, tax, and order emails",
+        detail:
+          "Shipping zones and rates, sales tax settings, and branded order confirmation emails, all configured and tested with real test orders.",
+      },
+      {
+        label: "Up to 10 custom-designed pages plus a blog",
+        title: "Up to 10 pages plus a blog",
+        detail:
+          "The marketing pages around your store: Home, About, shipping and returns, FAQs, and a blog, all designed to match your store.",
+      },
+      {
+        label: "Custom block theme with your own design system",
+        title: "Custom block theme and design system",
+        detail:
+          "Your colors, typography, and reusable blocks, so every product and page looks consistent and new ones are easy to add.",
+      },
+      {
+        label: "Speed, security, and checkout testing",
+        title: "Speed, security, and checkout testing",
+        detail:
+          "Caching and image tuning, payment-page security, and full test orders on phones and desktops before anything goes live.",
+      },
+      {
+        label: "3 revision rounds and 90 days of support",
+        title: "3 revision rounds, 90 days of support",
+        detail:
+          "Three structured rounds, then 90 days of post-launch fixes and questions at no extra cost, including help with your first real orders.",
+      },
+    ],
+    cta: "Request a WordPress proposal",
+    variant: "dark",
+    headline: "WooCommerce stores for small businesses",
+    linkLabel: "WooCommerce online store from $3,500",
+    metaTitle: "WordPress Commerce: WooCommerce Store from $3,500",
+    metaDescription:
+      "A custom WooCommerce online store from $3,500 with up to 25 products, secure checkout, shipping and tax setup. Care plan from $99/mo required. Written proposal.",
+    intro:
+      "Commerce gives you a store you own. No monthly platform cut on every order, no lock-in, and a site that's designed around your products and brand rather than a shared storefront template.",
+    glance: [
+      { label: "Products", value: "Up to 25" },
+      { label: "Revisions", value: "3 rounds" },
+      { label: "Support", value: "90 days" },
+    ],
+    timeline: "6–8 weeks",
+    process: wpProcess,
+    fromYou: [
+      ...wpFromYou,
+      "Product names, descriptions, prices, and photos, ideally in a spreadsheet",
+      "Your Stripe or PayPal account, and your shipping and tax details",
+    ],
+    goodToKnow: [
+      {
+        title: "Priced in a written proposal",
+        description:
+          "$3,500 is the starting price for the scope on this page. Larger catalogs, subscriptions, and custom integrations are quoted in your proposal.",
+      },
+      wpHosting,
+      {
+        title: "Payment processor fees",
+        description:
+          "Stripe and PayPal charge their own per-order processing fees, which are separate from our price. There's no extra platform fee on top of them.",
+      },
+      ownership,
+    ],
+    upgrade: null,
+    faqs: [
+      {
+        q: "Why WooCommerce?",
+        a: "It's the most widely used open-source store platform, you own it outright, and there are no per-order platform fees. It's a strong choice for small and mid-size catalogs.",
+      },
+      {
+        q: "Can you move my store from another platform?",
+        a: "Yes. We migrate your products and customers where the platform allows it, and redirect old URLs so search rankings carry over. The scope is confirmed in your proposal.",
+      },
+      {
+        q: "What about security for payments?",
+        a: "Card details are handled by Stripe or PayPal, not stored on your site. We also harden the site, require HTTPS, and keep it patched through your care plan.",
+      },
+      {
+        q: "Is a care plan really required?",
+        a: "Yes, and for a store it matters most. A Maintenance Plan covers hosting, updates, backups, and monitoring. We recommend Active or higher for stores taking regular orders.",
+      },
+    ],
+  },
+];
+
+/** Every package that has a details page: the four tiers, then WordPress. */
+export const allWebsitePackages: WebsitePackage[] = [...websitePackages, ...wordpressPackages];
+
 export function getWebsitePackage(slug: string) {
-  return websitePackages.find((pkg) => pkg.slug === slug);
+  return allWebsitePackages.find((pkg) => pkg.slug === slug);
 }

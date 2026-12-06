@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Website Hosting & Maintenance Plans from $99/mo",
     description:
-      "Hosting on Vercel, updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
+      "Hosting (Vercel for Next.js, AWS for WordPress), updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
     url: "/packages/maintenance",
     type: "website",
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Website Hosting & Maintenance Plans from $99/mo",
     description:
-      "Hosting on Vercel, updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
+      "Hosting (Vercel for Next.js, AWS for WordPress), updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
     images: ["/twitter-image"],
   },
 };
@@ -60,7 +60,7 @@ const plans = [
     description:
       "Steady is the essential layer of protection every business website needs. We host your site, handle software updates, monitor for security threats, and watch your uptime around the clock — so your site stays live and secure while you stay focused on what you do best. Think of Steady as the lock on your digital front door.",
     features: [
-      "Hosting on Vercel, included",
+      "Hosting included (Vercel for Next.js, AWS for WordPress)",
       "Monthly WordPress core, plugin & theme updates, or Next.js & dependency updates",
       "Basic security monitoring and firewall protection",
       "24/7 uptime monitoring with instant alerts",
@@ -81,7 +81,7 @@ const plans = [
     description:
       "Active clients don't just keep their site alive — they keep it growing. With bi-weekly updates, included developer time, and content change requests built right into the plan, Active is for businesses that treat their website as a living, working sales tool. New team member to add? Service description to update? Just send the changes.",
     features: [
-      "Hosting on Vercel, included",
+      "Hosting included (Vercel for Next.js, AWS for WordPress)",
       "Bi-weekly WordPress core, plugin & theme updates, or Next.js & dependency updates",
       "Advanced security monitoring and malware scanning",
       "Weekly offsite backups",
@@ -103,7 +103,7 @@ const plans = [
     description:
       "Elite is white-glove digital site management for businesses where every minute of downtime is lost revenue. Daily backups, weekly updates, emergency recovery coverage, and priority phone support — plus 3 included development hours per month. It's the closest thing to having your own web developer on call.",
     features: [
-      "Hosting on Vercel, included",
+      "Hosting included (Vercel for Next.js, AWS for WordPress)",
       "Weekly WordPress or Next.js updates and security patches",
       "Enterprise-grade security monitoring and intrusion detection",
       "Daily offsite backups with one-click restore",
@@ -156,7 +156,7 @@ const offersStructuredData = {
 const faqs = [
   {
     q: "What does a website maintenance plan include?",
-    a: "Every plan includes hosting on Vercel and covers platform updates (WordPress core, plugin and theme updates on WordPress sites; Next.js and dependency updates on Next.js sites), security monitoring, 24/7 uptime monitoring, offsite backups, and performance reporting. Active adds bi-weekly updates, weekly backups, a developer hour, and up to 2 content updates a month. Elite adds weekly updates, daily backups, 3 developer hours, up to 6 content updates, emergency recovery, and priority phone support.",
+    a: "Every plan includes hosting (on Vercel for Next.js sites, on AWS for WordPress sites) and covers platform updates (WordPress core, plugin and theme updates on WordPress sites; Next.js and dependency updates on Next.js sites), security monitoring, 24/7 uptime monitoring, offsite backups, and performance reporting. Active adds bi-weekly updates, weekly backups, a developer hour, and up to 2 content updates a month. Elite adds weekly updates, daily backups, 3 developer hours, up to 6 content updates, emergency recovery, and priority phone support.",
   },
   {
     q: "Do you maintain WordPress sites?",
@@ -172,7 +172,7 @@ const faqs = [
   },
   {
     q: "Is hosting included?",
-    a: "Yes. Sites we build are hosted on Vercel, a fast, secure platform built for Next.js, and hosting is included in every plan. If you bring us an existing WordPress site, we'll confirm where it's hosted in your proposal.",
+    a: "Yes. Next.js sites we build are hosted on Vercel, a fast, secure platform built for Next.js, and WordPress sites we build are hosted on AWS. Hosting is included in every plan. If you bring us an existing WordPress site, we'll confirm where it's hosted in your proposal.",
   },
   {
     q: "Do Launch Bundles include maintenance?",
@@ -210,7 +210,7 @@ export default function MaintenancePlansPage() {
         intro={
           <>
             <p>
-              Launch is day one, not the finish line. Every plan includes hosting on Vercel, plus the care that keeps your site healthy. A site that goes unmaintained gets hacked, slows down, breaks on
+              Launch is day one, not the finish line. Every plan includes hosting, on Vercel for Next.js sites and on AWS for WordPress sites, plus the care that keeps your site healthy. A site that goes unmaintained gets hacked, slows down, breaks on
               updates, and falls in search rankings. Whether you run WordPress or Next.js, we handle the plugin, theme,
               and framework updates for you. Our plans keep your digital
               presence fast, secure, and continuously improving — without you ever

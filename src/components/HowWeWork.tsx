@@ -110,7 +110,7 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
               } ${i >= 2 ? "sm:border-t-[1.5px] lg:border-t-0" : ""} ${i === 2 ? "lg:border-l-[1.5px]" : ""}`}
             >
               <span className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-molten font-mono text-xs font-semibold text-ink">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-molten-fill font-mono text-xs font-semibold text-white">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {i < HOW_WE_WORK_STEPS.length - 1 && (

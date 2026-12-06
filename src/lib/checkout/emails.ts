@@ -56,7 +56,7 @@ export function customerOrderEmailHtml(order: WebsiteOrderRecord): string {
     <p style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#5A544B;margin:0;">Foundry Frame &middot; Order ${esc(orderNumber(order))}</p>
     <h1 style="font-size:26px;line-height:1.2;margin:12px 0 4px;">You're booked in, ${esc(order.contact_name.split(" ")[0] || order.contact_name)}.</h1>
     <p style="color:#5A544B;font-size:14px;margin:0 0 20px;">${esc(order.plan.foundationName)} for ${esc(order.business_name)}</p>
-    <div style="background:#FFD9C7;border-left:4px solid #FF5A1F;padding:14px 16px;margin:0 0 20px;">
+    <div style="background:#F5E6C8;border-left:4px solid #C4821A;padding:14px 16px;margin:0 0 20px;">
       <strong>James will be in touch within ${CHECKOUT_FOLLOW_UP}</strong> with your ${esc(CLIENT_PORTAL.name)} client portal invite and a short brand questionnaire. We already have your business details, logo, and domain, so there's nothing else to send yet.
     </div>
     <table style="border-collapse:collapse;width:100%;">

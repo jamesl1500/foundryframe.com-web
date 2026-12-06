@@ -217,3 +217,45 @@ describe("formatting", () => {
     expect(formatLineAmount({ label: "", detail: "", amount: 800, billing: "one_time", isFloor: false })).toBe("$800");
   });
 });
+
+describe("WordPress packages", () => {
+  it("keeps the WordPress tier prices in step with the package pages", async () => {
+    const { wordpressPackages } = await import("@/lib/packages/website");
+    for (const pkg of wordpressPackages) {
+      const foundation = FOUNDATIONS.find((option) => option.id === pkg.slug);
+      expect(foundation, pkg.slug).toBeDefined();
+      expect(`$${foundation!.price!.toLocaleString("en-US")}`, pkg.slug).toBe(pkg.price);
+    }
+  });
+
+  it("requires a care plan on every WordPress build, priced as Steady by default", () => {
+    for (const id of ["wordpress-essentials", "wordpress-business", "wordpress-commerce"]) {
+      const quote = priceQuote(select({ foundationId: id }));
+      expect(quote.monthlyTotal, id).toBe(99);
+      expect(quote.lines.some((line) => line.label === "Steady maintenance"), id).toBe(true);
+    }
+  });
+
+  it("lets a bigger care plan replace the Steady floor", () => {
+    expect(priceQuote(select({ foundationId: "wordpress-business", maintenanceId: "active" })).monthlyTotal).toBe(249);
+  });
+
+  it("starts repairs at $500 and recommends, not requires, a care plan", () => {
+    const quote = priceQuote(select({ foundationId: "wordpress-rescue" }));
+    expect(quote.oneTimeTotal).toBe(500);
+    expect(quote.monthlyTotal).toBe(0);
+    expect(quote.notes.join(" ")).toMatch(/recommend/i);
+    expect(priceQuote(select({ foundationId: "wordpress-rescue", maintenanceId: "steady" })).monthlyTotal).toBe(99);
+  });
+
+  it("ignores Spark-only payment plans on WordPress builds", () => {
+    const quote = priceQuote(select({ foundationId: "wordpress-essentials", paymentPlan: "spark_monthly" }));
+    expect(quote.paymentPlan).toBe("standard");
+  });
+
+  it("offers a store only through WordPress Commerce", () => {
+    expect(addonUnavailableReason("ecommerce", select({ foundationId: "wordpress-commerce" }))).toMatch(/Included/);
+    expect(addonUnavailableReason("ecommerce", select({ foundationId: "wordpress-essentials" }))).toMatch(/Commerce/);
+    expect(addonUnavailableReason("extra_pages", select({ foundationId: "wordpress-rescue" }))).not.toBeNull();
+  });
+});

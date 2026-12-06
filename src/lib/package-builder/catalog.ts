@@ -130,7 +130,7 @@ export function monthlyTermFor(planId: PaymentPlanId, foundationId: string): Mon
 export function paymentPlansFor(foundationId: string): PaymentPlanOption[] {
   const foundation = findFoundation(foundationId);
   if (!foundation || foundation.id === "none") return [];
-  const fixedPrice = foundation.price !== null;
+  const fixedPrice = foundation.price !== null && !foundation.proposalOnly;
   return PAYMENT_PLANS.filter((plan) => paymentPlanAvailable(plan.id, foundation.id)).map((plan) => {
     if (plan.id === "standard" && fixedPrice) {
       return { ...plan, name: "Pay in full", summary: "Pay once at checkout. The lowest total, with nothing more owed for the build." };
@@ -147,7 +147,7 @@ export function paymentPlansFor(foundationId: string): PaymentPlanOption[] {
   });
 }
 
-export type FoundationGroup = "website" | "bundle" | "none";
+export type FoundationGroup = "website" | "wordpress" | "bundle" | "none";
 
 export type FoundationOption = {
   id: string;
@@ -168,6 +168,12 @@ export type FoundationOption = {
   pageLimit?: number;
   /** Monthly terms (in months) the build can be paid over. */
   monthlyTerms?: readonly number[];
+  /** Fixed price, but scoped and bought through a written proposal, not online checkout. */
+  proposalOnly?: boolean;
+  /** A Maintenance Plan is required: priced as Steady unless a bigger plan is picked. */
+  requiresCare?: boolean;
+  /** A repair job, not a build. A care plan is recommended afterward. */
+  recommendsCare?: boolean;
   href?: string;
 };
 
@@ -236,6 +242,54 @@ export const FOUNDATIONS: FoundationOption[] = [
     timeline: "Set in your proposal",
     includesEcommerce: true,
     href: "/packages/website",
+  },
+  {
+    id: "wordpress-essentials",
+    group: "wordpress",
+    name: "WordPress Essentials",
+    price: 1000,
+    summary: "Up to 5 custom pages on a lightweight WordPress theme you can edit yourself.",
+    timeline: "3 to 4 weeks",
+    pageLimit: 5,
+    proposalOnly: true,
+    requiresCare: true,
+    href: "/packages/website/wordpress-essentials",
+  },
+  {
+    id: "wordpress-business",
+    group: "wordpress",
+    name: "WordPress Business",
+    price: 2000,
+    summary: "Up to 10 pages, a blog, quote and booking forms, advanced SEO, speed work.",
+    timeline: "4 to 6 weeks",
+    pageLimit: 10,
+    proposalOnly: true,
+    requiresCare: true,
+    href: "/packages/website/wordpress-business",
+  },
+  {
+    id: "wordpress-commerce",
+    group: "wordpress",
+    name: "WordPress Commerce",
+    price: 3500,
+    summary: "A WooCommerce store with up to 25 products, secure checkout, shipping and tax setup.",
+    timeline: "6 to 8 weeks",
+    includesEcommerce: true,
+    pageLimit: 10,
+    proposalOnly: true,
+    requiresCare: true,
+    href: "/packages/website/wordpress-commerce",
+  },
+  {
+    id: "wordpress-rescue",
+    group: "wordpress",
+    name: "WordPress repair and update",
+    price: 500,
+    summary: "Fix, speed up, secure, or update a WordPress site you already have. Migrations are quoted separately.",
+    timeline: "1 to 2 weeks",
+    proposalOnly: true,
+    recommendsCare: true,
+    href: "/services/wordpress-rescue",
   },
   {
     id: "ignite",
@@ -420,8 +474,11 @@ export function addonUnavailableReason(
   if (addonId === "ecommerce" && foundation?.includesEcommerce) {
     return `Included with ${foundation.name}`;
   }
-  if (addonId === "extra_pages" && foundation?.id === "none") {
-    return "Needs a website package";
+  if (addonId === "ecommerce" && foundation?.group === "wordpress") {
+    return foundation.recommendsCare ? "Not part of a repair" : "Choose WordPress Commerce for a store";
+  }
+  if (addonId === "extra_pages" && (foundation?.id === "none" || foundation?.recommendsCare)) {
+    return foundation.id === "none" ? "Needs a website package" : "Not part of a repair";
   }
   if (addonId === "social_media" && selection.marketingId) {
     return "Included in your marketing plan";
@@ -498,7 +555,18 @@ export function priceQuote(selection: PackageSelection): PricedQuote {
     });
   }
 
-  const maintenance = MAINTENANCE_PLANS.find((plan) => plan.id === selection.maintenanceId);
+  /* WordPress builds can't launch without a care plan, so Steady is the floor. */
+  const careId = selection.maintenanceId ?? (foundation.requiresCare ? "steady" : null);
+  const maintenance = MAINTENANCE_PLANS.find((plan) => plan.id === careId);
+  if (foundation.requiresCare) {
+    notes.push(
+      "A Maintenance Plan is required with every WordPress build. It covers hosting on AWS, updates, backups, and security monitoring."
+    );
+  } else if (foundation.recommendsCare && !maintenance) {
+    notes.push(
+      "We recommend adding a Maintenance Plan (Steady, from $99/mo) after a repair, so the site stays updated, backed up, and monitored."
+    );
+  }
   if (maintenance && term) {
     /* Monthly plans already pay for Steady, so only an upgrade costs extra. */
     if (maintenance.id === "steady") {

@@ -101,7 +101,7 @@ function PageBody({ id }: { id: string }) {
                 Small-batch coffee, roasted down the street.
               </p>
               <div className="mt-4 flex gap-2">
-                <span className="rounded-full bg-molten px-3 py-1.5 text-[11px] font-semibold text-ink">See the menu</span>
+                <span className="rounded-full bg-molten-fill px-3 py-1.5 text-[11px] font-semibold text-white">See the menu</span>
                 <span className="rounded-full border border-white/60 px-3 py-1.5 text-[11px] font-semibold text-white">Get directions</span>
               </div>
             </div>
@@ -167,7 +167,7 @@ function PageBody({ id }: { id: string }) {
             </div>
             <div className="mt-3 rounded-lg bg-ink px-4 py-3 flex items-center justify-between">
               <span className="text-[11px] text-white/80">Catering for offices &amp; events</span>
-              <span className="rounded-full bg-molten px-3 py-1 text-[10px] font-semibold text-ink">Request a quote</span>
+              <span className="rounded-full bg-molten-fill px-3 py-1 text-[10px] font-semibold text-white">Request a quote</span>
             </div>
           </div>
         </>
@@ -303,7 +303,7 @@ export default function SparkShowcase() {
               onClick={() => choose(i)}
               className={`relative overflow-hidden rounded-full border-[1.5px] px-4 py-2 text-sm font-semibold transition-colors ${
                 selected
-                  ? "border-molten bg-molten text-ink"
+                  ? "border-molten bg-molten-fill text-white"
                   : "border-white/30 text-white/80 hover:border-white hover:text-white"
               }`}
             >

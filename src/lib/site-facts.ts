@@ -151,6 +151,12 @@ export const HOW_WE_WORK_STEPS = [
 export const HOSTING_PROVIDER = "Vercel";
 export const HOSTING_TEXT = `Every site we build is hosted on ${HOSTING_PROVIDER}, a fast, secure platform built for Next.js. Hosting is included in every Maintenance Plan, from $99/mo.`;
 
+/* WordPress sites can't run on Vercel, so they're hosted on AWS. Like
+   Vercel hosting, it comes with the Maintenance Plan every WordPress build
+   requires. */
+export const WORDPRESS_HOSTING_PROVIDER = "AWS";
+export const WORDPRESS_HOSTING_TEXT = `WordPress sites are hosted on ${WORDPRESS_HOSTING_PROVIDER}, and hosting is included in the Maintenance Plan every WordPress build requires, from $99/mo.`;
+
 /* --- Any budget ---
    Listed prices are starting points, not a gate. Shown on the ad pages,
    packages hub, Spark spotlight, bundle pages, Founding page, FAQ, and chat. */

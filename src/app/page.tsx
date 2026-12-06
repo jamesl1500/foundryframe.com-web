@@ -141,7 +141,7 @@ export default function Home() {
               <Link
                 href={`/packages/website/${spark.slug}`}
                 data-track="Home hero: The Spark"
-                className="btn btn-molten min-h-14 px-7 text-base"
+                className="btn btn-molten min-h-14 px-7"
               >
                 Start with The Spark &middot; {spark.price}
                 <span aria-hidden="true">&rarr;</span>
@@ -196,7 +196,7 @@ export default function Home() {
                   text={`The Spark ✦ Start here ✦ From ${spark.price} ✦ `}
                   className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-paper border-[1.5px] border-ink"
                   center={
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-molten text-ink text-2xl">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-molten-fill text-white text-2xl">
                       <Star />
                     </span>
                   }
@@ -228,7 +228,7 @@ export default function Home() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-molten text-ink text-lg transition-transform duration-300 group-hover:-rotate-45"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-molten-fill text-white text-lg transition-transform duration-300 group-hover:-rotate-45"
                     >
                       &rarr;
                     </span>
@@ -268,7 +268,7 @@ export default function Home() {
                 <div className="mt-8 flex items-end gap-5 border-y border-white/15 py-6">
                   <div>
                     <p className="text-xs uppercase tracking-[0.16em] text-white/60">{spark.pricePrefix}</p>
-                    <p className="font-heading font-bold text-7xl sm:text-8xl leading-[0.85] tracking-[-0.05em] text-molten">
+                    <p className="font-heading font-bold text-7xl sm:text-8xl leading-[0.85] tracking-[-0.05em] text-molten pt-4">
                       {spark.price}
                     </p>
                   </div>
@@ -290,7 +290,7 @@ export default function Home() {
                   <Link
                     href={`${CHECKOUT_HREF}?package=${spark.slug}`}
                     data-track="Home Spark showcase: get started"
-                    className="btn btn-molten min-h-14 px-7 text-base"
+                    className="btn btn-molten min-h-14 px-7"
                   >
                     {spark.cta}
                   </Link>
@@ -333,7 +333,7 @@ export default function Home() {
                 {spark.process.map((step, i) => (
                   <li key={step.step} className="group bg-ink p-6 transition-colors hover:bg-[#221d17]">
                     <span className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-molten font-mono text-xs text-molten transition-colors group-hover:bg-molten group-hover:text-ink">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-molten font-mono text-xs text-molten transition-colors group-hover:bg-molten-fill group-hover:text-white">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="font-heading font-semibold text-lg">{step.step}</span>
@@ -388,7 +388,7 @@ export default function Home() {
                   <div
                     className={`h-full rounded-card p-7 flex flex-col border-[1.5px] ${
                       featured
-                        ? "bg-molten border-ink text-ink lift"
+                        ? "bg-molten-fill border-ink lift text-white"
                         : "glass-card border-ink/15"
                     }`}
                   >
@@ -402,24 +402,37 @@ export default function Home() {
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-6 font-heading font-bold text-3xl tracking-tight text-ink">
+                    <h3
+                      className={`mt-6 font-heading font-bold text-3xl tracking-tight ${featured ? "text-white" : "text-ink"}`}
+                    >
                       {pkg.name}
                     </h3>
-                    <p className={`mt-1 text-sm ${featured ? "text-ink/75" : "text-muted"}`}>
+                    <p
+                      className={`mt-1 text-sm ${featured ? "text-white/85" : "text-muted"}`}
+                    >
                       {pkg.headline}
                     </p>
-                    <p className={`mt-6 text-xs uppercase tracking-[0.14em] ${featured ? "text-ink/70" : "text-muted"}`}>
+                    <p
+                      className={`mt-6 text-xs uppercase tracking-[0.14em] ${featured ? "text-white/80" : "text-muted"}`}
+                    >
                       {pkg.pricePrefix ?? "Custom quote"}
                     </p>
-                    <p className="font-heading font-bold text-5xl tracking-[-0.04em] text-ink">
+                    <p
+                      className={`font-heading font-bold text-5xl tracking-[-0.04em] ${featured ? "text-white" : "text-ink"}`}
+                    >
                       {pkg.price}
                     </p>
-                    <ul className={`mt-6 mb-8 flex flex-col gap-2.5 border-t pt-5 ${featured ? "border-ink/30" : "border-ink/10"}`}>
+                    <ul
+                      className={`mt-6 mb-8 flex flex-col gap-2.5 border-t pt-5 ${featured ? "border-white/40" : "border-ink/10"}`}
+                    >
                       {pkg.features.slice(0, 3).map((feature) => (
-                        <li key={feature.title} className="flex gap-2.5 text-sm text-ink-soft">
+                        <li
+                          key={feature.title}
+                          className={`flex gap-2.5 text-sm ${featured ? "text-white" : "text-ink-soft"}`}
+                        >
                           <span
                             aria-hidden="true"
-                            className={`mt-[0.45em] h-1.5 w-1.5 shrink-0 ${featured ? "bg-ink" : "bg-molten"}`}
+                            className={`mt-[0.45em] h-1.5 w-1.5 shrink-0 ${featured ? "bg-white" : "bg-molten"}`}
                           />
                           {feature.title}
                         </li>
@@ -429,8 +442,8 @@ export default function Home() {
                       href={`/packages/website/${pkg.slug}`}
                       className={`btn mt-auto ${featured ? "btn-primary" : "btn-glass"}`}
                     >
-                      Full details <span className="sr-only">on {pkg.name}</span>{" "}
-                      &rarr;
+                      Full details{" "}
+                      <span className="sr-only">on {pkg.name}</span> &rarr;
                     </Link>
                   </div>
                 </StaggerItem>

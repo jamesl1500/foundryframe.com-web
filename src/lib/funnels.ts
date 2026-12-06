@@ -204,6 +204,133 @@ export const funnels: readonly Funnel[] = [
       submitLabel: "Send me a plan",
     },
   },
+  {
+    slug: "wordpress-rescue",
+    title: "WordPress Site Slow, Hacked or Broken? We Fix It",
+    description:
+      "Foundry Frame repairs, secures and speeds up WordPress sites from $500, or migrates them to a faster custom build. Send your link for a written plan and price.",
+    eyebrow: "For businesses with a WordPress site that has stopped working for them",
+    headline: "Your WordPress site is costing you customers. Let's fix it.",
+    subhead:
+      "Slow pages, security warnings, broken forms, a developer who disappeared: we've seen it. Send your link and James will tell you in writing whether to repair it, rebuild it, or leave it alone.",
+    problems: [
+      {
+        title: "Slow and getting slower",
+        body: "Heavy themes and stacked plugins make pages crawl, which hurts your Google ranking and sends visitors away before they see anything.",
+      },
+      {
+        title: "Hacked, or one update from breaking",
+        body: "Outdated plugins are the most common way WordPress sites get hacked. If you're afraid to click Update, that's a sign it needs attention.",
+      },
+      {
+        title: "Nobody has the keys",
+        body: "The person who built it is gone, nothing is documented, and you can't tell what is installed or who has access.",
+      },
+    ],
+    includes: [
+      "A written review of speed, security, SEO and what is installed",
+      "A full backup before anything is touched",
+      "Repair, malware cleanup and hardening from $500, or a migration to a faster custom build",
+      "A recommended care plan (from $99/mo) so it stays fixed",
+      "Redirects for every old URL so your search rankings carry over",
+      "Designed, coded and handled by James, the founder, start to finish",
+    ],
+    steps: [
+      { title: "Send your link", body: "Your current website address and what's wrong. It takes about 30 seconds." },
+      { title: "Get a plan", body: "James reviews the site and emails you what he found, what he'd do, and a firm price. No call needed." },
+      { title: "Fixed and handed back", body: "We work on a backup copy, send short written updates, and nothing goes live without your sign-off." },
+    ],
+    faqs: [
+      {
+        question: "Do you work on sites you didn't build?",
+        answer: "Yes. Most rescue jobs are sites built by a past agency, freelancer or the owner. We start by reviewing what you have.",
+      },
+      {
+        question: "Should I stay on WordPress?",
+        answer: "It depends. If you edit pages yourself, run a blog or rely on specific plugins, WordPress can be the right choice. If the site is mostly static and slow, a custom build is usually faster and cheaper to maintain. You'll get an honest recommendation either way.",
+      },
+      {
+        question: "Will I lose my Google rankings?",
+        answer: "Not if it's done properly. If we migrate, every old URL is redirected to its new page and titles, descriptions and content carry over.",
+      },
+      {
+        question: "Do I need a care plan after a repair?",
+        answer: "We recommend one. A repair fixes today's problem; a Maintenance Plan (Steady, from $99/mo) keeps it fixed with regular updates, backups, and security and uptime monitoring. It isn't required for a repair, and you can add it any time.",
+      },
+      {
+        question: "How much does it cost?",
+        answer: "Repairs, updates and fixes to a WordPress site start at $500. The exact price depends on the size and condition of the site, and a migration to a custom build is quoted separately. You get a firm price in writing after a free review, with no obligation.",
+      },
+    ],
+    form: {
+      heading: "Get your WordPress review",
+      body: "No call needed to start. Send your link and James will email you what he found and a firm price.",
+      linkLabel: "Your WordPress site address *",
+      linkPlaceholder: "yourbusiness.com",
+      submitLabel: "Send me a review",
+    },
+  },
+  {
+    slug: "wordpress-development",
+    title: "WordPress Website Development for Small Businesses",
+    description:
+      "Custom WordPress websites from $1,000: a clean block theme, few plugins, and a required care plan, so you can edit your own site without it breaking.",
+    eyebrow: "For businesses that want a WordPress site they can edit themselves",
+    headline: "A WordPress site you can edit, built to stay fast and secure.",
+    subhead:
+      "WordPress is the right tool when you want to update pages, run a blog or sell online yourself. We build it the careful way, with no bloated themes and no pile of plugins, then keep it healthy.",
+    problems: [
+      {
+        title: "Page builders and bloated themes",
+        body: "Off-the-shelf themes load dozens of scripts you don't use. The result is a slow site that is hard to change without breaking something.",
+      },
+      {
+        title: "Plugins nobody maintains",
+        body: "Every extra plugin is another thing that can break or get hacked. A short, vetted list keeps the site stable.",
+      },
+      {
+        title: "No one looking after it",
+        body: "WordPress needs regular updates, backups and monitoring. Without them, even a good site decays within a year.",
+      },
+    ],
+    includes: [
+      "A custom-designed WordPress site, not a purchased template",
+      "A lightweight block theme and a short list of trusted plugins",
+      "A recorded walkthrough so you can edit pages, posts and images yourself",
+      "Mobile-first build with on-page SEO and analytics set up",
+      "A required care plan (from $99/mo) for hosting, updates, backups and monitoring",
+    ],
+    steps: [
+      { title: "Tell us what you need", body: "Send your current site or social page and a line about what you want to be able to do." },
+      { title: "Get a plan", body: "James emails you a recommendation, including whether WordPress is the right fit, and a firm price. No call needed." },
+      { title: "Build and launch", body: "We design and build it, send short written updates, and launch after your sign-off." },
+    ],
+    faqs: [
+      {
+        question: "Why WordPress instead of a custom-coded site?",
+        answer: "A custom-coded site is faster and has less to maintain, and it's our default. WordPress is better when you want to edit lots of pages yourself, run a blog, or rely on a specific plugin. We'll tell you which fits.",
+      },
+      {
+        question: "Will it be slow like other WordPress sites?",
+        answer: "Not by default. Most slow WordPress sites are slow because of heavy themes and too many plugins. We build on a lightweight theme with a short plugin list and test speed before launch.",
+      },
+      {
+        question: "Do I need a care plan?",
+        answer: "Yes, a care plan is required with every WordPress build, because updates and backups are what keep the site secure. Steady starts at $99/mo and covers hosting on AWS, updates, backups, security and uptime monitoring.",
+      },
+      {
+        question: "How much does it cost?",
+        answer: "WordPress websites start at $1,000 for WordPress Essentials (up to 5 pages). WordPress Business starts at $2,000 (up to 10 pages, a blog and forms), and WordPress Commerce starts at $3,500 (a WooCommerce store). Every project is quoted in writing before any work starts, and a care plan from $99/mo is required. Tell us your budget and we'll work with you.",
+      },
+    ],
+    form: {
+      heading: "Get your WordPress plan",
+      body: "No call needed to start. Send your link and James will email you a recommendation and a firm price.",
+      linkLabel: "Your current website or social page *",
+      linkPlaceholder: "yourbusiness.com or facebook.com/yourbusiness",
+      submitLabel: "Send me a plan",
+    },
+  },
   cityFunnel({
     slug: "cleveland",
     city: "Cleveland",
