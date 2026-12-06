@@ -557,6 +557,12 @@ export default function WebDesignServicePage() {
               Digital Strategy &rarr;
             </Link>
             <Link
+              href="/services/wordpress-rescue"
+              className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
+            >
+              WordPress Rescue & Migration &rarr;
+            </Link>
+            <Link
               href="/services/graphic-design"
               className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
             >

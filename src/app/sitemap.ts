@@ -6,7 +6,7 @@ import { industryAreas } from "@/lib/seo/industry-areas";
 import { locations } from "@/lib/seo/locations";
 import { PUBLIC_SITE_URL as SITE_URL } from "@/lib/seo/schema";
 import { launchBundles } from "@/lib/packages/launch";
-import { websitePackages } from "@/lib/packages/website";
+import { allWebsitePackages } from "@/lib/packages/website";
 
 /* Reads from the Supabase CMS. Admin saves refresh this page right away
    (see lib/cms/revalidate.ts); this is the fallback for other edits. */
@@ -33,6 +33,7 @@ const staticRoutes = [
   "/services/graphic-design",
   "/services/advertising",
   "/services/strategy",
+  "/services/wordpress-rescue",
   "/audit",
   "/founding",
   "/locations",
@@ -84,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...industryAreas.map(
       ({ industrySlug, areaSlug }) => `/industries/${industrySlug}/${areaSlug}`,
     ),
-    ...websitePackages.map(({ slug }) => `/packages/website/${slug}`),
+    ...allWebsitePackages.map(({ slug }) => `/packages/website/${slug}`),
     ...launchBundles.map(({ slug }) => `/packages/launch/${slug}`),
   ].map((route) => ({
     url: `${SITE_URL}${route}`,

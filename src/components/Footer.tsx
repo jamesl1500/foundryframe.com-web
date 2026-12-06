@@ -34,6 +34,7 @@ const footerColumns = [
     links: [
       { label: "Launch Bundles", href: "/packages/launch" },
       { label: "Hosting & Maintenance", href: "/packages/maintenance" },
+      { label: "WordPress Repair & Migration", href: "/services/wordpress-rescue" },
       { label: "Marketing Packages", href: "/packages/marketing" },
       { label: "Print Shop", href: "/packages/print-shop" },
       { label: "Branding & Design", href: "/services" },
@@ -73,18 +74,19 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="px-3 sm:px-6 pb-3 sm:pb-6 pt-8">
+    <footer className="px-3 sm:px-6 pb-3 sm:pb-18 pt-8">
       <div className="on-dark max-w-[1360px] mx-auto rounded-panel bg-ink text-white overflow-hidden">
         {/* --- Spark call-out --- */}
         <Link
           href="/packages/website/spark"
           data-track="Footer: The Spark"
-          className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-molten text-ink px-6 lg:px-10 py-6 border-b-[1.5px] border-ink"
+          className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-molten-fill text-white px-6 lg:px-10 py-6 border-b-[1.5px] border-ink"
         >
-          <span className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">
-            New business? Start with <em className="serif-accent">The Spark</em> &mdash; from ${SPARK_PRICE.toLocaleString("en-US")}.
+          <span className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            New business? Start with <em className="serif-accent">The Spark</em>{" "}
+            &mdash; from ${SPARK_PRICE.toLocaleString("en-US")}.
           </span>
-          <span className="inline-flex items-center gap-3 text-sm font-semibold">
+          <span className="inline-flex items-center gap-3 text-sm font-semibold text-white">
             See what&apos;s included
             <span
               aria-hidden="true"
@@ -100,7 +102,11 @@ export default function Footer() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
             {/* Brand */}
             <div className="lg:col-span-4">
-              <Link href="/" className="mb-4 inline-block" aria-label="Foundry Frame - Home">
+              <Link
+                href="/"
+                className="mb-4 inline-block"
+                aria-label="Foundry Frame - Home"
+              >
                 <Image
                   src="/FF_Lockup_Horizontal_Light.svg"
                   alt="Foundry Frame"
@@ -151,7 +157,7 @@ export default function Footer() {
                   <a
                     key={s.label}
                     href={s.href}
-                    className="px-3 py-1.5 rounded-full border border-white/20 text-white/70 text-xs hover:text-ink hover:bg-molten hover:border-molten transition-colors"
+                    className="px-3 py-1.5 rounded-full border border-white/20 text-white/70 text-xs hover:text-white hover:bg-molten-fill hover:border-molten transition-colors"
                     aria-label={s.label}
                   >
                     {s.label}
@@ -184,8 +190,11 @@ export default function Footer() {
         </div>
 
         {/* --- Oversized wordmark --- */}
-        <div aria-hidden="true" className="px-4 lg:px-8 select-none overflow-hidden">
-          <p className="font-heading font-bold text-white/[0.07] leading-[0.8] tracking-[-0.06em] text-[13.6vw] min-[1360px]:text-[11.6rem] whitespace-nowrap -mb-[0.08em]">
+        <div
+          aria-hidden="true"
+          className="px-4 lg:px-8 select-none overflow-hidden"
+        >
+          <p className="text-center font-heading font-bold text-white/[0.07] leading-[0.8] tracking-[-0.06em] text-[13.6vw] min-[1360px]:text-[11.6rem] whitespace-nowrap -mb-[0.06em]">
             Foundry Frame
           </p>
         </div>
@@ -195,10 +204,14 @@ export default function Footer() {
           <div className="px-6 lg:px-10 py-5">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
               <p className="text-white/55 text-xs">
-                &copy; {new Date().getFullYear()} Foundry Frame. All rights reserved.
+                &copy; {new Date().getFullYear()} Foundry Frame. All rights
+                reserved.
               </p>
               <p className="text-white/55 text-xs">
-                Designed &amp; Developed by Us with Love
+                Designed &amp; Developed by <Link href="https://www.jameslatten.com/" className="hover:text-white">
+                  James Latten
+                </Link>{" "}
+                of Foundry Frame, with Love
               </p>
             </div>
           </div>

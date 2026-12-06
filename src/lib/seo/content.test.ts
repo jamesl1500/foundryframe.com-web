@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { funnels } from "@/lib/funnels";
 import { launchBundles } from "@/lib/packages/launch";
-import { websitePackages } from "@/lib/packages/website";
+import { allWebsitePackages as websitePackages } from "@/lib/packages/website";
 import { PRINT_SHOP } from "@/lib/packages/print-shop";
 import { industries } from "@/lib/seo/industries";
 import { industryAreas } from "@/lib/seo/industry-areas";

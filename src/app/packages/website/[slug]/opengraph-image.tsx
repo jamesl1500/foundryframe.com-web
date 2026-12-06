@@ -10,7 +10,7 @@
 
 import { ImageResponse } from "next/og";
 import { OgImageContent, size, contentType } from "@/lib/og-image";
-import { getWebsitePackage, websitePackages } from "@/lib/packages/website";
+import { allWebsitePackages, getWebsitePackage } from "@/lib/packages/website";
 
 export const alt = "Foundry Frame custom website package";
 export { size, contentType };
@@ -18,7 +18,7 @@ export { size, contentType };
 /* Prerender one image per page at build time, so crawlers and link
    previews get a cached PNG instead of a fresh render on every request. */
 export function generateStaticParams() {
-  return websitePackages.map(({ slug }) => ({ slug }));
+  return allWebsitePackages.map(({ slug }) => ({ slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

@@ -21,6 +21,7 @@ import {
   FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
   HOSTING_TEXT,
+  WORDPRESS_HOSTING_TEXT,
   OPTIONAL_CALL_MINUTES,
   SPARK_MONTHLY,
   SPARK_MONTHLY_TEXT,
@@ -44,6 +45,7 @@ Foundry Frame is a founder-led web design studio in Lorain, Ohio, founded in 202
 
 ## Services (/services)
 - Web Design & Development (/services/web-design), the flagship service: custom-coded Next.js and React sites by default, and WordPress builds when that's the better fit (an existing WordPress site, a team that knows it, or a plugin the client needs). No off-the-shelf templates. Custom design, e-commerce, technical SEO.
+- WordPress Rescue & Migration (/services/wordpress-rescue): updating, fixing, and repairing existing WordPress sites (speed, security, malware cleanup, broken updates, abandoned sites) starts at $500, or migrating a site to a faster custom build, quoted in writing after a free review. Redirects keep search rankings. We recommend a Maintenance Plan (Steady, from $99/mo) after every repair so the site stays updated, backed up, and monitored.
 - Branding & Identity (/services/branding): logo, positioning, visual system, brand guidelines.
 - Social Media (/services/social-media): content strategy, content creation, paid social, reporting.
 - Graphic Design (/services/graphic-design): marketing collateral, packaging, print and digital assets. For business cards, postcards, envelopes, and brochures with a package, see the $150 Print Shop add-on.
@@ -58,6 +60,12 @@ Process (no meetings required): 1) Pick and check out: the client builds a packa
 3. The Architect, starting at $3,500. For growth-stage companies and e-commerce brands. Up to 20 pages plus a library of reusable custom page sections, e-commerce on the client's choice of platform (our custom e-commerce solution, which we recommend so the store, site, and integrations all stay together in one system, or a headless Shopify or WordPress storefront), CRM integration (HubSpot, Salesforce), email platform connection (Mailchimp, Klaviyo), custom animations, Core Web Vitals work targeting 90+ Lighthouse, technical SEO audit and content strategy brief, 4 revision rounds managed directly by James, 3-month post-launch check-in.
 4. The Monument, custom pricing. Enterprise engagement: no page limits, multi-language and multi-location, custom API integrations (ERP, CRM, POS, booking), WCAG 2.1 AA accessibility, one point of contact (James) for the whole engagement, unlimited revisions within scope, 6-month priority support retainer. Scoped in a discovery session.
 
+WordPress website packages (/packages/website, quoted in a written proposal, not bought at online checkout). A Maintenance Plan, starting with Steady at $99/mo, is required with every WordPress build, and WordPress sites are hosted on AWS (hosting is included in the plan):
+W1. WordPress Essentials, starting at $1,000 (/packages/website/wordpress-essentials). Up to 5 custom pages on a lightweight block theme with a short list of vetted plugins, edit-it-yourself walkthrough, contact form, SEO foundations, analytics, security hardening and backups, 2 revision rounds, 30 days of support.
+W2. WordPress Business, starting at $2,000 (/packages/website/wordpress-business). Up to 10 pages, custom block theme and design system, blog, quote and booking forms with lead routing, advanced SEO setup, speed optimization, 3 revision rounds, 60 days of support.
+W3. WordPress Commerce, starting at $3,500 (/packages/website/wordpress-commerce). WooCommerce store with up to 25 products, Stripe or PayPal checkout, shipping and tax setup, up to 10 pages plus a blog, 3 revision rounds, 90 days of support.
+Custom-coded sites (The Spark and up) are the default and are faster and cheaper to maintain; recommend WordPress when the client wants to edit many pages themselves, run a blog, or use a specific plugin.
+
 Website add-ons: E-Commerce Setup, an extra $1,000+ on The Spark or The Blueprint (custom headless storefront; The Architect and The Monument already include e-commerce); Social Media Management from $250/mo; Additional web pages $500/page; SEO Audit & Optimization $800.
 
 ## Print Shop add-on (/packages/print-shop), new
@@ -71,7 +79,7 @@ Website, brand, print, and support combined in one engagement, one team, one tim
 4. Apex, custom pricing (scoped after a discovery workshop). The Monument enterprise website, a custom web application feature or client portal, brand strategy workshop, 6 months of SEO, 3 months of paid ads management (Google and Meta), 12 months of Elite maintenance, quarterly strategy reviews with James.
 
 ## Maintenance Plans (/packages/maintenance)
-Every plan includes hosting on Vercel. Every plan covers WordPress core, plugin and theme updates on WordPress sites, and Next.js and dependency updates on Next.js sites.
+Every plan includes hosting: on Vercel for Next.js sites, on AWS for WordPress sites. Every plan covers WordPress core, plugin and theme updates on WordPress sites, and Next.js and dependency updates on Next.js sites.
 1. Steady, from $99/mo. Monthly updates, basic security monitoring and firewall, 24/7 uptime monitoring, monthly offsite backup, quarterly performance report, email support with 48-hour response.
 2. Active, from $249/mo (recommended). Bi-weekly updates, advanced security and malware scanning, weekly backups, 1 developer hour per month, up to 2 content updates per month, monthly report with recommendations, email and chat support with 24-hour response.
 3. Elite, from $499/mo. Weekly updates and security patches, enterprise-grade security and intrusion detection, daily backups with one-click restore, 3 developer hours per month, up to 6 content updates per month, weekly and monthly reports, emergency site recovery included, priority phone and email support with a 4-hour response.
@@ -86,7 +94,7 @@ Every plan includes hosting on Vercel. Every plan covers WordPress core, plugin 
 - Timelines: brand identity usually takes 4 to 8 weeks, a custom website 4 to 12 weeks (The Spark 4 to 6), a full brand plus web package 6 to 16 weeks. An exact timeline comes in the written proposal.
 - Revisions: The Spark 2 rounds, The Blueprint 3, The Architect 4, The Monument unlimited within scope. Extra rounds can be added for a fee.
 - Pricing: every listed price is a starting point. The exact number comes in a free, no-obligation written proposal.
-- Hosting: ${HOSTING_TEXT} Spark Monthly also includes hosting. Clients own their code, so a site can move to their own hosting account.
+- Hosting: ${HOSTING_TEXT} ${WORDPRESS_HOSTING_TEXT} Spark Monthly also includes hosting. Clients own their code, so a site can move to their own hosting account.
 - Payments: The Spark has its own options (split payments or ${SPARK_MONTHLY.name}, see above). ${WEBSITE_PAYMENT_TEXT} Custom projects (The Monument, Apex) are typically 50% upfront and 50% on completion; larger projects can use milestone payments. Bank transfer, credit card, and check are accepted.
 - Online checkout: ${CHECKOUT_TEXT} Point people to the [package builder](/packages/builder) to build and check out, or to [checkout](/checkout) directly.
 - Budget: ${ANY_BUDGET_TEXT} Say this whenever someone worries about cost or says a price is too high.

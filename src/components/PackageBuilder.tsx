@@ -119,9 +119,9 @@ function QuoteSheetView({ sheet, quote, email, emailed }: { sheet: QuoteSheet; q
   );
 }
 
-function Step({ number, title, hint, children }: { number: string; title: string; hint: string; children: ReactNode }) {
+function Step({ id, number, title, hint, children }: { id: string; number: string; title: string; hint: string; children: ReactNode }) {
   return (
-    <section className="py-10 border-b border-ink/10">
+    <section id={id} className="py-10 border-b border-ink/10 scroll-mt-28">
       <div className="flex items-baseline gap-4 mb-2">
         <span className="text-xs uppercase tracking-[0.3em] text-muted">{number}</span>
         <h2 className="text-2xl sm:text-3xl font-heading font-bold text-ink">{title}</h2>
@@ -176,15 +176,23 @@ function MonthlyPicker({
   value,
   onChange,
   noneLabel,
+  required = false,
+  recommendedId,
 }: {
   options: MonthlyOption[];
   value: string | null;
   onChange: (id: string | null) => void;
   noneLabel: string;
+  /** Hides the "none" choice; the first plan is the floor. */
+  required?: boolean;
+  /** Plan flagged as the suggested pick. */
+  recommendedId?: string;
 }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      <OptionCard selected={value === null} onClick={() => onChange(null)} title={noneLabel} price="$0" summary="You can add this any time later." />
+      {!required && (
+        <OptionCard selected={value === null} onClick={() => onChange(null)} title={noneLabel} price="$0" summary="You can add this any time later." />
+      )}
       {options.map((option) => (
         <OptionCard
           key={option.id}
@@ -193,11 +201,43 @@ function MonthlyPicker({
           title={option.name}
           price={`${formatUsd(option.price)}/mo`}
           summary={option.summary}
+          meta={recommendedId === option.id ? "Recommended" : undefined}
         />
       ))}
     </div>
   );
 }
+
+/** The ways to start, grouped so each choice only shows what applies to it. */
+const CATEGORIES = [
+  {
+    id: "website",
+    label: "Custom website",
+    blurb: "Hand-coded with Next.js and React. Our default: the fastest sites with the least to maintain.",
+    defaultId: "spark",
+  },
+  {
+    id: "wordpress",
+    label: "WordPress",
+    blurb:
+      "A new WordPress build, or a repair for a site you already have. Builds need a care plan, with hosting on AWS.",
+    defaultId: "wordpress-essentials",
+  },
+  {
+    id: "bundle",
+    label: "Launch bundle",
+    blurb: "A website plus branding, marketing, and maintenance in one engagement, with Print Shop included.",
+    defaultId: "ignite",
+  },
+  {
+    id: "none",
+    label: "I have a site",
+    blurb: "Skip the build and add care, marketing, or extras to the site you already have.",
+    defaultId: "none",
+  },
+] as const;
+
+type CategoryId = (typeof CATEGORIES)[number]["id"];
 
 function QuoteSummary({ quote, children }: { quote: PricedQuote; children?: ReactNode }) {
   const plus = quote.hasFloorPrices ? "+" : "";
@@ -275,9 +315,15 @@ export default function PackageBuilder() {
   const payOptions = paymentPlansFor(selection.foundationId);
   const eligibility = checkoutEligibility(selection);
   const checkoutHref = eligibility.ok ? `${CHECKOUT_HREF}?p=${encodeSelection(selection)}` : null;
-  const websites = FOUNDATIONS.filter((option) => option.group === "website");
-  const bundles = FOUNDATIONS.filter((option) => option.group === "bundle");
-  const noWebsite = FOUNDATIONS.find((option) => option.group === "none");
+  const foundation = findFoundation(selection.foundationId);
+  const [category, setCategory] = useState<CategoryId>("website");
+  const categoryInfo = CATEGORIES.find((item) => item.id === category)!;
+  const choices = FOUNDATIONS.filter((option) => option.group === category);
+  const wordpressBuilds = choices.filter((option) => option.requiresCare);
+  const wordpressRepairs = choices.filter((option) => option.recommendsCare);
+  const careRequired = Boolean(foundation?.requiresCare);
+  const careRecommended = Boolean(foundation?.recommendsCare);
+  const effectiveCare = selection.maintenanceId ?? (careRequired ? "steady" : null);
 
   function update(patch: Partial<PackageSelection>) {
     setSelection((current) => ({ ...current, ...patch }));
@@ -287,18 +333,30 @@ export default function PackageBuilder() {
     setSelection((current) => ({ ...current, addons: { ...current.addons, [id]: Math.max(0, quantity) } }));
   }
 
+  function chooseFoundation(id: string) {
+    const option = findFoundation(id);
+    setSelection((current) => ({
+      ...current,
+      foundationId: id,
+      // Payment plans depend on the package; reset to Pay in full when one doesn't apply.
+      ...(paymentPlanAvailable(current.paymentPlan ?? "standard", id) ? {} : { paymentPlan: "standard" as const }),
+      // WordPress builds can't go without a care plan.
+      ...(option?.requiresCare && !current.maintenanceId ? { maintenanceId: "steady" } : {}),
+    }));
+  }
+
+  function chooseCategory(next: CategoryId) {
+    setCategory(next);
+    const current = FOUNDATIONS.find((option) => option.id === selection.foundationId);
+    if (current?.group !== next) chooseFoundation(CATEGORIES.find((item) => item.id === next)!.defaultId);
+  }
+
   function foundationCard(option: (typeof FOUNDATIONS)[number]) {
     return (
       <OptionCard
         key={option.id}
         selected={selection.foundationId === option.id}
-        onClick={() =>
-          update({
-            foundationId: option.id,
-            // Payment plans depend on the package; reset to Pay in full when one doesn't apply.
-            ...(paymentPlanAvailable(selection.paymentPlan ?? "standard", option.id) ? {} : { paymentPlan: "standard" }),
-          })
-        }
+        onClick={() => chooseFoundation(option.id)}
         title={option.name}
         price={option.price === null ? "Custom" : option.price === 0 ? "$0" : `${formatUsd(option.price)}+`}
         summary={option.summary}
@@ -388,17 +446,59 @@ export default function PackageBuilder() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-10 items-start">
       <div>
+        <nav aria-label="Builder steps" className="flex flex-wrap gap-2 pt-10 text-xs uppercase tracking-widest">
+          {[
+            ["#pb-start", "01 Start"],
+            ["#pb-extras", "02 Extras"],
+            ["#pb-care", "03 Care"],
+            ["#pb-marketing", "04 Marketing"],
+            ["#pb-quote", "05 Quote"],
+          ].map(([href, label]) => (
+            <a key={href} href={href} className="rounded-full border border-ink/15 px-3 py-1.5 text-muted hover:text-ink hover:border-ink transition-colors">
+              {label}
+            </a>
+          ))}
+        </nav>
+
         <Step
+          id="pb-start"
           number="01"
           title="Pick your starting point"
-          hint="A custom website on its own, or a launch bundle that adds branding, marketing, and maintenance in one engagement."
+          hint="Choose the kind of project first, then the package that fits it."
         >
-          <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3">Websites</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">{websites.map(foundationCard)}</div>
+          <div role="tablist" aria-label="Kind of project" className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+            {CATEGORIES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={category === item.id}
+                onClick={() => chooseCategory(item.id)}
+                className={`rounded-full border-[1.5px] px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  category === item.id ? "border-ink bg-ink text-white" : "border-ink/20 text-ink-soft hover:border-ink hover:text-ink"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-sm text-muted mb-6 max-w-2xl">{categoryInfo.blurb}</p>
+
+          {category === "wordpress" ? (
+            <>
+              <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3">New WordPress website</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">{wordpressBuilds.map(foundationCard)}</div>
+              <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3">Fix an existing WordPress site</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">{wordpressRepairs.map(foundationCard)}</div>
+            </>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">{choices.map(foundationCard)}</div>
+          )}
+
           {payOptions.length > 1 && (
-            <div className="mb-8 rounded-card border-[1.5px] border-ink bg-molten-soft p-5">
+            <div className="rounded-card border-[1.5px] border-ink bg-molten-soft p-5">
               <p className="text-xs uppercase tracking-[0.3em] text-ink mb-1">
-                How do you want to pay for {findFoundation(selection.foundationId)?.name}?
+                How do you want to pay for {foundation?.name}?
               </p>
               <p className="text-sm text-body mb-4">{ANY_BUDGET_TEXT}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -415,12 +515,9 @@ export default function PackageBuilder() {
               </div>
             </div>
           )}
-          <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3">Launch bundles</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">{bundles.map(foundationCard)}</div>
-          {noWebsite && <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{foundationCard(noWebsite)}</div>}
         </Step>
 
-        <Step number="02" title="Add what you need" hint="Only pay for the extras that matter to you.">
+        <Step id="pb-extras" number="02" title="Add what you need" hint="Only pay for the extras that matter to you.">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {ADDONS.map((addon) => {
               const reason = addonUnavailableReason(addon.id, selection);
@@ -490,19 +587,28 @@ export default function PackageBuilder() {
         </Step>
 
         <Step
+          id="pb-care"
           number="03"
           title="Keep it running"
-          hint="Maintenance keeps your site updated, secure, and backed up after launch."
+          hint={
+            careRequired
+              ? "A care plan is required with every WordPress build. It covers hosting on AWS, updates, backups, and security monitoring. Steady is the minimum."
+              : careRecommended
+                ? "We recommend a care plan after every repair, so the site stays updated, backed up, and monitored instead of drifting back into trouble."
+                : "Maintenance keeps your site updated, secure, and backed up after launch."
+          }
         >
           <MonthlyPicker
             options={MAINTENANCE_PLANS}
-            value={selection.maintenanceId}
+            value={effectiveCare}
             onChange={(maintenanceId) => update({ maintenanceId })}
             noneLabel="No maintenance"
+            required={careRequired}
+            recommendedId={careRecommended ? "steady" : undefined}
           />
         </Step>
 
-        <Step number="04" title="Bring in customers" hint="Ongoing marketing to get your new site found and turning visitors into leads.">
+        <Step id="pb-marketing" number="04" title="Bring in customers" hint="Ongoing marketing to get your new site found and turning visitors into leads.">
           <MonthlyPicker
             options={MARKETING_PLANS}
             value={selection.marketingId}
@@ -512,6 +618,7 @@ export default function PackageBuilder() {
         </Step>
 
         <Step
+          id="pb-quote"
           number="05"
           title="Get your quote sheet"
           hint="Tell us where to send it. Your itemized quote sheet appears the moment you send, a copy lands in your inbox, and James emails your written proposal within one business day."

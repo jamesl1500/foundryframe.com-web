@@ -32,11 +32,14 @@
   --color-accent-ink: #8A5A0F; /* Brass dark enough for text on paper */
   --color-accent-deep: #6B4609;
 
-  /* Molten — the loud accent. Ink text on molten passes AA; molten-deep
+  /* Molten — the loud accent. Text on a molten fill is always white; molten-deep
      is the version safe for text on paper. */
-  --color-molten: #FF5A1F;
-  --color-molten-soft: #FFD9C7;
-  --color-molten-deep: #B93A0B;
+  --color-molten: #C4821A;
+  /* Darker brass for fills behind small white text (4.9:1). Use the logo
+     color above for borders, icons, bullets and large text. */
+  --color-molten-fill: #A06308;
+  --color-molten-soft: #F5E6C8; /* light tint of C4821A */
+  --color-molten-deep: #8A5A0F; /* dark C4821A, safe for text on paper */
 
   /* Ink and canvas */
   --color-ink: #16130F;
@@ -132,8 +135,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* --- Selection --- */
 ::selection {
-  background-color: var(--color-molten);
-  color: var(--color-ink);
+  background-color: var(--color-molten-fill);
+  color: #fff;
 }
 
 /* --- Scrollbar --- */
@@ -398,12 +401,12 @@ button[type="submit"]{
     color: #fff;
     box-shadow: 4px 4px 0 var(--color-molten);
   }
-  /* Loud CTA: molten fill with ink text */
+  /* Loud CTA: molten fill with white text */
   .btn-accent,
   .btn-molten {
-    color: var(--color-ink);
-    background-color: var(--color-molten);
-    border-color: var(--color-molten);
+    color: #fff;
+    background-color: var(--color-molten-fill);
+    border-color: var(--color-molten-fill);
   }
   .btn-accent:hover,
   .btn-molten:hover {
@@ -467,8 +470,8 @@ button[type="submit"]{
     padding: 0.35rem 0.8rem;
     border: 1.5px solid var(--color-ink);
     border-radius: 999px;
-    background-color: var(--color-molten);
-    color: var(--color-ink);
+    background-color: var(--color-molten-fill);
+    color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;

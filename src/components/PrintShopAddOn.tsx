@@ -65,7 +65,7 @@ function PrintShopFeature({ heading, trackLabel }: { heading?: string; trackLabe
           {/* --- Copy + print pieces --- */}
           <div className="lg:col-span-7 p-6 sm:p-12 lg:p-14">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center rounded-full bg-molten px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-ink border-[1.5px] border-ink -rotate-2">
+              <span className="inline-flex items-center rounded-full bg-molten-fill px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white border-[1.5px] border-ink -rotate-2">
                 {PRINT_SHOP.badge}
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-ink">
@@ -129,7 +129,7 @@ function PrintShopFeature({ heading, trackLabel }: { heading?: string; trackLabe
           </div>
 
           {/* --- The Spark + Print Shop combo --- */}
-          <div className="lg:col-span-5 flex flex-col border-t-[1.5px] lg:border-t-0 lg:border-l-[1.5px] border-ink bg-molten">
+          <div className="lg:col-span-5 flex flex-col border-t-[1.5px] lg:border-t-0 lg:border-l-[1.5px] border-ink bg-molten-fill">
             <div className="relative h-56 lg:h-auto lg:flex-1 border-b-[1.5px] border-ink bg-ink">
               <Photo
                 name="coffeeBrand"
@@ -143,20 +143,20 @@ function PrintShopFeature({ heading, trackLabel }: { heading?: string; trackLabe
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink">
                 The perfect pairing
               </p>
-              <p className="mt-3 font-heading text-3xl font-bold tracking-[-0.03em] leading-tight text-ink">
+              <p className="mt-3 font-heading text-3xl font-bold tracking-[-0.03em] leading-tight text-white">
                 The Spark + Print Shop
               </p>
-              <dl className="mt-5 border-t-[1.5px] border-ink/30">
-                <div className="flex items-baseline justify-between gap-4 py-2.5 border-b border-ink/20">
-                  <dt className="text-sm text-ink">The Spark: custom 5-page website</dt>
-                  <dd className="font-heading font-bold text-ink whitespace-nowrap">from {sparkPrice()}</dd>
+              <dl className="mt-5 border-t-[1.5px] border-white/40">
+                <div className="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/40">
+                  <dt className="text-sm text-white">The Spark: custom 5-page website</dt>
+                  <dd className="font-heading font-bold text-white whitespace-nowrap">from {sparkPrice()}</dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-4 py-2.5 border-b border-ink/20">
-                  <dt className="text-sm text-ink">Print Shop add-on</dt>
-                  <dd className="font-heading font-bold text-ink whitespace-nowrap">+{PRINT_SHOP.priceLabel}</dd>
+                <div className="flex items-baseline justify-between gap-4 py-2.5 border-b border-white/40">
+                  <dt className="text-sm text-white">Print Shop add-on</dt>
+                  <dd className="font-heading font-bold text-white whitespace-nowrap">+{PRINT_SHOP.priceLabel}</dd>
                 </div>
               </dl>
-              <p className="mt-4 text-sm text-ink/80 leading-relaxed">
+              <p className="mt-4 text-sm text-white/90 leading-relaxed">
                 Launch online and in print at the same time: one logo, one set of colors, one
                 message on your website, cards, mailers, envelopes, and brochures.
               </p>
@@ -194,7 +194,7 @@ function PrintShopBanner({ trackLabel, included }: { trackLabel: string; include
         <div className="rounded-panel border-[1.5px] border-ink bg-paper p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           <div className="lg:col-span-8">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center rounded-full bg-molten px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-ink border-[1.5px] border-ink">
+              <span className="inline-flex items-center rounded-full bg-molten-fill px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-white border-[1.5px] border-ink">
                 {included ? "Included" : PRINT_SHOP.badge}
               </span>
               <p className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">

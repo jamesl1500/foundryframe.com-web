@@ -33,31 +33,31 @@ export default function SparkSpotlight({
   return (
     <section className="py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="relative overflow-hidden rounded-panel border-[1.5px] border-ink bg-molten grid grid-cols-1 lg:grid-cols-12">
+        <div className="relative overflow-hidden rounded-panel border-[1.5px] border-ink bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16">
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white -rotate-2">
                 {spark.badge ?? "Start Here"}
               </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
                 Entry-level website package
               </span>
             </div>
-            <h2 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-[-0.045em] leading-[0.92] text-ink">
+            <h2 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-[-0.045em] leading-[0.92] text-white">
               {heading}
             </h2>
-            <p className="mt-5 text-xl text-ink font-heading">
+            <p className="mt-5 text-xl text-white font-heading">
               {spark.headline}, {spark.pricePrefix?.toLowerCase()}{" "}
               <span className="font-bold">{spark.price}</span>.
             </p>
-            <p className="mt-2 text-ink font-heading">
+            <p className="mt-2 text-white font-heading">
               Or <span className="font-bold">{SPARK_MONTHLY.name}</span>: $0 down, $
               {SPARK_MONTHLY.monthly}/mo for {SPARK_MONTHLY.months} months, with hosting and care
               included.
             </p>
             <FoundingPriceTag price={SPARK_PRICE} className="mt-4" />
-            <p className="mt-4 text-ink/80">{ANY_BUDGET_TEXT}</p>
-            <p className="mt-4 max-w-xl text-ink/80 leading-relaxed">
+            <p className="mt-4 text-white/90">{ANY_BUDGET_TEXT}</p>
+            <p className="mt-4 max-w-xl text-white/90 leading-relaxed">
               {spark.intro}
             </p>
             <ul className="mt-7 flex flex-wrap gap-2">
@@ -69,7 +69,7 @@ export default function SparkSpotlight({
               ].map((point) => (
                 <li
                   key={point}
-                  className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-molten px-4 py-2 text-sm font-medium text-ink"
+                  className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-molten-fill px-4 py-2 text-sm font-medium text-white"
                 >
                   <span aria-hidden="true" className="h-1.5 w-1.5 bg-ink" />
                   {point}
@@ -108,7 +108,7 @@ export default function SparkSpotlight({
                 <Link
                   href={spark.exampleUrl}
                   data-track="Spark spotlight: example"
-                  className="btn btn-glass min-h-13 px-7 hover:bg-ink hover:text-white"
+                  className="btn btn-glass min-h-13 px-7 text-white border-white hover:bg-ink hover:text-white"
                 >
                   {spark.exampleCTA}
                 </Link>
@@ -116,7 +116,7 @@ export default function SparkSpotlight({
               <Link
                 href="/contact"
                 data-track="Spark spotlight: get started"
-                className="btn btn-glass min-h-13 px-7 hover:bg-ink hover:text-white"
+                className="btn btn-glass min-h-13 px-7 text-white border-white hover:bg-ink hover:text-white"
               >
                 {spark.cta}
               </Link>

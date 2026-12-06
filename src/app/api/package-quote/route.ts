@@ -127,7 +127,7 @@ function customerEmailHtml(quote: PricedQuote, sheet: QuoteSheet) {
     <p style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#5A544B;margin:0;">Foundry Frame &middot; Quote ${esc(sheet.quoteNumber)}</p>
     <h1 style="font-size:26px;line-height:1.2;margin:12px 0 4px;">${esc(sheet.headline)}</h1>
     <p style="color:#5A544B;font-size:13px;margin:0 0 20px;">Prepared for ${esc(preparedFor)} &middot; ${esc(sheet.issuedOn)}</p>
-    <div style="background:#FFD9C7;border-left:4px solid #FF5A1F;padding:14px 16px;margin:0 0 20px;">
+    <div style="background:#F5E6C8;border-left:4px solid #C4821A;padding:14px 16px;margin:0 0 20px;">
       <strong>Your written proposal is on its way.</strong> James reviews every package personally and will email your confirmed proposal within ${PROPOSAL_TURNAROUND}.
     </div>
     <p style="line-height:1.6;">${esc(sheet.overview)}</p>

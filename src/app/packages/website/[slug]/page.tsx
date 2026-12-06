@@ -17,7 +17,7 @@ import PageHero from "@/components/PageHero";
 import Photo from "@/components/media/Photo";
 import type { PhotoKey } from "@/lib/media/unsplash";
 import { BOOKING_URL } from "@/lib/analytics";
-import { getWebsitePackage, websitePackages } from "@/lib/packages/website";
+import { allWebsitePackages, getWebsitePackage, websitePackages } from "@/lib/packages/website";
 import JsonLd from "@/components/seo/JsonLd";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import {
@@ -45,12 +45,15 @@ const tierPhotos: Record<string, PhotoKey> = {
   blueprint: "blueprints",
   architect: "teamLaptops",
   monument: "clevelandSkyline",
+  "wordpress-essentials": "codeDesk",
+  "wordpress-business": "designSystem",
+  "wordpress-commerce": "coffeeCounter",
 };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return websitePackages.map(({ slug }) => ({ slug }));
+  return allWebsitePackages.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -411,23 +414,43 @@ export default async function WebsitePackagePage({
       <section className="py-24 lg:py-28">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col">
-              <div className="flex items-start justify-between gap-4 mb-6">
-                <p className="eyebrow">
-                  {pkg.bundle.name} Launch Bundle
-                </p>
-                <p className="text-ink font-heading font-bold text-lg whitespace-nowrap">
-                  {pkg.bundle.price}
-                </p>
+            {pkg.bundle ? (
+              <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col">
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <p className="eyebrow">
+                    {pkg.bundle.name} Launch Bundle
+                  </p>
+                  <p className="text-ink font-heading font-bold text-lg whitespace-nowrap">
+                    {pkg.bundle.price}
+                  </p>
+                </div>
+                <p className="text-ink-soft text-sm leading-relaxed mb-8">{pkg.bundle.pitch}</p>
+                <Link
+                  href={`/packages/launch/${pkg.bundle.name.toLowerCase()}`}
+                  className="btn btn-glass min-h-10 px-5 text-sm mt-auto self-start"
+                >
+                  See the {pkg.bundle.name} bundle &rarr;
+                </Link>
               </div>
-              <p className="text-ink-soft text-sm leading-relaxed mb-8">{pkg.bundle.pitch}</p>
-              <Link
-                href={`/packages/launch/${pkg.bundle.name.toLowerCase()}`}
-                className="btn btn-glass min-h-10 px-5 text-sm mt-auto self-start"
-              >
-                See the {pkg.bundle.name} bundle &rarr;
-              </Link>
-            </div>
+            ) : (
+              <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col">
+                <p className="eyebrow mb-6">Required &middot; Care plan</p>
+                <p className="text-ink font-heading font-bold text-2xl mb-3">
+                  Every WordPress build comes with a Maintenance Plan
+                </p>
+                <p className="text-body text-sm leading-relaxed mb-8">
+                  Hosting, WordPress core, plugin and theme updates, security monitoring, uptime
+                  monitoring, and backups, from $99/mo. It&apos;s what keeps a WordPress site fast
+                  and safe.
+                </p>
+                <Link
+                  href="/packages/maintenance"
+                  className="btn btn-glass min-h-10 px-5 text-sm mt-auto self-start"
+                >
+                  See Maintenance Plans &rarr;
+                </Link>
+              </div>
+            )}
             {upgrade && pkg.upgrade ? (
               <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col">
                 <div className="flex items-start justify-between gap-4 mb-6">

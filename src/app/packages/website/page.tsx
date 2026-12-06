@@ -14,7 +14,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { PRINT_SHOP } from "@/lib/packages/print-shop";
-import { websitePackages as packages } from "@/lib/packages/website";
+import { websitePackages as packages, wordpressPackages } from "@/lib/packages/website";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import { absoluteUrl, breadcrumbList } from "@/lib/seo/schema";
 import FoundingPriceTag from "@/components/FoundingPriceTag";
@@ -175,11 +175,11 @@ export default function WebsitePackagesPage() {
                 <div
                   key={pkg.slug}
                   className={`rounded-card p-8 lg:p-10 flex flex-col ${
-                    isSpark ? "lift border-[1.5px] border-ink bg-molten" : "glass-card"
+                    isSpark ? "lift border-[1.5px] border-ink bg-molten-fill" : "glass-card"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-8">
-                    <span className={`text-xs uppercase tracking-[0.3em] ${isSpark ? "text-ink/75" : "text-muted"}`}>
+                    <span className={`text-xs uppercase tracking-[0.3em] ${isSpark ? "text-white/90" : "text-muted"}`}>
                       Tier {pkg.tier}
                     </span>
                     {pkg.badge && (
@@ -192,38 +192,38 @@ export default function WebsitePackagesPage() {
                       </span>
                     )}
                   </div>
-                  <h2 className="font-heading text-3xl font-bold tracking-tight text-ink">{pkg.name}</h2>
-                  <p className={`mt-1 mb-6 text-sm ${isSpark ? "text-ink/80" : "text-muted"}`}>{pkg.headline}</p>
+                  <h2 className={`font-heading text-3xl font-bold tracking-tight ${isSpark ? "text-white" : "text-ink"}`}>{pkg.name}</h2>
+                  <p className={`mt-1 mb-6 text-sm ${isSpark ? "text-white/90" : "text-muted"}`}>{pkg.headline}</p>
                   {pkg.pricePrefix && (
-                    <span className={`text-xs uppercase tracking-widest block ${isSpark ? "text-ink/75" : "text-muted"}`}>
+                    <span className={`text-xs uppercase tracking-widest block ${isSpark ? "text-white/90" : "text-muted"}`}>
                       {pkg.pricePrefix}
                     </span>
                   )}
-                  <div className="text-5xl font-heading font-bold tracking-[-0.04em] text-ink mb-3">{pkg.price}</div>
+                  <div className={`text-5xl font-heading font-bold tracking-[-0.04em] mb-3 ${isSpark ? "text-white" : "text-ink"}`}>{pkg.price}</div>
                   {pkg.slug in monthlyFrom && (
-                    <p className="text-sm text-ink-soft mb-3">
+                    <p className={`text-sm mb-3 ${isSpark ? "text-white/90" : "text-ink-soft"}`}>
                       or from ${websiteMonthlyRate(monthlyFrom[pkg.slug], 24)}/mo over 24 months, hosting and care included
                     </p>
                   )}
                   {isSpark && (
                     <>
-                      <p className="text-sm text-ink mb-3">
+                      <p className="text-sm text-white mb-3">
                         or <span className="font-bold">{SPARK_MONTHLY.name}</span>: $0 down, ${SPARK_MONTHLY.monthly}/mo for{" "}
                         {SPARK_MONTHLY.months} months, hosting and care included
                       </p>
                       <FoundingPriceTag price={SPARK_PRICE} className="self-start mb-3" />
                     </>
                   )}
-                  <div className={`mt-4 border-t flex-1 ${isSpark ? "border-ink/25" : "border-ink/10"}`}>
+                  <div className={`mt-4 border-t flex-1 ${isSpark ? "border-white/40" : "border-ink/10"}`}>
                     {pkg.features.map(({ label }) => (
                       <div
                         key={label}
-                        className={`flex items-start gap-3 py-3 border-b ${isSpark ? "border-ink/25" : "border-ink/10"}`}
+                        className={`flex items-start gap-3 py-3 border-b ${isSpark ? "border-white/40" : "border-ink/10"}`}
                       >
-                        <span className={`font-bold shrink-0 ${isSpark ? "text-ink" : "text-accent-ink"}`} aria-hidden="true">
+                        <span className={`font-bold shrink-0 ${isSpark ? "text-white" : "text-accent-ink"}`} aria-hidden="true">
                           &#10003;
                         </span>
-                        <span className={`text-sm ${isSpark ? "text-ink/85" : "text-ink-soft"}`}>{label}</span>
+                        <span className={`text-sm ${isSpark ? "text-white" : "text-ink-soft"}`}>{label}</span>
                       </div>
                     ))}
                   </div>
@@ -237,7 +237,7 @@ export default function WebsitePackagesPage() {
                     </Link>
                     <Link
                       href={`/packages/website/${pkg.slug}`}
-                      className={`btn btn-glass ${isSpark ? "hover:bg-ink hover:text-white" : ""}`}
+                      className={`btn btn-glass ${isSpark ? "text-white border-white hover:bg-ink hover:text-white" : ""}`}
                     >
                       Full details <span className="sr-only">on {pkg.name}</span> &rarr;
                     </Link>
@@ -248,7 +248,7 @@ export default function WebsitePackagesPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-track="Website package: example"
-                      className="mt-4 self-start text-sm font-semibold text-ink underline underline-offset-4 decoration-2 hover:text-molten-deep"
+                      className={`mt-4 self-start text-sm font-semibold underline underline-offset-4 decoration-2 ${pkg.slug === "spark" ? "text-white" : "text-ink hover:text-molten-deep"}`}
                     >
                       {pkg.exampleCTA} &#8599;
                     </a>
@@ -256,6 +256,70 @@ export default function WebsitePackagesPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* =============================================
+          WORDPRESS
+          ============================================= */}
+      <section className="pb-20 lg:pb-28">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+          <p className="eyebrow mb-4">WordPress</p>
+          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">
+            Prefer WordPress? We build it the careful way.
+          </h2>
+          <p className="text-body text-sm leading-relaxed max-w-2xl mb-12">
+            Custom-coded sites are our default, but WordPress is the right tool when you want to
+            edit pages yourself, run a blog, or sell with WooCommerce. Every WordPress build uses
+            a lightweight theme and a short list of vetted plugins, and comes with a required care
+            plan from $99/mo. Already have a WordPress site that&apos;s slow, hacked, or broken?{" "}
+            <Link
+              href="/services/wordpress-rescue"
+              className="font-semibold text-ink underline underline-offset-4 hover:text-molten-deep"
+            >
+              Rescue and migration starts at $500
+            </Link>
+            .
+          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            {wordpressPackages.map((pkg) => (
+              <div key={pkg.slug} className="glass-card rounded-card p-8 flex flex-col">
+                <span className="text-xs uppercase tracking-[0.3em] text-muted">
+                  Tier {pkg.tier}
+                </span>
+                <h3 className="mt-4 font-heading font-bold text-2xl text-ink">{pkg.name}</h3>
+                <p className="mt-1 mb-6 text-sm text-muted">{pkg.headline}</p>
+                <span className="text-xs uppercase tracking-widest text-muted block">
+                  {pkg.pricePrefix}
+                </span>
+                <div className="text-4xl font-heading font-bold tracking-[-0.04em] text-ink mb-5">
+                  {pkg.price}
+                </div>
+                <ul className="mt-auto mb-8 flex flex-col gap-2.5 border-t border-ink/10 pt-5">
+                  {pkg.features.slice(0, 4).map(({ label }) => (
+                    <li key={label} className="flex gap-2.5 text-sm text-ink-soft">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-molten"
+                      />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href={`/packages/website/${pkg.slug}`}
+                    className="btn btn-glass"
+                  >
+                    Full details <span className="sr-only">on {pkg.name}</span> &rarr;
+                  </Link>
+                  <Link href={PROPOSAL_HREF} className="btn btn-primary">
+                    Request a proposal
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
