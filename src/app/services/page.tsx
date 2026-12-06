@@ -28,7 +28,7 @@ const siteUrl = "https://www.foundryframe.com";
 export const metadata: Metadata = {
   title: "Web Design & Creative Services",
   description:
-    "Explore Foundry Frame's creative services: web design & development, branding, social media, graphic design, advertising, and digital strategy.",
+    "Explore Foundry Frame's creative services: web design & development, branding, social media, graphic design, advertising, digital strategy, and WordPress rescue.",
   alternates: {
     canonical: "/services",
   },
@@ -127,6 +127,28 @@ const fallbackServices = [
   },
 ] as const;
 
+type ServiceCard = {
+  number: string;
+  id: string;
+  title: string;
+  href: string;
+  tagline: string;
+  description: string;
+  highlights: readonly string[];
+  featured: boolean;
+};
+
+const wordpressRescue = {
+  id: "wordpress-rescue",
+  title: "WordPress Rescue & Migration",
+  href: "/services/wordpress-rescue",
+  tagline: "Repairs from $500.",
+  description:
+    "Slow, hacked, outdated, or abandoned WordPress site? We fix it, secure it, and keep it healthy, or move it to a faster custom build when WordPress isn't the right fit.",
+  highlights: ["Repairs & Updates", "Security Cleanup", "Speed Fixes", "Migration"],
+  featured: false,
+} as const;
+
 const supportedServiceDetailSlugs = new Set([
   "web-design",
   "branding",
@@ -134,6 +156,7 @@ const supportedServiceDetailSlugs = new Set([
   "graphic-design",
   "advertising",
   "strategy",
+  "wordpress-rescue",
 ]);
 
 /* ============================================================
@@ -159,7 +182,7 @@ const process = [
 export default async function ServicesPage() {
   const cmsServices = await getPublishedServices();
 
-  const services =
+  const services: ServiceCard[] =
     cmsServices.length > 0
       ? cmsServices.map((service, index) => ({
           number: String(index + 1).padStart(2, "0"),
@@ -183,6 +206,11 @@ export default async function ServicesPage() {
           number: String(index + 1).padStart(2, "0"),
           ...service,
         }));
+
+  /* Not in the CMS: always listed last, unless the CMS ever adds it. */
+  if (!services.some((service) => service.href === wordpressRescue.href)) {
+    services.push({ number: String(services.length + 1).padStart(2, "0"), ...wordpressRescue });
+  }
 
   const servicesStructuredData = {
     "@context": "https://schema.org",
@@ -228,7 +256,7 @@ export default async function ServicesPage() {
         }
         intro={
           <p>
-            Six disciplines, one team. Web design and development is our
+            Seven services, one team. Web design and development is our
             flagship — everything else is built to support it.
           </p>
         }
@@ -243,7 +271,7 @@ export default async function ServicesPage() {
           </>
         }
         photo="sunlitStudio"
-        photoLabel="Six disciplines"
+        photoLabel="Seven services"
       />
 
       {/* =============================================

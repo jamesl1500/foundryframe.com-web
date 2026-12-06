@@ -91,6 +91,7 @@ export function photoForService(slug: string, name = ""): PhotoKey {
   if (key.includes("graphic")) return "paperArt";
   if (key.includes("advert") || key.includes("ads")) return "posters";
   if (key.includes("strateg")) return "strategyDesk";
+  if (key.includes("wordpress")) return "codeDesk";
   return "designDesk";
 }
 
