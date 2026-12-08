@@ -34,11 +34,12 @@ const footerColumns = [
     title: "More Services",
     links: [
       { label: "Launch Bundles", href: "/packages/launch" },
+      { label: "Shopify Stores", href: "/packages/shopify" },
       { label: "Hosting & Maintenance", href: "/packages/maintenance" },
       { label: "WordPress Repair & Migration", href: "/services/wordpress-rescue" },
       { label: "Marketing Packages", href: "/packages/marketing" },
       { label: "Print Shop", href: "/packages/print-shop" },
-      { label: "Branding & Design", href: "/services" },
+      { label: "Branding & Design", href: "/services/branding" },
       { label: "Free Website Audit", href: "/audit" },
     ],
   },

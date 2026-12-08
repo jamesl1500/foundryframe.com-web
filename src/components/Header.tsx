@@ -111,7 +111,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
       >
         <ul className="grid w-[34rem] grid-cols-2 gap-px overflow-hidden rounded-card border border-ink bg-line shadow-[6px_6px_0_var(--color-ink)]">
           {SERVICE_MENU.map((item) => (
-            <li key={item.href} className="bg-paper">
+            <li key={item.href} className="bg-paper last:odd:col-span-2">
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}

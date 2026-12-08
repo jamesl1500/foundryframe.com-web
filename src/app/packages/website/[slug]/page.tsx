@@ -10,6 +10,7 @@
  */
 
 import type { Metadata } from "next";
+import { seoTitle } from "@/lib/seo/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GoogleReviews from "@/components/GoogleReviews";
@@ -71,7 +72,7 @@ export async function generateMetadata({
      folder. This object replaces the root openGraph rather than merging with
      it, so siteName and locale are repeated here. */
   return {
-    title: pkg.metaTitle,
+    title: seoTitle(pkg.metaTitle),
     description: pkg.metaDescription,
     alternates: { canonical: url },
     openGraph: {
