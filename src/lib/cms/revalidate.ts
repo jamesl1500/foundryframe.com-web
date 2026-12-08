@@ -19,6 +19,8 @@ import type { CmsEntity } from "@/lib/cms/types";
 /* Literal paths, or [pattern, "page"] for every page of a dynamic route. */
 const PAGES_BY_ENTITY: Record<CmsEntity, Array<string | [string, "page"]>> = {
   case_studies: [
+    /* The homepage shows "Selected work" and case-study testimonials. */
+    "/",
     "/case-studies",
     ["/case-studies/[slug]", "page"],
     /* Location and industry pages show a "Recent work" strip. */
