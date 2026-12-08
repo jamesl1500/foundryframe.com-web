@@ -19,14 +19,14 @@ import { PROPOSAL_CTA_LABEL, PROPOSAL_HREF, WEBSITE_PAYMENT_TEXT } from "@/lib/s
 export const metadata: Metadata = {
   title: "Web Design & Pricing FAQ",
   description:
-    "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of a busy owner's time a Foundry Frame build takes.",
+    "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of your time a Foundry Frame build takes.",
   alternates: {
     canonical: "/faq",
   },
   openGraph: {
     title: "FAQ | Foundry Frame",
     description:
-      "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of a busy owner's time a Foundry Frame build takes.",
+      "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of your time a Foundry Frame build takes.",
     url: "/faq",
     type: "website",
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FAQ | Foundry Frame",
     description:
-      "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of a busy owner's time a Foundry Frame build takes.",
+      "Answers on website pricing, monthly plans, buying a website online in about 10 minutes, timelines, and how little of your time a Foundry Frame build takes.",
     images: ["/twitter-image"],
   },
 };

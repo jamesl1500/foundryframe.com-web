@@ -40,7 +40,7 @@ import {
 const formatUsd = (value: number) => `$${value.toLocaleString("en-US")}`;
 
 const pageTitle = "Founding Client Program for Ohio Businesses";
-const pageDescription = `Foundry Frame is taking its first ${FOUNDING_SPOTS_OPEN} clients this quarter: The Spark website for ${formatUsd(FOUNDING_SPARK_PRICE)} or ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle, built by the founder, with a design-approval guarantee.`;
+const pageDescription = `Foundry Frame is taking its first ${FOUNDING_SPOTS_OPEN} clients this quarter: The Spark for ${formatUsd(FOUNDING_SPARK_PRICE)} or ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle, with a design-approval guarantee.`;
 
 export const metadata: Metadata = {
   title: pageTitle,
