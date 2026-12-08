@@ -19,6 +19,9 @@ import {
   SPARK_PRICE,
   sparkSplitText,
 } from "@/lib/site-facts";
+import { getLaunchBundle } from "@/lib/packages/launch";
+import { findPrintKit } from "@/lib/packages/print-shop";
+import { SHOPIFY_MIGRATION, SHOPIFY_TIERS } from "@/lib/packages/shopify";
 
 export { AD_PAGE_PREFIX } from "@/lib/ad-pages";
 
@@ -36,6 +39,12 @@ export type Funnel = {
   includes: readonly string[];
   /** Optional time-limited offer shown under the price options. */
   offer?: string;
+  /** Price options for this page. Defaults to AD_PLANS (website packages). */
+  plans?: readonly AdPlan[];
+  /** Line under "We work with any budget". Defaults to a new website. */
+  budgetBody?: string;
+  /** Package builder button text, where online checkout doesn't apply (Shopify is proposal-only). */
+  builderLabel?: string;
   steps: ReadonlyArray<{ title: string; body: string }>;
   faqs: ReadonlyArray<{ question: string; answer: string }>;
   form: {
@@ -144,6 +153,93 @@ function cityFunnel(input: CityFunnelInput): Funnel {
     },
   };
 }
+
+/* --- Offer ad pages: Shopify stores and full-brand launch bundles ---
+   Prices come from lib/packages (shopify.ts, launch.ts, print-shop.ts), so
+   these pages change when the packages do. */
+const shopifyTier = (id: (typeof SHOPIFY_TIERS)[number]["id"]) => SHOPIFY_TIERS.find((tier) => tier.id === id)!;
+const SHOPIFY_LAUNCH = shopifyTier("shopify-launch");
+const SHOPIFY_GROWTH = shopifyTier("shopify-growth");
+const SHOPIFY_CUSTOM = shopifyTier("shopify-custom");
+
+const bundle = (slug: string) => getLaunchBundle(slug)!;
+const IGNITE = bundle("ignite");
+const VELOCITY = bundle("velocity");
+const ASCEND = bundle("ascend");
+
+const SHOPIFY_PLANS: readonly AdPlan[] = [
+  {
+    name: SHOPIFY_LAUNCH.name,
+    amount: `From ${SHOPIFY_LAUNCH.priceLabel}`,
+    detail: `Your brand on a Shopify theme, up to 25 products loaded, payments, shipping and taxes set up. About ${SHOPIFY_LAUNCH.timeline}.`,
+  },
+  {
+    name: SHOPIFY_GROWTH.name,
+    amount: `From ${SHOPIFY_GROWTH.priceLabel}`,
+    detail: `Custom-designed sections, up to 100 products with filters, and welcome and abandoned-cart emails. About ${SHOPIFY_GROWTH.timeline}.`,
+  },
+  {
+    name: "Moving your store",
+    amount: `+${SHOPIFY_MIGRATION.priceLabel}`,
+    detail:
+      "Up to 250 products, your customers and order history moved from Etsy, WooCommerce, Wix or Squarespace, with redirects.",
+  },
+];
+
+/** Ignite, Velocity and Ascend, with what makes each one different. */
+const bundlePlan = (b: typeof IGNITE, detail: string): AdPlan => ({
+  name: b.name,
+  amount: `From ${b.price}`,
+  detail,
+});
+
+const BRAND_PLANS: readonly AdPlan[] = [
+  bundlePlan(
+    IGNITE,
+    `Logo suite, colors, fonts and icons, a 5-page website or Shopify store, hosting, and ${findPrintKit("starter").name} cards, envelopes and brochures.`,
+  ),
+  bundlePlan(
+    VELOCITY,
+    `A full identity and brand voice, a 10-page site with a CMS or Shopify Growth store, social templates, SEO plan, and ${findPrintKit("pro").name}.`,
+  ),
+  bundlePlan(
+    ASCEND,
+    `A complete brand system with packaging or labels, a 20-page site or Shopify store, an ad campaign, 3 months of social, and ${findPrintKit("complete").name}.`,
+  ),
+];
+
+const PRODUCT_BRAND_PLANS: readonly AdPlan[] = [
+  {
+    name: SHOPIFY_LAUNCH.name,
+    amount: `From ${SHOPIFY_LAUNCH.priceLabel}`,
+    detail: "Already have a logo? A Shopify store styled to your brand, with up to 25 products loaded and ready to sell.",
+  },
+  bundlePlan(
+    IGNITE,
+    "Brand from scratch plus a Shopify Launch store: logo suite, colors, icons, social covers, and business cards, envelopes and brochures.",
+  ),
+  bundlePlan(
+    VELOCITY,
+    "A full identity and brand voice, a Shopify Growth store with up to 100 products, social templates, and a bigger print kit.",
+  ),
+];
+
+const BUNDLE_COST_ANSWER = `Ignite starts at ${IGNITE.price}, Velocity at ${VELOCITY.price} and Ascend at ${ASCEND.price}. Each one includes the brand, the website or Shopify store, hosting, a print kit and launch support, so there's nothing extra to buy to open your doors. You get a firm price in a written proposal before any work starts, and we work with any budget.`;
+
+const SHOPIFY_COST_ANSWER = `${SHOPIFY_LAUNCH.name} starts at ${SHOPIFY_LAUNCH.priceLabel}, ${SHOPIFY_GROWTH.name} at ${SHOPIFY_GROWTH.priceLabel}, and a fully custom theme at ${SHOPIFY_CUSTOM.priceLabel}. Moving an existing store is ${SHOPIFY_MIGRATION.priceLabel} for up to 250 products. Shopify's own monthly plan is separate and paid to Shopify. You get a firm price in writing before any work starts.`;
+
+const SHOPIFY_FEE_ANSWER =
+  "Yes. The store runs on your own Shopify account, so you pay Shopify's monthly plan and card fees directly, and you own the store outright from launch day.";
+
+const BRAND_STEPS: Funnel["steps"] = [
+  { title: "Tell us about the business", body: "Your name, what you sell, and a link if you have one. It takes about a minute." },
+  { title: "Get a proposal", body: "James emails you a written proposal with the bundle, scope, price and timeline. No call needed." },
+  { title: "Launch as one brand", body: "Logo first, then the website or store, social profiles and print, all launched together." },
+];
+
+/* --- Industry ad pages ---
+   Same website packages as the city pages, written for one kind of business.
+   Not tied to a city, so they work for any targeting radius. */
 
 export const funnels: readonly Funnel[] = [
   {
@@ -327,6 +423,302 @@ export const funnels: readonly Funnel[] = [
       heading: "Get your WordPress plan",
       body: "No call needed to start. Send your link and James will email you a recommendation and a firm price.",
       linkLabel: "Your current website or social page *",
+      linkPlaceholder: "yourbusiness.com or facebook.com/yourbusiness",
+      submitLabel: "Send me a plan",
+    },
+  },
+  {
+    slug: "shopify",
+    title: "Shopify Store Design & Setup for Small Brands",
+    description: `Foundry Frame designs and sets up Shopify stores: ${SHOPIFY_LAUNCH.name} from ${SHOPIFY_LAUNCH.priceLabel}, ${SHOPIFY_GROWTH.name} from ${SHOPIFY_GROWTH.priceLabel}, and store moves from Etsy, Wix or WooCommerce.`,
+    eyebrow: "For makers, product brands and shops ready to sell online",
+    headline: "A Shopify store that looks like your brand and is ready to sell.",
+    subhead:
+      "We design, set up and launch your Shopify store: products loaded, payments, shipping and taxes working, and a look that's yours, not the default theme. Already selling on Etsy, Wix or WooCommerce? We move it over.",
+    problems: [
+      {
+        title: "Stuck on someone else's marketplace",
+        body: "Etsy and Amazon take a cut of every sale, put competitors next to your listings, and own the customer relationship. Your own store keeps all three.",
+      },
+      {
+        title: "The store setup never ends",
+        body: "Themes, apps, shipping rules, taxes, policies and payments. It's weeks of evenings, and a missed setting shows up as a lost order.",
+      },
+      {
+        title: "It looks like every other store",
+        body: "A default theme with stock photos doesn't give shoppers a reason to trust a brand they just found. Design is what turns a visit into a first order.",
+      },
+    ],
+    includes: [
+      "Your Shopify theme styled to your brand, with your products and collections loaded",
+      "Payments, shipping, taxes, policies and your domain set up and tested",
+      "Reviews and email sign-up installed, plus Google Analytics and the Meta pixel",
+      `Moves from Etsy, WooCommerce, Wix or Squarespace (${SHOPIFY_MIGRATION.priceLabel} for up to 250 products)`,
+      "A training call and recorded walkthrough so you can run it yourself",
+    ],
+    plans: SHOPIFY_PLANS,
+    builderLabel: "Pick your store package online",
+    budgetBody: "Tell us what you can spend, and we'll work with you to get your store open at a price that fits.",
+    steps: [
+      { title: "Send your link", body: "Your Etsy shop, current store, Instagram or website. It takes about 30 seconds." },
+      { title: "Get a plan", body: "James looks at what you sell and emails you a short plan and a firm price. No call needed." },
+      { title: "Open the store", body: `We build it, load your products, test real orders, and launch, usually in ${SHOPIFY_LAUNCH.timeline}.` },
+    ],
+    faqs: [
+      { question: "How much does it cost?", answer: SHOPIFY_COST_ANSWER },
+      { question: "Do I pay Shopify separately?", answer: SHOPIFY_FEE_ANSWER },
+      {
+        question: "Can I keep selling on Etsy or Amazon?",
+        answer: "Yes. Plenty of brands keep a marketplace shop for discovery and send repeat customers to their own store, where there's no marketplace cut.",
+      },
+      {
+        question: "Who looks after the store after launch?",
+        answer: "You can run it yourself after the walkthrough. If you'd rather not, any Maintenance Plan (Steady from $99/mo) covers app and theme updates, product uploads and fixes. Shopify hosts the store, so there's no hosting fee from us.",
+      },
+      {
+        question: "I don't have a logo or brand yet. Can you do that too?",
+        answer: `Yes. The Ignite bundle (from ${IGNITE.price}) builds your logo and brand from scratch and includes a ${SHOPIFY_LAUNCH.name} store, business cards and more.`,
+      },
+    ],
+    form: {
+      heading: "Get your Shopify store plan",
+      body: "No call needed to start. Send your link and James will email you a plan and a firm price.",
+      linkLabel: "Your shop, website or Instagram *",
+      linkPlaceholder: "etsy.com/shop/yourbrand or instagram.com/yourbrand",
+      submitLabel: "Send me a plan",
+    },
+  },
+  {
+    slug: "brand-launch",
+    title: "Brand + Website Launch Bundles for New Businesses",
+    description: `Logo, colors, website or Shopify store, hosting and printed business cards in one bundle from ${IGNITE.price}. Built from scratch by Foundry Frame's founder.`,
+    eyebrow: "For new businesses starting from scratch",
+    headline: "Your whole brand, built from scratch and launched together.",
+    subhead:
+      "Logo, colors and fonts, a website or Shopify store, hosting, social profiles, and business cards in hand. One person designs all of it, so everything a customer sees on day one looks like the same business.",
+    problems: [
+      {
+        title: "Five vendors and six months",
+        body: "A logo from one place, a website from another, cards from a print shop, and nobody making it match. It's slow, and it looks pieced together.",
+      },
+      {
+        title: "A DIY logo you'll replace in a year",
+        body: "A quick logo works until it has to go on a sign, a shirt or a box. Redoing your brand later means reprinting and rebuilding everything.",
+      },
+      {
+        title: "Not sure what you need first",
+        body: "Website, social, print, domain, email. A bundle covers what a new business needs to open its doors, in the right order, at one price.",
+      },
+    ],
+    includes: [
+      "A logo suite: 3 concept directions, refined into a full set of files",
+      "Your color palette, brand fonts, custom icons and a one-page brand sheet",
+      "A custom website or Shopify store, with your domain and hosting set up",
+      "Business cards, envelopes and brochures designed and printed",
+      "Social profiles set up with custom cover photos",
+      "Designed by James, the founder, start to finish",
+    ],
+    offer: FOUNDING_OFFER,
+    plans: BRAND_PLANS,
+    budgetBody: "Tell us what you can spend, and we'll shape a bundle that gets your business launched within it.",
+    steps: BRAND_STEPS,
+    faqs: [
+      { question: "How much does it cost?", answer: BUNDLE_COST_ANSWER },
+      {
+        question: "How long does it take?",
+        answer: `Ignite takes about ${IGNITE.timeline}, Velocity ${VELOCITY.timeline} and Ascend ${ASCEND.timeline}. Your logo comes first, so you can start using it while the website is built.`,
+      },
+      {
+        question: "Do I own the logo and files?",
+        answer: "Yes. After final payment, the logo, brand files, website code, design files and print-ready files are all yours.",
+      },
+      {
+        question: "Can I get a Shopify store instead of a website?",
+        answer: "Yes. Every bundle can be built as a Shopify store instead, with the same brand, print kit and launch support. Shopify's own monthly plan is paid to Shopify.",
+      },
+      {
+        question: "I already have a logo. Do I still need a bundle?",
+        answer: "Probably not. If your logo works, a website on its own (The Spark, from $1,500) or a Shopify store is the better fit. Send your link and James will tell you.",
+      },
+    ],
+    form: {
+      heading: "Get your brand launch proposal",
+      body: "No call needed to start. Tell us about the business and James will email you a written proposal and a firm price.",
+      linkLabel: "A link if you have one, or what you'll sell *",
+      linkPlaceholder: "instagram.com/yourbusiness or \"dog grooming\"",
+      submitLabel: "Send me a proposal",
+    },
+  },
+  {
+    slug: "product-brand",
+    title: "Launch Your Product Brand: Logo, Labels and Shopify Store",
+    description: `Brand-new product brands: logo, brand kit, a Shopify store and printed pieces in one bundle from ${IGNITE.price}, or a Shopify store alone from ${SHOPIFY_LAUNCH.priceLabel}.`,
+    eyebrow: "For new ecommerce shops and product brands",
+    headline: "Launch your product with a brand people trust and a store that sells.",
+    subhead:
+      "Candles, coffee, apparel, skincare, baked goods: shoppers buy from brands that look finished. We design your logo and brand, build your Shopify store, and print the cards and inserts that go in every box.",
+    problems: [
+      {
+        title: "Great product, homemade look",
+        body: "Shoppers judge a new brand in seconds. A mismatched logo, store and label make a good product look like a gamble.",
+      },
+      {
+        title: "Launch day keeps slipping",
+        body: "Logo, product photos, store setup, shipping rules, packaging. Doing it all yourself while making the product pushes launch back month after month.",
+      },
+      {
+        title: "Paying for ads to a store that doesn't convert",
+        body: "Ads only pay off when the store makes it easy to trust you, pick a product and check out on a phone.",
+      },
+    ],
+    includes: [
+      "A logo suite and brand kit for your product brand",
+      "A Shopify store with your products, payments and shipping set up",
+      "Product label or packaging design on the larger bundles",
+      "Business cards, thank-you inserts and brochures printed in your brand",
+      "Reviews, email sign-up, Google Analytics and the Meta pixel installed",
+      "Designed by James, the founder, start to finish",
+    ],
+    offer: FOUNDING_OFFER,
+    plans: PRODUCT_BRAND_PLANS,
+    builderLabel: "Build your package online",
+    budgetBody: "Tell us what you can spend, and we'll work with you to get your brand and store launched within it.",
+    steps: BRAND_STEPS,
+    faqs: [
+      {
+        question: "How much does it cost?",
+        answer: `A ${SHOPIFY_LAUNCH.name} store on its own starts at ${SHOPIFY_LAUNCH.priceLabel}. With your brand built from scratch, Ignite starts at ${IGNITE.price} and Velocity at ${VELOCITY.price}. Ascend (from ${ASCEND.price}) adds packaging or label design for up to 3 products and a paid ad campaign. You get a firm price in writing before any work starts.`,
+      },
+      { question: "Do I pay Shopify separately?", answer: SHOPIFY_FEE_ANSWER },
+      {
+        question: "Can you design my packaging and labels?",
+        answer: "Yes. Ascend includes packaging or product label design for up to 3 products. On the other bundles we can quote it as an add-on.",
+      },
+      {
+        question: "I already sell on Etsy. Can you move my listings?",
+        answer: `Yes. Moving up to 250 products, your customers and order history to Shopify is ${SHOPIFY_MIGRATION.priceLabel}, with redirects so links keep working.`,
+      },
+    ],
+    form: {
+      heading: "Get your brand and store plan",
+      body: "No call needed to start. Tell us what you sell and James will email you a plan and a firm price.",
+      linkLabel: "Your shop, Instagram, or what you'll sell *",
+      linkPlaceholder: "instagram.com/yourbrand or etsy.com/shop/yourbrand",
+      submitLabel: "Send me a plan",
+    },
+  },
+  {
+    slug: "restaurants",
+    title: "Restaurant Website Design: Menus, Hours and Online Orders",
+    description: `Fast restaurant websites from ${formatUsd(SPARK_PRICE)}: menus and hours you update from your phone, ordering and reservations linked in. Designed by Foundry Frame's founder.`,
+    eyebrow: "For restaurants, cafés, bars and food trucks",
+    headline: "Hungry people check your website first. Make it why they come in.",
+    subhead:
+      "We build fast, simple restaurant websites with your current menu, hours and photos up front, ordering and reservations one tap away, and a menu you can change from your phone.",
+    problems: [
+      {
+        title: "A menu PDF nobody can read",
+        body: "Pinch-and-zoom PDFs and old menu photos send people back to the search results. A readable menu on a phone is what gets you picked.",
+      },
+      {
+        title: "Ordering apps take a cut",
+        body: "Third-party apps rank above you for your own name and charge commission on orders that could have come to you directly.",
+      },
+      {
+        title: "Hours that don't match Google",
+        body: "When your site, Google and your posts disagree about whether you're open, people pick the place that's clear.",
+      },
+    ],
+    includes: [
+      "Up to 5 custom-designed pages, built for phones first",
+      "A real menu page that reads well on a phone, not a PDF",
+      "Links to your ordering, reservations or gift cards (Toast, Square, OpenTable, Resy)",
+      "Local search setup so nearby diners find you on Google and Maps",
+      "Designed and coded by James, the founder, start to finish",
+    ],
+    offer: FOUNDING_OFFER,
+    steps: [
+      { title: "Send your link", body: "Your current website, Instagram or Facebook page. It takes about 30 seconds." },
+      { title: "Get a plan", body: "James looks at what you have now and emails you a short plan and a firm price." },
+      { title: "Launch", body: "If it's a fit, we design, build and launch your site, usually in about 6 weeks." },
+    ],
+    faqs: [
+      { question: "How much does it cost?", answer: COST_ANSWER },
+      {
+        question: "Can I update the menu myself?",
+        answer: "On The Blueprint, yes: it includes a CMS, so changing the menu, hours or specials takes a few minutes from your phone. On The Spark, send us the change and we make it for you.",
+      },
+      {
+        question: "Do you set up online ordering?",
+        answer: "We connect the ordering, reservation and gift card tools you already use, like Toast, Square, OpenTable or Resy, so customers order from you and not a third-party app.",
+      },
+      {
+        question: "Opening a new restaurant?",
+        answer: `Our Ignite bundle (from ${IGNITE.price}) designs your logo and brand from scratch, builds the website and prints business cards and more, so you open with one look everywhere.`,
+      },
+    ],
+    form: {
+      heading: "Get your restaurant website plan",
+      body: "No call needed to start. Send your link and James will email you a plan and a price.",
+      linkLabel: "Your current website or social page *",
+      linkPlaceholder: "instagram.com/yourrestaurant",
+      submitLabel: "Send me a plan",
+    },
+  },
+  {
+    slug: "trades",
+    title: "Websites for Contractors and Home Service Businesses",
+    description: `Contractor websites from ${formatUsd(SPARK_PRICE)}: services, service areas, job photos, reviews and a quote form on every screen. Designed by Foundry Frame's founder.`,
+    eyebrow: "For contractors, landscapers, cleaners and home services",
+    headline: "More quote requests from people who've never heard of you.",
+    subhead:
+      "Referrals only reach people who already know you. We build trades websites with your services, the towns you cover, photos of real jobs, reviews, and a call or quote button on every screen.",
+    problems: [
+      {
+        title: "Lead sites sell your leads to everyone",
+        body: "Angi, Thumbtack and HomeAdvisor charge per lead and send the same homeowner to three of your competitors. Your own site doesn't.",
+      },
+      {
+        title: "No way to ask for a quote",
+        body: "If a homeowner can't see what you do and request a quote in a minute, they move on to the next result.",
+      },
+      {
+        title: "Your best work is hidden",
+        body: "Photos of finished jobs sell better than any description, and most trades sites hide them or don't have them at all.",
+      },
+    ],
+    includes: [
+      "Up to 5 custom-designed pages, built for phones first",
+      "Your services and the towns you cover, spelled out for Google",
+      "A gallery of finished jobs and your reviews shown up front",
+      "Quote form and click-to-call on every screen",
+      "Designed and coded by James, the founder, start to finish",
+    ],
+    offer: FOUNDING_OFFER,
+    steps: [
+      { title: "Send your link", body: "Your current website, Facebook page or Google listing. It takes about 30 seconds." },
+      { title: "Get a plan", body: "James looks at what you have now and emails you a short plan and a firm price." },
+      { title: "Launch", body: "If it's a fit, we design, build and launch your site, usually in about 6 weeks." },
+    ],
+    faqs: [
+      { question: "How much does it cost?", answer: COST_ANSWER },
+      {
+        question: "I don't have good photos of my work. Is that a problem?",
+        answer: "No. Phone photos are fine and we'll help you pick the best ones. If you're in Northeast Ohio, we can come out and photograph a few jobs.",
+      },
+      {
+        question: "Can I update the site myself?",
+        answer: EDIT_ANSWER,
+      },
+      {
+        question: "Need a logo and truck-ready brand too?",
+        answer: `Our Ignite bundle (from ${IGNITE.price}) designs your logo and brand from scratch, builds the website and prints business cards, envelopes and brochures.`,
+      },
+    ],
+    form: {
+      heading: "Get your contractor website plan",
+      body: "No call needed to start. Send your link and James will email you a plan and a price.",
+      linkLabel: "Your current website, Facebook or Google listing *",
       linkPlaceholder: "yourbusiness.com or facebook.com/yourbusiness",
       submitLabel: "Send me a plan",
     },
