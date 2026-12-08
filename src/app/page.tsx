@@ -14,11 +14,13 @@
  *   2. "Building for" ticker: who we build for, in a looping band
  *   3. Selected work: case studies from the CMS (demo sites until then)
  *   4. Capabilities: four columns of services (lib/home-content.ts)
- *   5. Manifesto: one oversized statement about the studio
+ *      then a band of giant words that slides with the scroll
+ *   5. Manifesto: one oversized statement whose words light up on scroll
+ *      then a full-bleed, looping strip of large photos
  *   6. The Spark showcase: price, includes, page preview, timeline
  *   7. Website packages as an editorial price list
  *   8. How we work: the four-step, no-meetings process
- *   9. Kind words: reviews and testimonials
+ *   9. Kind words: Google reviews
  *  10. A contact form to start a project
  *
  * Section copy that changes with the offer (services, ticker, menu) lives
@@ -37,13 +39,17 @@ import HowWeWork from "@/components/HowWeWork";
 import SparkShowcase from "@/components/SparkShowcase";
 import Photo from "@/components/media/Photo";
 import FadeIn from "@/components/motion/FadeIn";
+import ImageStrip from "@/components/ImageStrip";
+import WorkCard from "@/components/WorkCard";
 import Marquee from "@/components/motion/Marquee";
+import ScrollShift from "@/components/motion/ScrollShift";
+import WordReveal from "@/components/motion/WordReveal";
 import PointerParallax from "@/components/motion/PointerParallax";
 import SpinBadge from "@/components/motion/SpinBadge";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 import { BOOKING_URL } from "@/lib/analytics";
-import { getHomepageTestimonials, getPublishedCaseStudies } from "@/lib/cms/public-data";
-import { CAPABILITIES, HERO_PRIMARY_CTA, TICKER_ITEMS } from "@/lib/home-content";
+import { getPublishedCaseStudies } from "@/lib/cms/public-data";
+import { CAPABILITIES, HERO_PRIMARY_CTA, IMAGE_STRIP, SHIFT_WORDS, TICKER_ITEMS } from "@/lib/home-content";
 import { getWebsitePackage, websitePackages } from "@/lib/packages/website";
 import {
   BUILDER_HREF,
@@ -54,10 +60,9 @@ import {
   OPTIONAL_CALL_LABEL,
   OPTIONAL_CALL_MINUTES,
   SPARK_PRICE,
-  isInHouseProduct,
 } from "@/lib/site-facts";
 
-/* Case studies and testimonials come from the CMS. Admin saves refresh the
+/* Case studies come from the CMS. Admin saves refresh the
    page right away (lib/cms/revalidate.ts); this is the fallback. */
 export const revalidate = 60;
 
@@ -113,11 +118,8 @@ const Star = ({ className = "" }: { className?: string }) => (
    ============================================================ */
 export default async function Home() {
   const spark = getWebsitePackage("spark")!;
-  const [studies, testimonials] = await Promise.all([
-    getPublishedCaseStudies(4),
-    getHomepageTestimonials(3),
-  ]);
-  /* Google reviews first (word for word from the profile), then CMS quotes. */
+  const studies = await getPublishedCaseStudies(4);
+  /* Google reviews only, word for word from the profile. */
   const kindWords = [
     ...GOOGLE_REVIEWS.map((r) => ({
       id: `google:${r.author}`,
@@ -126,7 +128,6 @@ export default async function Home() {
       title: "Google review",
       rating: r.rating as number,
     })),
-    ...testimonials.map((t) => ({ ...t, rating: 0 })),
   ].slice(0, 3);
 
   return (
@@ -149,7 +150,7 @@ export default async function Home() {
             </span>
           </div>
 
-          <h1 className="mt-10 lg:mt-14 font-heading font-bold text-ink text-[3.1rem] leading-[0.95] sm:text-7xl lg:text-[7.4rem] lg:leading-[0.9] tracking-[-0.05em]">
+          <h1 className="mt-10 lg:mt-14 font-heading font-bold text-ink text-[3.1rem] leading-[0.95] sm:text-7xl lg:text-[7.6rem] xl:text-[8.4rem] lg:leading-[0.88] tracking-[-0.05em]">
             <span className="block text-base sm:text-lg font-semibold tracking-normal text-muted mb-6 leading-snug">
               Foundry Frame<span className="sr-only">{": "}</span>
               {/* The slash is drawn by CSS so it stays out of the heading's text */}
@@ -326,45 +327,7 @@ export default async function Home() {
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-14">
               {studies.map((study, i) => (
                 <StaggerItem key={study.id} className={i % 2 === 1 ? "md:mt-24" : ""}>
-                  <Link href={`/case-studies/${study.slug}`} className="group block">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-card border-[1.5px] border-ink bg-sand">
-                      {study.cover_image_url ? (
-                        <Image
-                          src={study.cover_image_url}
-                          alt=""
-                          fill
-                          sizes="(min-width: 768px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                        />
-                      ) : (
-                        <span className="absolute inset-0 flex items-center justify-center font-heading text-4xl font-bold text-ink/20">
-                          {study.title}
-                        </span>
-                      )}
-                      {isInHouseProduct(study) && (
-                        <span className="absolute left-4 top-4 rounded-full border border-ink bg-paper px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
-                          In-house product
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-5 flex items-start justify-between gap-6">
-                      <div>
-                        <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-ink group-hover:text-molten-deep transition-colors">
-                          {study.title}
-                        </h3>
-                        {Array.isArray(study.services) && study.services.length > 0 && (
-                          <p className="mt-1.5 text-sm text-muted">
-                            {study.services.slice(0, 4).join(" · ")}
-                          </p>
-                        )}
-                      </div>
-                      {study.industry && (
-                        <span className="shrink-0 mt-1.5 rounded-full border border-ink/25 px-3 py-1 text-xs font-semibold text-ink-soft">
-                          {study.industry}
-                        </span>
-                      )}
-                    </div>
-                  </Link>
+                  <WorkCard study={study} />
                 </StaggerItem>
               ))}
             </StaggerContainer>
@@ -440,18 +403,40 @@ export default async function Home() {
       </section>
 
       {/* =============================================
+          SCROLL-LINKED WORD BAND
+          ============================================= */}
+      <div aria-hidden="true" className="select-none border-t border-ink py-8 lg:py-12">
+        <ScrollShift distance={30}>
+          {[...SHIFT_WORDS, ...SHIFT_WORDS].map((word, i) => (
+            <span
+              key={i}
+              className={`flex items-center font-heading font-bold text-[18vw] sm:text-[11rem] leading-none tracking-[-0.05em] ${
+                i % 2 ? "text-outline-ink" : "text-ink"
+              }`}
+            >
+              {word}
+              <Star className="mx-[0.15em] text-molten text-[0.5em]" />
+            </span>
+          ))}
+        </ScrollShift>
+      </div>
+
+      {/* =============================================
           MANIFESTO
           ============================================= */}
       <section aria-label="About the studio" className="border-y border-ink bg-paper py-20 lg:py-32">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <FadeIn className="lg:col-span-8">
-            <p className="font-heading font-bold text-ink text-4xl sm:text-5xl lg:text-[4.2rem] leading-[1.02] tracking-[-0.04em]">
-              We&apos;re a small studio that builds{" "}
-              <em className="serif-accent text-molten-deep">brands from scratch</em>{" "}
-              &mdash; the logo, the colors, the website, the print &mdash; so
-              owners can get back to{" "}
-              <em className="serif-accent text-molten-deep">running the business.</em>
-            </p>
+          <div className="lg:col-span-8">
+            <span className="eyebrow">The studio</span>
+            <WordReveal
+              className="mt-8 font-heading font-bold text-ink text-4xl sm:text-5xl lg:text-[4.4rem] leading-[1.02] tracking-[-0.04em]"
+              segments={[
+                "We're a small studio that builds ",
+                { em: "brands from scratch" },
+                " \u2014 the logo, the colors, the website or Shopify store, the print \u2014 so owners can get back to ",
+                { em: "running the business." },
+              ]}
+            />
             <Link
               href="/about"
               data-track="Home manifesto: about"
@@ -459,7 +444,7 @@ export default async function Home() {
             >
               Meet the studio &rarr;
             </Link>
-          </FadeIn>
+          </div>
           <FadeIn delay={0.1} className="lg:col-span-4">
             <figure className="relative mx-auto max-w-sm -rotate-2">
               <div className="relative aspect-[4/5] overflow-hidden rounded-card border-[1.5px] border-ink bg-sand shadow-[8px_8px_0_var(--color-molten)]">
@@ -477,6 +462,13 @@ export default async function Home() {
             </figure>
           </FadeIn>
         </div>
+      </section>
+
+      {/* =============================================
+          PHOTO STRIP — full-bleed, looping
+          ============================================= */}
+      <section aria-label="Brand, web and print work" className="py-16 lg:py-24 overflow-hidden">
+        <ImageStrip items={IMAGE_STRIP} />
       </section>
 
       {/* =============================================

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import AuditCallout from "@/components/AuditCallout";
-import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import WorkCard from "@/components/WorkCard";
 import JsonLd from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbList, webPage } from "@/lib/seo/schema";
 import { getPublishedCaseStudies } from "@/lib/cms/public-data";
@@ -10,7 +10,6 @@ import {
   FOUNDING_DISCOUNT_PERCENT,
   FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
-  isInHouseProduct,
   OPTIONAL_CALL_LABEL,
   PROPOSAL_CTA_LABEL,
   PROPOSAL_HREF,
@@ -111,58 +110,11 @@ export default async function CaseStudiesPage() {
               No published case studies yet.
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-14 lg:gap-y-20">
               {studies.map((study, index) => (
-                <Link
-                  key={study.id}
-                  href={`/case-studies/${study.slug}`}
-                  className="glass-card rounded-card group flex flex-col overflow-hidden"
-                >
-                  {study.cover_image_url ? (
-                    <div className="relative aspect-[16/9] overflow-hidden border-b border-ink/10">
-                      <Image
-                        src={study.cover_image_url}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      />
-                    </div>
-                  ) : null}
-                  <div className="p-8 lg:p-10">
-                    <div className="flex items-center justify-between gap-4 mb-5">
-                      <p className="text-xs uppercase tracking-[0.3em] text-muted">
-                        {String(index + 1).padStart(2, "0")}
-                      </p>
-                      {isInHouseProduct(study) ? (
-                        <span className="sticker">In-house product</span>
-                      ) : null}
-                    </div>
-                    <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink leading-tight mb-3">
-                      {study.title}
-                    </h2>
-                    <p className="text-xs uppercase tracking-widest text-muted mb-6">
-                      {study.client_name}
-                      {study.industry ? ` · ${study.industry}` : ""}
-                    </p>
-                    <p className="text-sm text-body leading-relaxed mb-6">
-                      {study.summary || "Case study summary coming soon."}
-                    </p>
-                    {Array.isArray(study.services) &&
-                    study.services.length > 0 ? (
-                      <div className="flex flex-wrap gap-2">
-                        {study.services.slice(0, 4).map((service) => (
-                          <span
-                            key={service}
-                            className="text-xs uppercase tracking-widest border border-ink/10 text-muted px-2 py-1 rounded-full"
-                          >
-                            {service}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-                </Link>
+                <div key={study.id} className={index % 2 === 1 ? "md:mt-24" : ""}>
+                  <WorkCard study={study} index={index} headingLevel="h2" summary />
+                </div>
               ))}
             </div>
           )}

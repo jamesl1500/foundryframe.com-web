@@ -130,6 +130,16 @@ function ServicesMenu({ pathname }: { pathname: string }) {
               </Link>
             </li>
           ))}
+          <li className="col-span-2 bg-ink">
+            <Link
+              href="/services"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between px-5 py-3 text-sm font-semibold text-white hover:text-molten"
+            >
+              See every service
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </li>
         </ul>
       </div>
     </div>
@@ -300,7 +310,7 @@ export default function Header() {
 
               <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-muted">Services</p>
               <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
-                {SERVICE_MENU.map((item) => (
+                {[...SERVICE_MENU, { label: "All Services", href: "/services", note: "" }].map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}

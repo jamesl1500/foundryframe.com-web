@@ -153,6 +153,7 @@ export default function ContactPage() {
         }
         photo="coffeeCounter"
         photoLabel="Reply within 24h"
+        hidePhoto
       />
 
       {/* =============================================
