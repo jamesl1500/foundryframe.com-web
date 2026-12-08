@@ -16,7 +16,7 @@ import { breadcrumbList } from "@/lib/seo/schema";
 import PackageBuilder from "@/components/PackageBuilder";
 import { BUILDER_STEPS } from "@/lib/site-facts";
 
-const pageTitle = "Build Your Website Package & Check Out Online";
+const pageTitle = "Build Your Website Package & Buy Online";
 const pageDescription =
   "Build your website package, send your details in one form, and check out online, paying in full or monthly. Or get an instant quote sheet. No meetings.";
 

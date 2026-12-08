@@ -34,6 +34,14 @@ function safeExternalUrl(raw: string | null | undefined): string | null {
   }
 }
 
+/* "Scriverly: EdTech Website Case Study" reads better in results than
+   "Scriverly | Case Study"; falls back to the short form when there's no industry. */
+function caseStudyTitle(study: PublishedCaseStudy) {
+  const industry = study.industry?.trim();
+  const long = industry ? `${study.title}: ${industry} Case Study` : "";
+  return long && long.length <= 44 ? long : `${study.title} | Case Study`;
+}
+
 /* Meta description: the CMS summary, topped up with the industry and
    services when the summary alone is too short to describe the page. */
 function describeStudy(study: PublishedCaseStudy) {
@@ -66,7 +74,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: seoTitle(`${study.title} | Case Study`),
+    title: seoTitle(caseStudyTitle(study)),
     description: describeStudy(study),
     alternates: {
       canonical: `/case-studies/${study.slug}`,
@@ -108,6 +116,15 @@ export default async function CaseStudyDetailPage({
 
   const inHouse = isInHouseProduct(study);
   const metricItems = Array.isArray(study.metrics) ? study.metrics : [];
+  /* Only the story sections the CMS entry filled in: an empty one used to
+     show "Not specified.", which reads as unfinished to visitors and Google. */
+  const storySections = (
+    [
+      ["Challenge", study.challenge],
+      ["Solution", study.solution],
+      ["Results", study.results],
+    ] as const
+  ).filter(([, text]) => Boolean(text?.trim()));
   const galleryImages = Array.isArray(study.gallery_urls)
     ? study.gallery_urls.filter(
         (entry): entry is string =>
@@ -216,26 +233,25 @@ export default async function CaseStudyDetailPage({
             galleryUrls={galleryImages}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-            {(
-              [
-                ["Challenge", study.challenge],
-                ["Solution", study.solution],
-                ["Results", study.results],
-              ] as const
-            ).map(([label, text]) => (
+          {storySections.length > 0 ? (
+          <div
+            className={`grid grid-cols-1 gap-4 mb-10 ${
+              storySections.length === 3 ? "md:grid-cols-3" : storySections.length === 2 ? "md:grid-cols-2" : ""
+            }`}
+          >
+            {storySections.map(([label, text]) => (
               <div key={label} className="glass rounded-card p-6">
                 <p className="text-xs uppercase tracking-widest text-muted mb-2">
                   {label}
                 </p>
                 <FormattedText
                   text={text}
-                  fallback="Not specified."
                   className="text-sm text-ink-soft leading-relaxed"
                 />
               </div>
             ))}
           </div>
+          ) : null}
 
           {metricItems.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

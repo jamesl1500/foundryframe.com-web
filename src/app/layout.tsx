@@ -133,7 +133,7 @@ export const metadata: Metadata = {
     template: "%s | Foundry Frame",
   },
   description:
-    "Foundry Frame is an Ohio web design agency in Lorain building custom websites for busy small business owners. Buy online in about 10 minutes, pay in full or monthly, no meetings.",
+    "Ohio web design agency in Lorain building custom websites for small business owners. Buy online in about 10 minutes, pay in full or monthly. No meetings.",
   keywords: [
     "Ohio web design agency",
     "Lorain web design",

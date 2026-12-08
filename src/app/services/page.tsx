@@ -28,7 +28,7 @@ const siteUrl = "https://www.foundryframe.com";
 export const metadata: Metadata = {
   title: "Web Design & Creative Services",
   description:
-    "Explore Foundry Frame's creative services: web design & development, branding, social media, graphic design, advertising, digital strategy, and WordPress rescue.",
+    "Foundry Frame's services: web design & development, Shopify stores, branding, social media, graphic design, advertising, strategy, and WordPress rescue.",
   alternates: {
     canonical: "/services",
   },

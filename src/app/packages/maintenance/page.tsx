@@ -17,14 +17,14 @@ import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
 const siteUrl = "https://www.foundryframe.com";
 
 export const metadata: Metadata = {
-  title: "Website Hosting & Maintenance Plans from $99/mo",
+  title: "Website Maintenance & Hosting from $99/mo",
   description:
     "Website maintenance from $99/mo: WordPress plugin, theme & core updates, Next.js updates, security, backups, and uptime monitoring for Ohio businesses.",
   alternates: {
     canonical: "/packages/maintenance",
   },
   openGraph: {
-    title: "Website Hosting & Maintenance Plans from $99/mo",
+    title: "Website Maintenance & Hosting from $99/mo",
     description:
       "Hosting (Vercel for Next.js, AWS for WordPress), updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
     url: "/packages/maintenance",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Hosting & Maintenance Plans from $99/mo",
+    title: "Website Maintenance & Hosting from $99/mo",
     description:
       "Hosting (Vercel for Next.js, AWS for WordPress), updates, security, backups, and content changes handled every month. Steady, Active, and Elite plans from $99/mo.",
     images: ["/twitter-image"],
