@@ -13,18 +13,19 @@
  * @copyright 2026 Foundry Frame. All rights reserved.
  */
 
+import type { PhotoKey } from "@/lib/media/unsplash";
 import { BUILDER_HREF } from "@/lib/site-facts";
 
 /* --- Header "Services" menu --- */
 export const SERVICE_MENU: ReadonlyArray<{ label: string; href: string; note: string }> = [
   { label: "Website Packages", href: "/packages/website", note: "Custom, hand-coded sites" },
-  { label: "Launch Bundles", href: "/packages/launch", note: "Brand, website and print together" },
+  { label: "Shopify Stores", href: "/packages/shopify", note: "Online stores that sell" },
+  { label: "Brand Launch Bundles", href: "/packages/launch", note: "Logo, site, hosting and print" },
   { label: "Branding & Design", href: "/services/branding", note: "Logos, color, identity" },
-  { label: "Print Shop", href: "/packages/print-shop", note: "Cards, brochures, envelopes" },
+  { label: "Print Shop", href: "/packages/print-shop", note: "Cards, brochures, signs" },
   { label: "Hosting & Care", href: "/packages/maintenance", note: "Hosting, updates, support" },
   { label: "Marketing", href: "/packages/marketing", note: "SEO, social, ads" },
   { label: "WordPress Rescue", href: "/services/wordpress-rescue", note: "Fix, speed up, migrate" },
-  { label: "All Services", href: "/services", note: "Everything we do" },
 ];
 
 /* --- "Building for" ticker under the hero ---
@@ -38,6 +39,7 @@ export const TICKER_ITEMS: readonly string[] = [
   "Fitness studios",
   "Consultants",
   "Makers & retail",
+  "Shopify brands",
   "Nonprofits",
   "Lorain",
   "Elyria",
@@ -63,8 +65,8 @@ export const CAPABILITIES: readonly Capability[] = [
       "Custom website design",
       "Hand-coded development",
       "Booking & contact forms",
+      "Shopify stores",
       "On-page SEO",
-      "Analytics setup",
       "WordPress rescue",
     ],
     href: "/packages/website",
@@ -72,21 +74,21 @@ export const CAPABILITIES: readonly Capability[] = [
   },
   {
     title: "Brand",
-    blurb: "A look people remember.",
+    blurb: "A brand built from scratch.",
     items: [
-      "Logo design",
+      "Logo suite",
       "Color & type systems",
       "Brand icons",
       "Social cover photos",
       "Brand guidelines",
     ],
     href: "/packages/launch",
-    cta: "Launch bundles",
+    cta: "Brand launch bundles",
   },
   {
     title: "Print",
     blurb: "The brand, in people's hands.",
-    items: ["Business cards", "Tri-fold brochures", "Custom envelopes", "Postcards"],
+    items: ["Business cards", "Tri-fold brochures", "Custom envelopes", "Letterhead & postcards", "Stickers, signs & banners"],
     href: "/packages/print-shop",
     cta: "Print Shop",
   },
@@ -101,3 +103,24 @@ export const CAPABILITIES: readonly Capability[] = [
 
 /* --- Homepage hero CTAs --- */
 export const HERO_PRIMARY_CTA = { label: "Start a project", href: BUILDER_HREF } as const;
+
+/* --- Full-bleed photo strip on the homepage ---
+   Stock photos for now (lib/media/unsplash.ts); swap in client work and
+   print shots as they come in. */
+export const IMAGE_STRIP: ReadonlyArray<{
+  photo: PhotoKey;
+  shape: "portrait" | "landscape" | "square";
+  label?: string;
+}> = [
+  { photo: "coffeeBrand", shape: "portrait", label: "Brand" },
+  { photo: "designDesk", shape: "landscape", label: "Web" },
+  { photo: "pantone", shape: "square", label: "Color" },
+  { photo: "posters", shape: "landscape", label: "Print" },
+  { photo: "lettering", shape: "portrait", label: "Logo" },
+  { photo: "laptopPhone", shape: "landscape", label: "Shopify" },
+  { photo: "swatches", shape: "square", label: "Identity" },
+  { photo: "paperArt", shape: "portrait", label: "Print" },
+];
+
+/* --- Scroll-linked word band between sections --- */
+export const SHIFT_WORDS: readonly string[] = ["Logos", "Websites", "Shopify", "Print", "Hosting", "Growth"];
