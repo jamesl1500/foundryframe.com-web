@@ -24,7 +24,7 @@ const siteUrl = "https://www.foundryframe.com";
 export const metadata: Metadata = {
   title: "Brand Launch Bundles: Logo, Website & Print",
   description:
-    "Brand launch bundles from $2,500: a brand built from scratch (logo, colors, icons, cover photos), a website or Shopify store, hosting, printed business cards and brochures, and maintenance.",
+    "Brand launch bundles from $2,500: a new logo and brand, a website or Shopify store, hosting, printed business cards and brochures, and maintenance.",
   alternates: {
     canonical: "/packages/launch",
   },

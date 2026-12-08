@@ -18,6 +18,7 @@ import { BUILDER_HREF } from "@/lib/site-facts";
 /* --- Header "Services" menu --- */
 export const SERVICE_MENU: ReadonlyArray<{ label: string; href: string; note: string }> = [
   { label: "Website Packages", href: "/packages/website", note: "Custom, hand-coded sites" },
+  { label: "Shopify Stores", href: "/packages/shopify", note: "Online stores, built and launched" },
   { label: "Launch Bundles", href: "/packages/launch", note: "Brand, website and print together" },
   { label: "Branding & Design", href: "/services/branding", note: "Logos, color, identity" },
   { label: "Print Shop", href: "/packages/print-shop", note: "Cards, brochures, envelopes" },

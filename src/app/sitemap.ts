@@ -16,12 +16,12 @@ export const revalidate = 60;
    stops trusting <lastmod> on sites that report "now" for every URL on every
    deploy, so bump this by hand after editing lib/seo/locations.ts,
    lib/seo/industries.ts, lib/seo/industry-areas.ts, or lib/packages/*. */
-const LANDING_CONTENT_UPDATED = new Date("2026-12-05");
+const LANDING_CONTENT_UPDATED = new Date("2026-12-08");
 
 /* Same idea for the hand-built pages (home, services, packages, blog posts,
    etc.): bump after a meaningful content or design change. Case studies use
    their real updated_at from the CMS. */
-const SITE_CONTENT_UPDATED = new Date("2026-12-05");
+const SITE_CONTENT_UPDATED = new Date("2026-12-08");
 
 const staticRoutes = [
   "",
