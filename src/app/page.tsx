@@ -20,7 +20,7 @@
  *   6. The Spark showcase: price, includes, page preview, timeline
  *   7. Website packages as an editorial price list
  *   8. How we work: the four-step, no-meetings process
- *   9. Kind words: reviews and testimonials
+ *   9. Kind words: Google reviews
  *  10. A contact form to start a project
  *
  * Section copy that changes with the offer (services, ticker, menu) lives
@@ -48,7 +48,7 @@ import PointerParallax from "@/components/motion/PointerParallax";
 import SpinBadge from "@/components/motion/SpinBadge";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 import { BOOKING_URL } from "@/lib/analytics";
-import { getHomepageTestimonials, getPublishedCaseStudies } from "@/lib/cms/public-data";
+import { getPublishedCaseStudies } from "@/lib/cms/public-data";
 import { CAPABILITIES, HERO_PRIMARY_CTA, IMAGE_STRIP, SHIFT_WORDS, TICKER_ITEMS } from "@/lib/home-content";
 import { getWebsitePackage, websitePackages } from "@/lib/packages/website";
 import {
@@ -62,7 +62,7 @@ import {
   SPARK_PRICE,
 } from "@/lib/site-facts";
 
-/* Case studies and testimonials come from the CMS. Admin saves refresh the
+/* Case studies come from the CMS. Admin saves refresh the
    page right away (lib/cms/revalidate.ts); this is the fallback. */
 export const revalidate = 60;
 
@@ -118,11 +118,8 @@ const Star = ({ className = "" }: { className?: string }) => (
    ============================================================ */
 export default async function Home() {
   const spark = getWebsitePackage("spark")!;
-  const [studies, testimonials] = await Promise.all([
-    getPublishedCaseStudies(4),
-    getHomepageTestimonials(3),
-  ]);
-  /* Google reviews first (word for word from the profile), then CMS quotes. */
+  const studies = await getPublishedCaseStudies(4);
+  /* Google reviews only, word for word from the profile. */
   const kindWords = [
     ...GOOGLE_REVIEWS.map((r) => ({
       id: `google:${r.author}`,
