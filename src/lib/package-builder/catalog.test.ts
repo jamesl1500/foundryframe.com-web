@@ -218,6 +218,30 @@ describe("formatting", () => {
   });
 });
 
+describe("Shopify stores", () => {
+  it("keeps Shopify prices in step with the Shopify page", async () => {
+    const { SHOPIFY_TIERS } = await import("@/lib/packages/shopify");
+    for (const tier of SHOPIFY_TIERS) {
+      const foundation = FOUNDATIONS.find((option) => option.id === tier.id);
+      expect(foundation?.group, tier.id).toBe("shopify");
+      expect(foundation?.price, tier.id).toBe(tier.price);
+    }
+  });
+
+  it("offers migration only with a Shopify store or a launch bundle", () => {
+    expect(addonUnavailableReason("shopify_migration", { foundationId: "shopify-launch", marketingId: null })).toBeNull();
+    expect(addonUnavailableReason("shopify_migration", { foundationId: "ignite", marketingId: null })).toBeNull();
+    expect(addonUnavailableReason("shopify_migration", { foundationId: "spark", marketingId: null })).toBe("Needs a Shopify store");
+    expect(addonUnavailableReason("ecommerce", { foundationId: "shopify-growth", marketingId: null })).toBe(
+      "Included with Shopify Growth"
+    );
+  });
+
+  it("notes that Shopify's plan is paid to Shopify", () => {
+    expect(priceQuote(select({ foundationId: "shopify-launch" })).notes.join(" ")).toMatch(/paid directly to Shopify/);
+  });
+});
+
 describe("WordPress packages", () => {
   it("keeps the WordPress tier prices in step with the package pages", async () => {
     const { wordpressPackages } = await import("@/lib/packages/website");

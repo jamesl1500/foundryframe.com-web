@@ -1,13 +1,15 @@
 /**
  * Launch Bundles - Foundry Frame
  * ================================
- * The four launch bundles (Ignite, Velocity, Ascend, Apex): a website
- * package plus branding, growth work, and months of maintenance in one
- * engagement. Feeds the /packages/launch overview and each bundle's
- * /packages/launch/[slug] details page.
+ * The four launch bundles (Ignite, Velocity, Ascend, Apex): a brand built
+ * from scratch (logo suite, colors, icons, cover photos, templates), a
+ * website or Shopify store, hosting, printed pieces, and months of
+ * maintenance in one engagement. Feeds the /packages/launch overview and
+ * each bundle's /packages/launch/[slug] details page.
  *
- * Every bundle includes Print Shop at no extra cost (it's a paid add-on
- * everywhere else). Names, prices, and timelines also appear in the chat
+ * Every bundle includes a print kit at no extra cost (Print Starter, Pro,
+ * or Complete; see lib/packages/print-shop.ts), and every bundle can be
+ * built as a Shopify store instead of a website (lib/packages/shopify.ts). Names, prices, and timelines also appear in the chat
  * knowledge, the package builder catalog, the Founding Client page, and
  * funnels; update those together.
  *
@@ -15,7 +17,7 @@
  * @copyright 2026 Foundry Frame. All rights reserved.
  */
 
-import { PRINT_SHOP, PRINT_SHOP_INCLUDED_TEXT, PRINT_SHOP_LARGER_RUNS } from "@/lib/packages/print-shop";
+import { PRINT_SHOP, findPrintKit, printKitText, type PrintKitId } from "@/lib/packages/print-shop";
 
 type Item = {
   /** Shown as a bullet on the /packages/launch overview card. */
@@ -66,13 +68,24 @@ export type LaunchBundle = {
   faqs: Faq[];
 };
 
-/** Every launch bundle includes Print Shop; on its own it's a paid add-on. */
-const printShopIncluded: Item = {
-  label: `Print Shop included: ${PRINT_SHOP_INCLUDED_TEXT}, designed and printed`,
-  title: "Print Shop, included",
-  detail: `We design and print ${PRINT_SHOP_INCLUDED_TEXT}, plus postcards and A6 envelopes, to match your new brand, at no additional cost. ${PRINT_SHOP_LARGER_RUNS}`,
-  group: "Brand",
-  href: PRINT_SHOP.href,
+/** Every launch bundle includes a print kit; on its own each kit is a paid add-on. */
+function printKitIncluded(id: PrintKitId, extra = ""): Item {
+  const kit = findPrintKit(id);
+  const contents = printKitText(kit);
+  return {
+    label: `${kit.name} kit: ${contents}, designed and printed`,
+    title: `${kit.name} kit, included`,
+    detail: `We design and print ${contents} in your new brand, proof every piece with you, and ship them to your door, at no additional cost.${extra} You keep the print-ready files for reorders.`,
+    group: "Brand",
+    href: PRINT_SHOP.href,
+  };
+}
+
+/** Every launch bundle can be built as a Shopify store instead of a website. */
+const shopifyChoice = {
+  title: "Website or Shopify store",
+  description:
+    "Selling products? Every bundle can be built as a Shopify store instead of a website, with the same brand, print kit, and launch support. Shopify's own monthly plan is paid to Shopify.",
 };
 
 const ownership = {
@@ -96,19 +109,19 @@ export const launchBundles: LaunchBundle[] = [
     pricePrefix: "Starting at",
     price: "$2,500",
     priceValue: 2500,
-    tagline: "From zero to online in one move.",
+    tagline: "Start a brand from scratch, in one move.",
     description:
-      "Starting a business is hard enough. Getting your digital presence right shouldn't be a months-long ordeal. Ignite packages everything a new business needs to launch online with confidence — a custom website, a professional logo, and a social media presence — all delivered in one seamless engagement.",
+      "Starting a business is hard enough. Building a brand shouldn't take five vendors and six months. Ignite creates your brand from nothing: a logo suite, colors, fonts, icons, and social cover photos, then a custom website or Shopify store, hosting, and business cards, envelopes, and brochures in hand, all delivered in one engagement.",
     badge: null,
     cta: "Light the fuse — get started",
     websiteSlug: "spark",
-    headline: "A custom website, logo, and social setup for new businesses",
-    linkLabel: "Website + logo bundle from $2,500",
-    metaTitle: "Ignite: Website + Logo Bundle from $2,500",
+    headline: "A brand from scratch, a website or Shopify store, and print for new businesses",
+    linkLabel: "Brand + website bundle from $2,500",
+    metaTitle: "Ignite: Brand + Website Bundle from $2,500",
     metaDescription:
-      "Ignite pairs a custom 5-page website with logo design, social profile setup, domain and hosting setup, and a month of maintenance, from $2,500.",
+      "Ignite builds a brand from scratch: logo suite, colors, icons, social covers, a 5-page website or Shopify store, hosting, and business cards. From $2,500.",
     intro:
-      "We design your logo first, then build your website and social profiles around it, so everything a customer sees on day one looks like it came from the same business.",
+      "We design your logo and brand basics first, then build your website, social profiles, and print pieces around them, so everything a customer sees on day one looks like it came from the same business.",
     bestFor: [
       "New businesses launching",
       "Side hustles going official",
@@ -117,26 +130,34 @@ export const launchBundles: LaunchBundle[] = [
     ],
     items: [
       {
-        label: "The Spark — 5-page custom website",
-        title: "The Spark website",
+        label: "The Spark 5-page custom website, or a Shopify Launch store",
+        title: "The Spark website (or a Shopify store)",
         detail:
-          "Up to 5 custom-designed pages, built mobile-first with a contact form, Google Maps, on-page SEO, and Google Analytics. Hand-coded, not a template.",
+          "Up to 5 custom-designed pages, built mobile-first with a contact form, Google Maps, on-page SEO, and Google Analytics. Selling products? We build a Shopify Launch store instead, with up to 25 products loaded.",
         group: "Website",
         href: "/packages/website/spark",
       },
       {
-        label: "Logo design (3 concept directions, 2 revision rounds, all file formats)",
-        title: "Logo design",
+        label: "Logo suite (3 concept directions, 2 revision rounds): primary, secondary, icon mark, and favicon",
+        title: "Logo suite",
         detail:
-          "Three distinct logo directions to choose from, two rounds of refinement on the one you pick, and final files in every format you'll need for print, web, and social.",
+          "Three distinct logo directions to choose from, two rounds of refinement on the one you pick, and a full suite: primary and secondary logos, an icon mark, a favicon, and one-color versions, in every file format you'll need.",
+        group: "Brand",
+        href: "/services/branding",
+      },
+      {
+        label: "Brand starter kit: color palette, 2 brand fonts, 6 custom icons, and a one-page brand sheet",
+        title: "Brand starter kit",
+        detail:
+          "Your color palette (with hex, RGB, and CMYK values), two brand fonts, six custom icons for your services, a tagline, an email signature, and a one-page brand sheet that keeps it all consistent.",
         group: "Brand",
       },
-      printShopIncluded,
+      printKitIncluded("starter"),
       {
-        label: "Social media profile setup and optimization on up to 3 platforms",
-        title: "Social profile setup",
+        label: "Social profiles set up with custom cover photos on up to 3 platforms",
+        title: "Social profiles + cover photos",
         detail:
-          "Up to 3 platforms set up or cleaned up with your new logo, cover images, bio, contact details, and a link back to your website, so every profile matches.",
+          "Up to 3 platforms set up or cleaned up with your new logo, custom-designed cover photos, bio, contact details, and a link back to your website, so every profile matches.",
         group: "Growth",
       },
       {
@@ -156,8 +177,9 @@ export const launchBundles: LaunchBundle[] = [
       },
     ],
     glance: [
-      { label: "Website", value: "The Spark" },
-      { label: "Brand", value: "Logo design" },
+      { label: "Brand", value: "Logo suite + starter kit" },
+      { label: "Website", value: "The Spark or Shopify" },
+      { label: "Print", value: "Print Starter" },
       { label: "Maintenance", value: "1 month" },
     ],
     timeline: "6–8 weeks",
@@ -170,12 +192,12 @@ export const launchBundles: LaunchBundle[] = [
       {
         step: "Brand kickoff",
         description:
-          "A short questionnaire about your business, your style, and logos you like. We use it to design three distinct logo directions.",
+          "A short questionnaire about your business, your style, and brands you like. We use it to design three distinct logo directions.",
       },
       {
         step: "Logo refinement",
         description:
-          "You pick a direction and we refine it over two rounds, then deliver your final logo files.",
+          "You pick a direction and we refine it over two rounds, then build out your logo suite, colors, fonts, icons, and brand sheet.",
       },
       {
         step: "Website design & build",
@@ -183,9 +205,9 @@ export const launchBundles: LaunchBundle[] = [
           "We design and hand-code your 5-page Spark website around your new logo, with your contact form, map, SEO, and analytics set up.",
       },
       {
-        step: "Profiles, domain & launch",
+        step: "Print, profiles & launch",
         description:
-          "We set up your social profiles, connect your domain and hosting, and take the site live.",
+          "Your print pieces are proofed and printed, your social profiles get their cover photos, and we connect your domain and hosting and take the site live.",
       },
       {
         step: "Your first month of care",
@@ -203,10 +225,11 @@ export const launchBundles: LaunchBundle[] = [
     ],
     goodToKnow: [
       {
-        title: "Logo first, then the website",
+        title: "Brand first, then everything else",
         description:
-          "The website is designed around your finished logo, so the brand and the site match from day one instead of being stitched together later.",
+          "The website, social profiles, and print pieces are all designed from your finished brand, so they match from day one instead of being stitched together later.",
       },
+      shopifyChoice,
       oneTeam,
       ownership,
       {
@@ -222,7 +245,11 @@ export const launchBundles: LaunchBundle[] = [
     faqs: [
       {
         q: "What's the difference between Ignite and The Spark?",
-        a: "The Spark is the 5-page website on its own, from $1,500. Ignite builds on The Spark and adds logo design, social profile setup, domain and hosting setup, a month of maintenance, and Print Shop at no extra cost, so a new business can launch everything at once.",
+        a: "The Spark is the 5-page website on its own, from $1,500. Ignite builds a whole brand around it: a logo suite, colors, fonts, icons, social cover photos, domain and hosting setup, a month of maintenance, and the Print Starter kit, so a new business can launch everything at once.",
+      },
+      {
+        q: "Can Ignite be a Shopify store instead of a website?",
+        a: "Yes. If you sell products, we build a Shopify Launch store with up to 25 products instead of The Spark, with the same brand kit and print pieces. Shopify's monthly plan is paid directly to Shopify.",
       },
       {
         q: "I already have a logo. Do I need Ignite?",
@@ -253,15 +280,15 @@ export const launchBundles: LaunchBundle[] = [
     priceValue: 3500,
     tagline: "Everything a real business needs to compete online.",
     description:
-      "Velocity is the complete digital launchpad for businesses that are serious about their online presence from day one. In a single engagement, you get a conversion-optimized website, a full brand identity system, a clear roadmap for search visibility, and three months of Active Maintenance — all handled by one team, on one timeline.",
+      "Velocity is a complete brand launch for businesses that are serious from day one. In a single engagement, you get a full brand identity (logo suite, positioning, voice, icons, templates, and guidelines), a 10-page website or Shopify store, the Print Pro kit, a roadmap for search visibility, and three months of Active Maintenance — all handled by one team, on one timeline.",
     badge: "Recommended",
     cta: "Start with Velocity",
     websiteSlug: "blueprint",
-    headline: "A 10-page website, full brand identity, and SEO strategy",
-    linkLabel: "Website + brand identity bundle from $3,500",
-    metaTitle: "Velocity: Website + Brand Kit from $3,500",
+    headline: "A full brand identity, a 10-page website or Shopify store, print, and SEO strategy",
+    linkLabel: "Full brand identity + website bundle from $3,500",
+    metaTitle: "Velocity: Full Brand Identity + Website from $3,500",
     metaDescription:
-      "Velocity combines a 10-page website with CMS, a full brand identity kit, an SEO audit and 90-day plan, competitor analysis, and 3 months of maintenance.",
+      "Velocity builds a full brand identity, a 10-page website with CMS or a Shopify store, the Print Pro kit, an SEO audit and plan, and 3 months of maintenance.",
     intro:
       "We start with research, looking at your competitors and your search landscape, then build a brand and a website designed to win in that market, and give you a 90-day plan for what to publish next.",
     bestFor: [
@@ -272,22 +299,36 @@ export const launchBundles: LaunchBundle[] = [
     ],
     items: [
       {
-        label: "The Blueprint — 10-page custom website with CMS",
-        title: "The Blueprint website",
+        label: "The Blueprint 10-page custom website with CMS, or a Shopify Growth store",
+        title: "The Blueprint website (or a Shopify store)",
         detail:
-          "Up to 10 custom pages on your own design system, with a CMS so you can edit content, a blog, advanced SEO, and GA4 conversion tracking.",
+          "Up to 10 custom pages on your own design system, with a CMS so you can edit content, a blog, advanced SEO, and GA4 conversion tracking. Selling products? We build a Shopify Growth store instead, with up to 100 products and email flows.",
         group: "Website",
         href: "/packages/website/blueprint",
       },
       {
-        label: "Full brand identity kit (logo, color palette, typography system, brand guidelines PDF)",
-        title: "Full brand identity kit",
+        label: "Full brand identity: logo suite (4 concepts, 3 rounds), palette, typography, 12 custom icons, brand guidelines PDF",
+        title: "Full brand identity",
         detail:
-          "Your logo, color palette, and typography system, plus a brand guidelines PDF so your team and any future vendors use the brand consistently.",
+          "A logo suite chosen from four directions, your color palette and typography system, 12 custom icons, and a brand guidelines PDF so your team and any future vendors use the brand consistently.",
         group: "Brand",
         href: "/services/branding",
       },
-      printShopIncluded,
+      {
+        label: "Positioning, tagline, and brand voice",
+        title: "Positioning & brand voice",
+        detail:
+          "Who you serve, how you're different, a tagline, and a short guide to how your brand sounds, so your website, posts, and print all speak the same way.",
+        group: "Brand",
+      },
+      {
+        label: "Cover photos for 5 social platforms, 10 editable social post templates, and business document templates",
+        title: "Social covers & templates",
+        detail:
+          "Custom cover photos and profile images for up to 5 platforms, 10 editable social post templates, an email signature, branded letter and invoice templates, and one signage design (storefront sign, yard sign, banner, or vehicle decal).",
+        group: "Brand",
+      },
+      printKitIncluded("pro"),
       {
         label: "SEO audit + 90-day keyword strategy and content roadmap",
         title: "SEO audit + 90-day strategy",
@@ -319,8 +360,9 @@ export const launchBundles: LaunchBundle[] = [
       },
     ],
     glance: [
-      { label: "Website", value: "The Blueprint" },
-      { label: "Brand", value: "Full identity kit" },
+      { label: "Brand", value: "Full identity + voice" },
+      { label: "Website", value: "The Blueprint or Shopify" },
+      { label: "Print", value: "Print Pro" },
       { label: "Maintenance", value: "3 months" },
     ],
     timeline: "8–12 weeks",
@@ -370,6 +412,7 @@ export const launchBundles: LaunchBundle[] = [
         description:
           "The competitor analysis and SEO audit come before design, so your positioning, brand, and pages are shaped by what will actually win in your market.",
       },
+      shopifyChoice,
       oneTeam,
       ownership,
       {
@@ -389,7 +432,11 @@ export const launchBundles: LaunchBundle[] = [
       },
       {
         q: "What's the difference between Velocity and The Blueprint?",
-        a: "The Blueprint is the 10-page website on its own, from $2,500. Velocity adds a full brand identity kit, an SEO audit and 90-day strategy, competitor analysis, GA4 and Search Console setup, 3 months of Active maintenance, and Print Shop at no extra cost.",
+        a: "The Blueprint is the 10-page website on its own, from $2,500. Velocity adds a full brand identity with positioning, icons, templates, and guidelines, an SEO audit and 90-day strategy, competitor analysis, GA4 and Search Console setup, 3 months of Active maintenance, and the Print Pro kit at no extra cost.",
+      },
+      {
+        q: "Can Velocity be a Shopify store instead of a website?",
+        a: "Yes. We build a Shopify Growth store with up to 100 products, custom sections, and email flows instead of The Blueprint, with the same brand identity and print kit.",
       },
       {
         q: "How long does Velocity take?",
@@ -412,15 +459,15 @@ export const launchBundles: LaunchBundle[] = [
     priceValue: 4750,
     tagline: "Build the machine. Turn it on. Watch it grow.",
     description:
-      "Ascend is for growth-stage businesses that don't just want a great website — they want a full digital growth engine. Site, ads, social presence, and maintenance all aligned, all managed, and all pulling in the same direction while your competitors juggle three different vendors.",
+      "Ascend is for brands that want to launch big. A complete brand system (identity, packaging and labels, signage, a pitch deck, and photo direction), a 20-page website or Shopify store, the Print Complete kit, ads, social media, and maintenance, all aligned and all pulling in the same direction while your competitors juggle five different vendors.",
     badge: null,
     cta: "Build with Ascend",
     websiteSlug: "architect",
-    headline: "A growth website, brand, paid ads, and social media in one launch",
-    linkLabel: "Website, brand & ads bundle from $4,750",
-    metaTitle: "Ascend: Website, Brand & Ads from $4,750",
+    headline: "A complete brand system, a growth website or Shopify store, ads, and social media",
+    linkLabel: "Brand system, website & ads bundle from $4,750",
+    metaTitle: "Ascend: Brand System, Website & Ads from $4,750",
     metaDescription:
-      "Ascend launches a 20-page growth website with your brand, a paid ad funnel, 3 months of social media, monthly reporting, and 6 months of maintenance.",
+      "Ascend launches a complete brand system with packaging and print, a 20-page website or Shopify store, paid ads, 3 months of social, and 6 months of care.",
     intro:
       "Your website, landing page, ads, and social media launch together and report into one place, so you can see which channel brings in customers from the first month.",
     bestFor: [
@@ -431,22 +478,29 @@ export const launchBundles: LaunchBundle[] = [
     ],
     items: [
       {
-        label: "The Architect — 20-page growth website with e-commerce readiness",
-        title: "The Architect website",
+        label: "The Architect 20-page growth website, or a Shopify Growth store with custom sections",
+        title: "The Architect website (or a Shopify store)",
         detail:
-          "Up to 20 pages with a reusable section library, e-commerce, CRM and email integrations, and a 90+ Lighthouse performance target.",
+          "Up to 20 pages with a reusable section library, e-commerce, CRM and email integrations, and a 90+ Lighthouse performance target. Product brands can choose a Shopify Growth store with custom-designed sections instead.",
         group: "Website",
         href: "/packages/website/architect",
       },
       {
-        label: "Full brand identity and visual style guide",
-        title: "Brand identity & style guide",
+        label: "Complete brand system: logo suite (5 concepts), positioning and voice, 20 custom icons, style guide with photo direction",
+        title: "Complete brand system",
         detail:
-          "Logo, colors, typography, and a visual style guide covering imagery and layout, so your ads, social posts, and site all look like one brand.",
+          "A logo suite chosen from five directions, colors, typography, positioning and voice, 20 custom icons, and a visual style guide covering photography and layout, so your ads, social posts, packaging, and site all look like one brand.",
         group: "Brand",
         href: "/services/branding",
       },
-      printShopIncluded,
+      {
+        label: "Packaging or product label design (up to 3 products), 3 signage designs, and a pitch deck template",
+        title: "Packaging, signage & pitch deck",
+        detail:
+          "Packaging or label designs for up to 3 products, three signage designs (storefront, banner, yard sign, or vehicle), a branded pitch or presentation deck template, cover photos for 5 platforms, and 20 social post templates.",
+        group: "Brand",
+      },
+      printKitIncluded("complete"),
       {
         label: "Landing page + paid advertising funnel (Google Ads or Meta Ads)",
         title: "Landing page + ad funnel",
@@ -487,9 +541,10 @@ export const launchBundles: LaunchBundle[] = [
       },
     ],
     glance: [
-      { label: "Website", value: "The Architect" },
+      { label: "Brand", value: "Complete brand system" },
+      { label: "Website", value: "The Architect or Shopify" },
+      { label: "Print", value: "Print Complete" },
       { label: "Growth", value: "Ads + social" },
-      { label: "Maintenance", value: "6 months" },
     ],
     timeline: "10–14 weeks",
     process: [
@@ -538,6 +593,7 @@ export const launchBundles: LaunchBundle[] = [
         description:
           "The bundle covers setting up and managing your campaigns. The ad budget itself is paid directly to Google or Meta.",
       },
+      shopifyChoice,
       oneTeam,
       ownership,
       {
@@ -554,6 +610,10 @@ export const launchBundles: LaunchBundle[] = [
       {
         q: "Is the ad budget included?",
         a: "No. Ascend covers strategy, setup, creative, and the first month of optimization. Your ad spend is paid directly to Google or Meta, and we'll recommend a budget in your strategy brief.",
+      },
+      {
+        q: "Can Ascend be a Shopify store?",
+        a: "Yes. Product brands can choose a Shopify Growth store with custom-designed sections instead of The Architect, with packaging and label design, the Print Complete kit, and ads pointed straight at your products.",
       },
       {
         q: "Google Ads or Meta Ads?",
@@ -614,14 +674,14 @@ export const launchBundles: LaunchBundle[] = [
         group: "Website",
       },
       {
-        label: "Full brand strategy workshop and competitive positioning session",
+        label: "Full brand strategy workshop, competitive positioning, and a complete brand system",
         title: "Brand strategy workshop",
         detail:
           "Working sessions with your leadership on positioning, messaging, and how you stand apart from competitors, before any design begins.",
         group: "Brand",
         href: "/services/strategy",
       },
-      printShopIncluded,
+      printKitIncluded("complete", " Need more pieces or locations? Larger and multi-location runs are quoted in your proposal."),
       {
         label: "6 months of ongoing SEO (technical, content, and link building)",
         title: "6 months of SEO",
@@ -654,9 +714,10 @@ export const launchBundles: LaunchBundle[] = [
       },
     ],
     glance: [
+      { label: "Brand", value: "Strategy + full system" },
       { label: "Website", value: "The Monument" },
-      { label: "Growth", value: "SEO + ads" },
-      { label: "Maintenance", value: "12 months" },
+      { label: "Print", value: "Print Complete" },
+      { label: "Growth", value: "SEO + ads + 12 months care" },
     ],
     timeline: "12–16 weeks",
     process: [

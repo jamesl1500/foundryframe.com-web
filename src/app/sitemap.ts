@@ -45,6 +45,7 @@ const staticRoutes = [
   "/packages/maintenance",
   "/packages/marketing",
   "/packages/print-shop",
+  "/packages/shopify",
   "/blog",
   "/case-studies",
   "/faq",

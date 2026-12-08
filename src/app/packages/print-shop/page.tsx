@@ -18,7 +18,9 @@ import Photo from "@/components/media/Photo";
 import JsonLd from "@/components/seo/JsonLd";
 import { BOOKING_URL } from "@/lib/analytics";
 import {
+  PRINT_EXTRAS,
   PRINT_ITEMS,
+  PRINT_KITS,
   PRINT_SHOP,
   PRINT_SHOP_FAQS,
   PRINT_SHOP_INCLUDED,
@@ -78,6 +80,11 @@ const pairings = [
     href: "/packages/launch",
     note: "Ignite, Velocity, Ascend, Apex",
     included: true,
+  },
+  {
+    name: "Shopify Stores",
+    href: "/packages/shopify",
+    note: "Shopify Launch, Shopify Growth, Custom Theme",
   },
   {
     name: "Maintenance Plans",
@@ -284,11 +291,12 @@ export default function PrintShopPage() {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">What&apos;s Included</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6 max-w-4xl">
-            Four print pieces, designed and printed for {PRINT_SHOP.priceLabel}
+            Everything you hand to customers, designed and printed
           </h2>
           <p className="text-body text-lg leading-relaxed mb-14 max-w-2xl">
             Every piece is designed from your brand and your website, not dropped into a stock
-            template, so customers recognize you the moment they pick it up.
+            template, so customers recognize you the moment they pick it up. The {PRINT_SHOP.priceLabel}{" "}
+            add-on covers the first four; bigger kits add the rest.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {PRINT_ITEMS.map((item, i) => (
@@ -310,6 +318,51 @@ export default function PrintShopPage() {
               Every order includes {PRINT_SHOP_INCLUDED_TEXT}.
             </span>
             <span className="text-body">{PRINT_SHOP_LARGER_RUNS}</span>
+          </p>
+        </div>
+      </section>
+
+
+      {/* =============================================
+          PRINT KITS
+          ============================================= */}
+      <section className="py-16 lg:py-24">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+          <p className="eyebrow mb-4">Print Kits</p>
+          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6 max-w-4xl">
+            Three kits, from a first box of cards to a full brand launch
+          </h2>
+          <p className="text-body text-lg leading-relaxed mb-12 max-w-2xl">
+            Every{" "}
+            <Link href="/packages/launch" className="font-semibold text-ink underline underline-offset-4">
+              launch bundle
+            </Link>{" "}
+            includes a kit at no extra cost. Add any kit to another package, and we ship it straight to you.
+          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            {PRINT_KITS.map((kit) => (
+              <div key={kit.id} className="glass-card rounded-card p-8 flex flex-col">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-ink font-heading font-bold text-2xl">{kit.name}</h3>
+                  <p className="font-heading font-bold text-xl text-molten-deep whitespace-nowrap">+{kit.priceLabel}</p>
+                </div>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                  Included with {kit.includedIn.join(" and ")}
+                </p>
+                <ul className="mt-5 space-y-1.5">
+                  {kit.contents.map(({ quantity, item }) => (
+                    <li key={item} className="flex items-baseline gap-2 text-sm text-ink-soft">
+                      <span className="font-heading font-bold text-molten-deep">{quantity}</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 rounded-card border-[1.5px] border-ink bg-paper p-5 text-sm text-body">
+            <span className="font-heading font-bold text-ink">Need something else? </span>
+            We also design and print {PRINT_EXTRAS.join(", ")}. Each is quoted before anything is printed.
           </p>
         </div>
       </section>
@@ -438,7 +491,7 @@ export default function PrintShopPage() {
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-10 max-w-3xl">
             Add Print Shop to any package for {PRINT_SHOP.priceLabel}, or get it free with a launch bundle
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {pairings.map((item) => (
               <Link key={item.href} href={item.href} className="glass-card rounded-card p-6 flex flex-col">
                 <span className="font-heading font-bold text-lg text-ink">{item.name}</span>
