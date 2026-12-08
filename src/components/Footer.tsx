@@ -1,8 +1,9 @@
 /**
  * Footer Component - Foundry Frame
  * ==================================
- * Flat ink block at the page bottom: a Spark call-out strip, brand and
- * contact details, link columns, and an oversized wordmark.
+ * Full-bleed ink block at the page bottom: an oversized closing line with
+ * the "Start a project" call to action, brand and contact details, link
+ * columns, and an oversized wordmark.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -74,28 +75,34 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="px-3 sm:px-6 pb-3 sm:pb-18 pt-8">
-      <div className="on-dark max-w-[1360px] mx-auto rounded-panel bg-ink text-white overflow-hidden">
-        {/* --- Spark call-out --- */}
-        <Link
-          href="/packages/website/spark"
-          data-track="Footer: The Spark"
-          className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-molten-fill text-white px-6 lg:px-10 py-6 border-b-[1.5px] border-ink"
-        >
-          <span className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            New business? Start with <em className="serif-accent">The Spark</em>{" "}
-            &mdash; from ${SPARK_PRICE.toLocaleString("en-US")}.
-          </span>
-          <span className="inline-flex items-center gap-3 text-sm font-semibold text-white">
-            See what&apos;s included
-            <span
-              aria-hidden="true"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white text-lg transition-transform duration-300 group-hover:-rotate-45"
-            >
-              &rarr;
-            </span>
-          </span>
-        </Link>
+    <footer className="on-dark bg-ink text-white">
+      <div className="max-w-[1400px] mx-auto">
+        {/* --- Closing statement + CTA --- */}
+        <div className="px-6 lg:px-10 pt-20 pb-14 lg:pt-28 lg:pb-20 border-b border-white/15">
+          <p className="eyebrow">Your turn</p>
+          <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+            <h2 className="max-w-4xl font-heading font-bold text-5xl sm:text-6xl lg:text-[5.5rem] leading-[0.92] tracking-[-0.045em]">
+              Let&apos;s build something{" "}
+              <em className="serif-accent text-molten">worth noticing.</em>
+            </h2>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href={BUILDER_HREF}
+                data-track="Footer: start a project"
+                className="btn btn-molten min-h-14 px-7"
+              >
+                Start a project <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link
+                href="/packages/website/spark"
+                data-track="Footer: The Spark"
+                className="btn btn-ghost-light min-h-14 px-7"
+              >
+                The Spark &middot; from ${SPARK_PRICE.toLocaleString("en-US")}
+              </Link>
+            </div>
+          </div>
+        </div>
 
         {/* --- Main Content --- */}
         <div className="px-6 lg:px-10 py-12 lg:py-16">
@@ -194,14 +201,14 @@ export default function Footer() {
           aria-hidden="true"
           className="px-4 lg:px-8 select-none overflow-hidden"
         >
-          <p className="text-center font-heading font-bold text-white/[0.07] leading-[0.8] tracking-[-0.06em] text-[13.6vw] min-[1360px]:text-[11.6rem] whitespace-nowrap -mb-[0.06em]">
+          <p className="text-center font-heading font-bold text-white/[0.07] leading-[0.8] tracking-[-0.06em] text-[13.6vw] min-[1400px]:text-[11.9rem] whitespace-nowrap -mb-[0.06em]">
             Foundry Frame
           </p>
         </div>
 
         {/* --- Bottom Bar --- */}
         <div className="border-t border-white/15">
-          <div className="px-6 lg:px-10 py-5">
+          <div className="px-6 lg:px-10 pt-5 pb-24 sm:pb-6">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
               <p className="text-white/55 text-xs">
                 &copy; {new Date().getFullYear()} Foundry Frame. All rights

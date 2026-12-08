@@ -2,10 +2,9 @@
  * Header Component - Foundry Frame
  * ==================================
  * A slim announcement bar for The Spark (collapses once the page scrolls)
- * above a flat, ink-outlined capsule nav. The nav is kept short on purpose:
- * websites are what we sell, so the links point there first. Everything
- * else (launch bundles, maintenance, marketing, Print Shop, services) is
- * one click away in the footer and on the package pages.
+ * above a full-width, studio-style nav bar: logo, text links with a molten
+ * underline, a "Services" menu listing every offer (from lib/home-content),
+ * and a single "Start a project" call to action.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -13,11 +12,12 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import HideOnAdmin from "@/components/HideOnAdmin";
+import { SERVICE_MENU } from "@/lib/home-content";
 import { BUILDER_HREF, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
 
 const sparkPrice = `$${SPARK_PRICE.toLocaleString("en-US")}`;
@@ -25,8 +25,7 @@ const sparkPrice = `$${SPARK_PRICE.toLocaleString("en-US")}`;
 /* --- Navigation Links Data --- */
 const navLinks: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Websites", href: "/packages/website" },
-  { label: "Services", href: "/services" },
-  { label: "Case Studies", href: "/case-studies" },
+  { label: "Work", href: "/case-studies" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];
@@ -45,6 +44,98 @@ function NavLabel({ children }: { children: string }) {
   );
 }
 
+/* Text-link nav with a molten underline that grows in on hover and stays
+   under the current page. */
+const navLinkClass = (active: boolean) =>
+  `relative py-2 text-sm transition-colors after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:bg-molten after:transition-transform after:duration-300 ${
+    active
+      ? "font-semibold text-ink after:scale-x-100"
+      : "text-ink-soft hover:text-ink after:scale-x-0 hover:after:scale-x-100"
+  }`;
+
+/* "Services" dropdown: opens on hover or click, closes on Escape, on
+   clicking elsewhere, and when focus leaves it. */
+function ServicesMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const active = SERVICE_MENU.some(
+    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="services-menu"
+        onClick={() => setOpen((v) => !v)}
+        className={`${navLinkClass(active)} inline-flex items-center gap-1.5 cursor-pointer`}
+      >
+        <NavLabel>Services</NavLabel>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 12 12"
+          className={`h-2.5 w-2.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        >
+          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      </button>
+      <div
+        id="services-menu"
+        inert={!open}
+        className={`absolute left-1/2 top-full -translate-x-1/2 pt-4 transition-[opacity,translate] duration-200 ${
+          open ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 -translate-y-1"
+        }`}
+      >
+        <ul className="grid w-[34rem] grid-cols-2 gap-px overflow-hidden rounded-card border border-ink bg-line shadow-[6px_6px_0_var(--color-ink)]">
+          {SERVICE_MENU.map((item) => (
+            <li key={item.href} className="bg-paper">
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="group block h-full px-5 py-4 transition-colors hover:bg-canvas"
+              >
+                <span className="flex items-center justify-between font-heading font-semibold text-ink">
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className="text-molten-deep opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0"
+                  >
+                    &rarr;
+                  </span>
+                </span>
+                <span className="mt-0.5 block text-xs text-muted">{item.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname() ?? "";
@@ -58,10 +149,6 @@ export default function Header() {
   }, []);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  const pillClass = (active: boolean) =>
-    active
-      ? "bg-ink font-semibold text-white border-ink"
-      : "text-ink-soft border-transparent hover:text-ink hover:border-ink";
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
@@ -94,13 +181,13 @@ export default function Header() {
         </div>
       </HideOnAdmin>
 
-      <div className="px-3 sm:px-6 pt-3">
-        <div
-          className={`glass-nav max-w-[1360px] mx-auto rounded-[1.75rem] lg:rounded-full transition-shadow duration-300 ${
-            scrolled ? "shadow-[4px_4px_0_var(--color-ink)]" : ""
-          }`}
-        >
-          <div className="flex items-center justify-between h-14 pl-5 pr-2">
+      <div
+        className={`border-b bg-paper transition-colors duration-300 ${
+          scrolled ? "border-ink" : "border-line"
+        }`}
+      >
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
+          <div className="flex items-center justify-between h-16 gap-6">
             {/* --- Logo --- */}
             <Link href="/" className="shrink-0" aria-label="Foundry Frame - Home">
               <Image
@@ -114,15 +201,14 @@ export default function Header() {
             </Link>
 
             {/* --- Desktop Nav --- */}
-            <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+              <ServicesMenu pathname={pathname} />
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`px-3.5 py-2 rounded-full border text-sm transition-colors ${pillClass(
-                    isActive(link.href)
-                  )}`}
+                  className={navLinkClass(isActive(link.href))}
                 >
                   <NavLabel>{link.label}</NavLabel>
                 </Link>
@@ -130,13 +216,11 @@ export default function Header() {
             </nav>
 
             {/* --- Desktop CTA --- */}
-            <div className="hidden lg:flex items-center gap-2">
+            <div className="hidden lg:flex items-center gap-6">
               <Link
                 href="/contact"
                 aria-current={isActive("/contact") ? "page" : undefined}
-                className={`px-3.5 py-2 rounded-full border text-sm transition-colors ${pillClass(
-                  isActive("/contact")
-                )}`}
+                className={navLinkClass(isActive("/contact"))}
               >
                 <NavLabel>Contact</NavLabel>
               </Link>
@@ -145,14 +229,15 @@ export default function Header() {
                 data-track="Header: Get a quote"
                 className="btn btn-primary min-h-10 px-5 text-sm"
               >
-                Get Started
+                Start a project
+                <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
 
             {/* --- Mobile Toggle --- */}
             <button
               type="button"
-              className="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-canvas transition-colors"
+              className="lg:hidden -mr-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-canvas transition-colors"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
@@ -172,23 +257,28 @@ export default function Header() {
               </div>
             </button>
           </div>
+        </div>
 
-          {/* --- Mobile Menu --- */}
-          {/* Always rendered so it can transition; `inert` keeps the closed menu
-              out of the tab order and accessibility tree. */}
-          <div
-            id="mobile-menu"
-            inert={!mobileMenuOpen}
-            className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              mobileMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-            }`}
-          >
-            <div className="overflow-hidden">
-              <nav className="px-3 pb-3" aria-label="Mobile navigation">
+        {/* --- Mobile Menu --- */}
+        {/* Always rendered so it can transition; `inert` keeps the closed menu
+            out of the tab order and accessibility tree. */}
+        <div
+          id="mobile-menu"
+          inert={!mobileMenuOpen}
+          className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            mobileMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <nav
+              className="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pb-6 border-t border-line"
+              aria-label="Mobile navigation"
+            >
+              <ul>
                 {[...navLinks, { label: "Contact", href: "/contact" }].map((link, i) => (
-                  <div
+                  <li
                     key={link.href}
-                    className={`transition-[opacity,translate] duration-250 ${
+                    className={`border-b border-line transition-[opacity,translate] duration-250 ${
                       mobileMenuOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-3"
                     }`}
                     style={{ transitionDelay: mobileMenuOpen ? `${i * 40}ms` : "0ms" }}
@@ -196,37 +286,51 @@ export default function Header() {
                     <Link
                       href={link.href}
                       aria-current={isActive(link.href) ? "page" : undefined}
-                      className={`block px-4 py-3 rounded-2xl border text-base transition-colors ${
-                        isActive(link.href)
-                          ? "bg-ink font-semibold text-white border-ink"
-                          : "text-ink-soft border-transparent hover:bg-canvas hover:border-ink/15"
+                      className={`flex items-center justify-between py-4 font-heading text-2xl tracking-tight ${
+                        isActive(link.href) ? "text-molten-deep" : "text-ink"
                       }`}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {link.label}
+                      <span aria-hidden="true" className="text-base">&rarr;</span>
                     </Link>
-                  </div>
+                  </li>
                 ))}
+              </ul>
 
-                <div className="pt-3 grid gap-2">
-                  <Link
-                    href="/packages/website/spark"
-                    className="btn btn-molten w-full"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    The Spark &middot; from {sparkPrice} &rarr;
-                  </Link>
-                  <Link
-                    href={BUILDER_HREF}
-                    data-track="Mobile menu: Get a quote"
-                    className="btn btn-primary w-full"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Get Started
-                  </Link>
-                </div>
-              </nav>
-            </div>
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-muted">Services</p>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
+                {SERVICE_MENU.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="block py-1.5 text-[15px] text-ink-soft hover:text-ink"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-6 grid gap-2">
+                <Link
+                  href={BUILDER_HREF}
+                  data-track="Mobile menu: Get a quote"
+                  className="btn btn-primary w-full"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Start a project &rarr;
+                </Link>
+                <Link
+                  href="/packages/website/spark"
+                  className="btn btn-glass w-full"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  The Spark &middot; from {sparkPrice}
+                </Link>
+              </div>
+            </nav>
           </div>
         </div>
       </div>
