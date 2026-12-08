@@ -131,7 +131,6 @@ export default async function Home() {
       title: "Google review",
       rating: r.rating as number,
     })),
-    ...testimonials.map((t) => ({ ...t, rating: 0 })),
   ].slice(0, 3);
 
   return (
