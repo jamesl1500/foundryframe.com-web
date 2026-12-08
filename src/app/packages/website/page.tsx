@@ -14,6 +14,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { PRINT_SHOP } from "@/lib/packages/print-shop";
+import { SHOPIFY, SHOPIFY_MIGRATION, SHOPIFY_TIERS } from "@/lib/packages/shopify";
 import { websitePackages as packages, wordpressPackages } from "@/lib/packages/website";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import { absoluteUrl, breadcrumbList } from "@/lib/seo/schema";
@@ -84,7 +85,13 @@ const extras: { name: string; price: string; description: string; href?: string 
     name: "E-commerce setup",
     price: "$1,000+",
     description:
-      "A custom headless storefront added to The Spark or The Blueprint. The Architect and The Monument already include e-commerce.",
+      "A custom headless storefront added to The Spark or The Blueprint. The Architect and The Monument already include e-commerce. Want Shopify instead? See Shopify stores below.",
+  },
+  {
+    name: "Store migration to Shopify",
+    price: SHOPIFY_MIGRATION.priceLabel,
+    description: "Products, customers, and order history moved to Shopify, with redirects to keep your rankings.",
+    href: SHOPIFY.href,
   },
   {
     name: "SEO audit & optimization",
@@ -115,7 +122,17 @@ const offersStructuredData = {
     priceSpecification: parsePriceSpecification(
       pkg.pricePrefix ? `${pkg.pricePrefix} ${pkg.price}` : pkg.price
     ),
-  })),
+  })).concat(
+    SHOPIFY_TIERS.map((tier) => ({
+      "@type": "Offer",
+      name: tier.name,
+      description: tier.summary,
+      url: absoluteUrl(SHOPIFY.href),
+      priceSpecification: parsePriceSpecification(
+        tier.pricePrefix ? `${tier.pricePrefix} ${tier.priceLabel}` : tier.priceLabel
+      ),
+    }))
+  ),
 };
 
 const breadcrumbStructuredData = breadcrumbList([
@@ -147,6 +164,8 @@ export default function WebsitePackagesPage() {
             templates, no shortcuts. Pick the size that fits your business today
             and check out online in about ten minutes, paying in full or monthly.
             No sales calls, and you can always grow into the next tier.
+            Selling products? <Link href="#shopify" className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">Shopify stores</Link> start
+            at {SHOPIFY_TIERS[0].priceLabel}.
           </p>
         }
         actions={
@@ -256,6 +275,76 @@ export default function WebsitePackagesPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* =============================================
+          SHOPIFY STORES
+          ============================================= */}
+      <section id="shopify" className="pb-20 lg:pb-28 scroll-mt-28">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+          <p className="eyebrow mb-4">Shopify</p>
+          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">
+            Selling products? Get a Shopify store.
+          </h2>
+          <p className="text-body text-sm leading-relaxed max-w-2xl mb-12">
+            When the website&apos;s main job is selling, Shopify is the right tool: checkout,
+            inventory, shipping, and taxes are built in, and you can run the store yourself.
+            Every store is styled to your brand and tested end to end before launch.
+            Shopify&apos;s own monthly plan is separate and paid directly to Shopify. Moving from
+            another platform?{" "}
+            <Link
+              href={SHOPIFY.href}
+              className="font-semibold text-ink underline underline-offset-4 hover:text-molten-deep"
+            >
+              Store migration is {SHOPIFY_MIGRATION.priceLabel}
+            </Link>
+            .
+          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            {SHOPIFY_TIERS.map((tier) => (
+              <div key={tier.id} className="glass-card rounded-card p-8 flex flex-col">
+                <div className="flex min-h-7 items-center justify-between gap-3">
+                  <span className="text-xs uppercase tracking-[0.3em] text-muted">Shopify</span>
+                  {tier.badge && <span className="sticker">{tier.badge}</span>}
+                </div>
+                <h3 className="mt-4 font-heading font-bold text-2xl text-ink">{tier.name}</h3>
+                <p className="mt-1 mb-6 text-sm text-muted">{tier.bestFor}</p>
+                {tier.pricePrefix && (
+                  <span className="text-xs uppercase tracking-widest text-muted block">
+                    {tier.pricePrefix}
+                  </span>
+                )}
+                <div className="text-4xl font-heading font-bold tracking-[-0.04em] text-ink">
+                  {tier.priceLabel}
+                </div>
+                <p className="mt-1 mb-5 text-xs text-muted">Launches in {tier.timeline}</p>
+                <ul className="mt-auto mb-8 flex flex-col gap-2.5 border-t border-ink/10 pt-5">
+                  {tier.includes.slice(0, 4).map((item) => (
+                    <li key={item} className="flex gap-2.5 text-sm text-ink-soft">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-molten"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href={SHOPIFY.href}
+                    data-track={`Website packages: ${tier.name}`}
+                    className="btn btn-glass"
+                  >
+                    Full details <span className="sr-only">on {tier.name}</span> &rarr;
+                  </Link>
+                  <Link href={BUILDER_HREF} className="btn btn-primary">
+                    Build your package
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
