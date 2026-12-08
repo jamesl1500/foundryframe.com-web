@@ -224,9 +224,15 @@ const CATEGORIES = [
     defaultId: "wordpress-essentials",
   },
   {
+    id: "shopify",
+    label: "Shopify store",
+    blurb: "A Shopify store designed to your brand, with products, payments, and shipping set up. Shopify's plan is paid to Shopify.",
+    defaultId: "shopify-launch",
+  },
+  {
     id: "bundle",
-    label: "Launch bundle",
-    blurb: "A website plus branding, marketing, and maintenance in one engagement, with Print Shop included.",
+    label: "Brand launch bundle",
+    blurb: "A brand built from scratch, a website or Shopify store, a print kit, and maintenance in one engagement.",
     defaultId: "ignite",
   },
   {

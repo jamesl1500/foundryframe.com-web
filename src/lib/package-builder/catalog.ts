@@ -13,6 +13,7 @@
  */
 
 import { PRINT_SHOP } from "@/lib/packages/print-shop";
+import { SHOPIFY, SHOPIFY_MIGRATION, SHOPIFY_TIERS } from "@/lib/packages/shopify";
 import {
   SPARK_INSTALLMENTS,
   SPARK_MONTHLY,
@@ -147,7 +148,7 @@ export function paymentPlansFor(foundationId: string): PaymentPlanOption[] {
   });
 }
 
-export type FoundationGroup = "website" | "wordpress" | "bundle" | "none";
+export type FoundationGroup = "website" | "wordpress" | "shopify" | "bundle" | "none";
 
 export type FoundationOption = {
   id: string;
@@ -160,7 +161,7 @@ export type FoundationOption = {
   /** Months of maintenance a launch bundle already includes. */
   includedMaintenanceMonths?: number;
   includesEcommerce?: boolean;
-  /** Launch bundles include Print Shop at no extra cost. */
+  /** Launch bundles include a print kit (Print Shop or bigger) at no extra cost. */
   includesPrintShop?: boolean;
   /** Launch bundles include logo design, so checkout doesn't need a logo. */
   includesLogo?: boolean;
@@ -292,11 +293,44 @@ export const FOUNDATIONS: FoundationOption[] = [
     href: "/services/wordpress-rescue",
   },
   {
+    id: SHOPIFY_TIERS[0].id,
+    group: "shopify",
+    name: SHOPIFY_TIERS[0].name,
+    price: SHOPIFY_TIERS[0].price,
+    summary: "A Shopify store styled to your brand, up to 25 products, payments, shipping, and taxes set up.",
+    timeline: "3 to 4 weeks",
+    includesEcommerce: true,
+    proposalOnly: true,
+    href: SHOPIFY.href,
+  },
+  {
+    id: SHOPIFY_TIERS[1].id,
+    group: "shopify",
+    name: SHOPIFY_TIERS[1].name,
+    price: SHOPIFY_TIERS[1].price,
+    summary: "Custom-designed sections, up to 100 products, and welcome and abandoned-cart email flows.",
+    timeline: "5 to 7 weeks",
+    includesEcommerce: true,
+    proposalOnly: true,
+    href: SHOPIFY.href,
+  },
+  {
+    id: SHOPIFY_TIERS[2].id,
+    group: "shopify",
+    name: SHOPIFY_TIERS[2].name,
+    price: SHOPIFY_TIERS[2].price,
+    summary: "A Shopify theme designed and coded from scratch, with custom integrations.",
+    timeline: "8 to 12 weeks",
+    includesEcommerce: true,
+    proposalOnly: true,
+    href: SHOPIFY.href,
+  },
+  {
     id: "ignite",
     group: "bundle",
     name: "Ignite Launch Bundle",
     price: 2500,
-    summary: "Spark website, logo design, social profile setup, domain and hosting.",
+    summary: "Brand from scratch (logo suite, colors, icons, cover photos), Spark site or Shopify store, Print Starter kit.",
     timeline: "6 to 8 weeks",
     includedMaintenanceMonths: 1,
     includesPrintShop: true,
@@ -309,7 +343,7 @@ export const FOUNDATIONS: FoundationOption[] = [
     group: "bundle",
     name: "Velocity Launch Bundle",
     price: 3500,
-    summary: "Blueprint website, full brand identity kit, SEO strategy, competitor analysis.",
+    summary: "Full brand identity and voice, Blueprint site or Shopify store, Print Pro kit, SEO strategy.",
     timeline: "8 to 12 weeks",
     includedMaintenanceMonths: 3,
     includesPrintShop: true,
@@ -322,7 +356,7 @@ export const FOUNDATIONS: FoundationOption[] = [
     group: "bundle",
     name: "Ascend Launch Bundle",
     price: 4750,
-    summary: "Architect website, brand identity, ad funnel, 3 months of social management.",
+    summary: "Complete brand system with packaging, Architect site or Shopify store, Print Complete kit, ads and social.",
     timeline: "10 to 14 weeks",
     includedMaintenanceMonths: 6,
     includesEcommerce: true,
@@ -336,7 +370,7 @@ export const FOUNDATIONS: FoundationOption[] = [
     group: "bundle",
     name: "Apex Launch Bundle",
     price: null,
-    summary: "Monument website, custom app feature, brand strategy, SEO and ads management.",
+    summary: "Brand strategy and full system, Monument site or custom Shopify theme, Print Complete, SEO and ads.",
     timeline: "12 to 16 weeks",
     includedMaintenanceMonths: 12,
     includesEcommerce: true,
@@ -373,7 +407,15 @@ export const ADDONS: AddonOption[] = [
     billing: "one_time",
     badge: PRINT_SHOP.badge,
     summary:
-      "100 business cards, 50 custom #10 envelopes, and 50 tri-fold brochures, plus postcards and A6 envelopes, designed and printed. Included free with every launch bundle. Larger runs are custom-priced from $150.",
+      "100 business cards, 50 custom #10 envelopes, and 50 tri-fold brochures, plus postcards and A6 envelopes, designed and printed. A print kit is included free with every launch bundle. Bigger kits and larger runs are quoted.",
+  },
+  {
+    id: "shopify_migration",
+    name: "Store migration to Shopify",
+    price: SHOPIFY_MIGRATION.price,
+    billing: "one_time",
+    isFloor: true,
+    summary: "Move up to 250 products, customers, and orders from WooCommerce, Squarespace, Wix, Etsy, or BigCommerce.",
   },
   {
     id: "extra_pages",
@@ -476,6 +518,9 @@ export function addonUnavailableReason(
   }
   if (addonId === "ecommerce" && foundation?.group === "wordpress") {
     return foundation.recommendsCare ? "Not part of a repair" : "Choose WordPress Commerce for a store";
+  }
+  if (addonId === "shopify_migration" && foundation?.group !== "shopify" && foundation?.group !== "bundle") {
+    return "Needs a Shopify store";
   }
   if (addonId === "extra_pages" && (foundation?.id === "none" || foundation?.recommendsCare)) {
     return foundation.id === "none" ? "Needs a website package" : "Not part of a repair";
@@ -611,6 +656,9 @@ export function priceQuote(selection: PackageSelection): PricedQuote {
   }
   if (marketing?.id === "dominate" || foundation.id === "ascend" || foundation.id === "apex") {
     notes.push("Ad spend on Google and Meta is billed separately from management fees.");
+  }
+  if (foundation.group === "shopify") {
+    notes.push("Shopify's monthly plan and card fees are paid directly to Shopify. Your store is hosted there, so care plans cover updates and fixes, not hosting.");
   }
 
   const sum = (billing: QuoteLine["billing"]) =>

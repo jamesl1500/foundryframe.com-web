@@ -207,7 +207,7 @@ export default async function LaunchBundlePage({
           ============================================= */}
       <section>
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <dl className="grid grid-cols-2 lg:grid-cols-5 gap-3">
             {[...bundle.glance, { label: "Timeline", value: bundle.timeline }].map((item) => (
               <div key={item.label} className="glass rounded-bubble py-5 px-5 lg:px-6">
                 <dt className="text-xs uppercase tracking-[0.3em] text-muted mb-1">{item.label}</dt>

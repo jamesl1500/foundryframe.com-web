@@ -1,8 +1,8 @@
 /**
  * Launch Bundles - Foundry Frame
  * ===============================
- * Four complete digital launch bundles: Ignite, Velocity,
- * Ascend, Apex.
+ * Four brand launch bundles that start a brand from scratch: Ignite,
+ * Velocity, Ascend, Apex. Content lives in src/lib/packages/launch.ts.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -22,16 +22,16 @@ import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
 const siteUrl = "https://www.foundryframe.com";
 
 export const metadata: Metadata = {
-  title: "Website + Branding Launch Bundles",
+  title: "Brand Launch Bundles: Logo, Website & Print",
   description:
-    "Launch bundles from $2,500: a custom website, logo and brand identity, print, and months of maintenance in one package. Buy online in about 10 minutes, no meetings.",
+    "Brand launch bundles from $2,500: a brand built from scratch (logo, colors, icons, cover photos), a website or Shopify store, hosting, printed business cards and brochures, and maintenance.",
   alternates: {
     canonical: "/packages/launch",
   },
   openGraph: {
-    title: "Website + Branding Launch Bundles",
+    title: "Brand Launch Bundles: Logo, Website & Print",
     description:
-      "A custom website, brand identity, and months of maintenance in one package. Ignite, Velocity, Ascend, and Apex from $2,500.",
+      "Start a brand from scratch: logo, colors, icons, a website or Shopify store, hosting, and print in one package. Ignite, Velocity, Ascend, and Apex from $2,500.",
     url: "/packages/launch",
     type: "website",
     images: [
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website + Branding Launch Bundles",
+    title: "Brand Launch Bundles: Logo, Website & Print",
     description:
-      "A custom website, brand identity, and months of maintenance in one package. Ignite, Velocity, Ascend, and Apex from $2,500.",
+      "Start a brand from scratch: logo, colors, icons, a website or Shopify store, hosting, and print in one package. Ignite, Velocity, Ascend, and Apex from $2,500.",
     images: ["/twitter-image"],
   },
 };
@@ -61,7 +61,7 @@ const offersStructuredData = {
   name: "Website Launch Bundles",
   serviceType: "Website design and branding package",
   description:
-    "Bundled packages combining a custom website, brand identity, SEO setup, and ongoing maintenance in one engagement.",
+    "Brand launch packages combining a brand built from scratch, a custom website or Shopify store, hosting, printed materials, and ongoing maintenance in one engagement.",
   url: `${siteUrl}/packages/launch`,
   provider: { "@id": ORGANIZATION_ID },
   areaServed: [
@@ -89,15 +89,19 @@ const offersStructuredData = {
 const faqs = [
   {
     q: "What is a launch bundle?",
-    a: "A launch bundle packages a custom website, brand identity, printed materials, and ongoing maintenance into one engagement with one team and one timeline. The larger bundles add SEO, paid ads, and social media management.",
+    a: "A launch bundle starts a brand from scratch: logo suite, colors, fonts, icons, social cover photos, and templates, then a custom website or Shopify store, hosting, printed business cards, envelopes, and brochures, and ongoing maintenance, in one engagement with one team and one timeline. The larger bundles add positioning, packaging, signage, SEO, paid ads, and social media management.",
   },
   {
     q: "How much does a launch bundle cost?",
-    a: "Ignite starts at $2,500, Velocity at $3,500, and Ascend at $4,750. Apex is custom-priced after a discovery workshop. Every price is a starting point; you get the exact number in a free, no-obligation written proposal, and every bundle includes Print Shop at no extra cost.",
+    a: "Ignite starts at $2,500, Velocity at $3,500, and Ascend at $4,750. Apex is custom-priced after a discovery workshop. Every price is a starting point; you get the exact number in a free, no-obligation written proposal, and every bundle includes a print kit at no extra cost.",
   },
   {
     q: "How is a launch bundle different from a website package?",
-    a: "A website package is the site itself. A launch bundle adds a logo or full brand identity and months of website maintenance, and on Velocity and up, SEO setup, analytics, ads, or social media, so everything launches together.",
+    a: "A website package is the site itself. A launch bundle builds the whole brand around it (logo suite, colors, icons, cover photos, templates, and print) plus months of maintenance, and on Velocity and up, positioning, SEO setup, analytics, ads, or social media, so everything launches together.",
+  },
+  {
+    q: "Can a launch bundle be a Shopify store?",
+    a: "Yes. Every bundle can be built as a Shopify store instead of a website: Shopify Launch with Ignite, Shopify Growth with Velocity and Ascend, and a custom Shopify theme with Apex. Shopify's monthly plan is paid directly to Shopify.",
   },
   {
     q: "What happens when the included maintenance ends?",
@@ -105,7 +109,7 @@ const faqs = [
   },
   {
     q: "Do launch bundles include printed materials?",
-    a: "Yes. Every launch bundle includes Print Shop at no additional cost: we design and print 100 business cards, 50 custom #10 envelopes, and 50 tri-fold brochures, plus postcards and A6 envelopes, to match your new brand. On a website package on its own, Print Shop is a $150 add-on.",
+    a: "Yes. Every launch bundle includes a print kit at no additional cost. Ignite includes Print Starter (100 business cards, 50 custom #10 envelopes, and 50 tri-fold brochures). Velocity includes Print Pro, which adds letterhead, postcards, and stickers at higher quantities. Ascend and Apex include Print Complete, which adds A6 thank-you cards, presentation folders, and a vinyl banner. On a website package on its own, Print Shop is a $150 add-on.",
   },
 ];
 
@@ -128,20 +132,21 @@ export default function LaunchBundlesPage() {
           HERO
           ============================================= */}
       <PageHero
-        kicker="Website & Branding Launch Bundles"
+        kicker="Brand Launch Bundles: Logo, Website & Print"
         back={{ href: "/packages", label: "All Packages" }}
         eyebrow={<>Launch Bundles &middot; From $2,500</>}
         title={
           <>
-            Website + brand, in{" "}
-            <em className="serif-accent text-molten-deep">one move</em>
+            A whole brand, from{" "}
+            <em className="serif-accent text-molten-deep">scratch</em>
           </>
         }
         intro={
           <>
             <p>
-              Our launch bundles combine a custom website, brand identity, and
-              ongoing support into a single cohesive engagement. One team. One
+              Our launch bundles build your brand from nothing: logo, colors,
+              icons, and cover photos, then a website or Shopify store, hosting,
+              and business cards, envelopes, and brochures in hand. One team. One
               timeline. One point of contact.
             </p>
           </>

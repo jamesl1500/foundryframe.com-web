@@ -9,8 +9,8 @@
  *   packages page, and The Spark's details page.
  * - variant="banner": a compact strip for the other package pages
  *   (launch bundles, maintenance, marketing, other website tiers).
- *   Pass `included` on launch bundle pages: every bundle includes Print
- *   Shop at no extra cost, so the banner says so instead of quoting $150.
+ *   Pass `included` on launch bundle pages: every bundle includes a print
+ *   kit at no extra cost, so the banner says so instead of quoting $150.
  *
  * Copy and price read from src/lib/packages/print-shop.ts and
  * src/lib/packages/website.ts.
@@ -22,7 +22,7 @@
 import Link from "next/link";
 import Photo from "@/components/media/Photo";
 import {
-  PRINT_ITEMS,
+  PRINT_CORE_ITEMS,
   PRINT_SHOP,
   PRINT_SHOP_INCLUDED_TEXT,
   PRINT_SHOP_LARGER_RUNS,
@@ -92,7 +92,7 @@ function PrintShopFeature({ heading, trackLabel }: { heading?: string; trackLabe
             </p>
 
             <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {PRINT_ITEMS.map((item, i) => (
+              {PRINT_CORE_ITEMS.map((item, i) => (
                 <li key={item.name} className="rounded-card border-[1.5px] border-ink/15 bg-canvas p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-heading font-bold text-lg text-ink">{item.name}</h3>
@@ -179,9 +179,9 @@ function PrintShopFeature({ heading, trackLabel }: { heading?: string; trackLabe
    BANNER
    ============================================================ */
 function PrintShopBanner({ trackLabel, included }: { trackLabel: string; included: boolean }) {
-  const pieces = PRINT_ITEMS.map((item, i) => (
+  const pieces = PRINT_CORE_ITEMS.map((item, i) => (
     <span key={item.name}>
-      {i > 0 && (i === PRINT_ITEMS.length - 1 ? ", and " : ", ")}
+      {i > 0 && (i === PRINT_CORE_ITEMS.length - 1 ? ", and " : ", ")}
       <span className="font-semibold text-ink">
         {item.name === "Custom envelopes" ? "custom #10 and A6 envelopes" : item.name.toLowerCase()}
       </span>
@@ -199,7 +199,7 @@ function PrintShopBanner({ trackLabel, included }: { trackLabel: string; include
               </span>
               <p className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">
                 {included
-                  ? "Print Shop is included with every launch bundle"
+                  ? "A print kit is included with every launch bundle"
                   : `Print Shop, with any package, for ${PRINT_SHOP.priceLabel}`}
               </p>
             </div>
@@ -218,7 +218,9 @@ function PrintShopBanner({ trackLabel, included }: { trackLabel: string; include
               </p>
             )}
             <p className="mt-2 text-body text-sm leading-relaxed max-w-3xl">
-              Includes {PRINT_SHOP_INCLUDED_TEXT}. {PRINT_SHOP_LARGER_RUNS}
+              {included
+                ? "Ignite includes Print Starter, Velocity includes Print Pro with letterhead, postcards, and stickers, and Ascend and Apex include Print Complete with folders, thank-you cards, and a banner."
+                : <>Includes {PRINT_SHOP_INCLUDED_TEXT}. {PRINT_SHOP_LARGER_RUNS}</>}
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">

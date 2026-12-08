@@ -82,9 +82,9 @@ const fallbackCategories = [
   {
     name: "Launch Bundles",
     href: "/packages/launch",
-    tagline: "Everything you need. One engagement.",
+    tagline: "A whole brand, from scratch.",
     description:
-      "Bundled packages that combine a custom website, brand identity, and ongoing support into a single cohesive engagement — delivered by one team, on one timeline.",
+      "Logo, colors, icons, cover photos, a website or Shopify store, hosting, and printed business cards, envelopes, and brochures, delivered by one team, on one timeline.",
     priceRange: "Starting at $2,500",
     tiers: ["Ignite", "Velocity", "Ascend", "Apex"],
   },
@@ -181,7 +181,7 @@ export default async function PackagesPage() {
             path: "/packages",
             name: "Web Design Packages & Pricing",
             description:
-              "Website packages, launch bundles, maintenance plans, marketing packages, and the Print Shop add-on from Foundry Frame.",
+              "Website packages, Shopify stores, brand launch bundles, maintenance plans, marketing packages, and the Print Shop add-on from Foundry Frame.",
             extra: {
               hasPart: [
                 { "@type": "WebPage", name: "Website Packages", url: absoluteUrl("/packages/website") },
@@ -189,6 +189,7 @@ export default async function PackagesPage() {
                 { "@type": "WebPage", name: "Maintenance Plans", url: absoluteUrl("/packages/maintenance") },
                 { "@type": "WebPage", name: "Marketing Packages", url: absoluteUrl("/packages/marketing") },
                 { "@type": "WebPage", name: "Print Shop Add-On", url: absoluteUrl("/packages/print-shop") },
+                { "@type": "WebPage", name: "Shopify Stores", url: absoluteUrl("/packages/shopify") },
                 { "@type": "WebPage", name: "Package Builder", url: absoluteUrl("/packages/builder") },
               ],
             },
@@ -259,6 +260,19 @@ export default async function PackagesPage() {
           </span>
           <span>
             <span className="font-semibold">Print Shop</span> free with launch bundles, $150 with any other package
+          </span>
+          <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
+        </Link>
+        <Link
+          href="/packages/shopify"
+          data-track="Packages hero: Shopify"
+          className="group inline-flex min-h-11 items-center gap-3 rounded-full border-[1.5px] border-ink bg-paper py-1.5 pl-1.5 pr-4 text-sm text-ink mt-3"
+        >
+          <span className="shrink-0 rounded-full bg-molten-fill px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
+            New
+          </span>
+          <span>
+            <span className="font-semibold">Shopify stores</span> from $1,500, or inside any launch bundle
           </span>
           <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
         </Link>
