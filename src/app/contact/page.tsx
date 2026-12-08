@@ -27,7 +27,7 @@ import {
 export const metadata: Metadata = {
   title: "Contact Us | Ohio Web Design Agency",
   description:
-    "Contact Foundry Frame in Lorain, Ohio. Request a written proposal for custom work, or skip the back-and-forth and buy a website package online in about 10 minutes.",
+    "Contact Foundry Frame in Lorain, Ohio. Request a written proposal for custom work, or skip the back-and-forth and buy a website package online in 10 minutes.",
   alternates: {
     canonical: "/contact",
   },

@@ -38,7 +38,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Web Design Packages & Pricing",
   description:
-    "Buy your website online: from $1,500 or $149/mo with $0 down, larger sites over 12 or 24 months, launch bundles from $2,500. Maintenance from $99/mo. No meetings.",
+    "Buy your website online from $1,500 or $149/mo with $0 down. Shopify stores, brand launch bundles from $2,500, and maintenance from $99/mo. No meetings.",
   alternates: {
     canonical: "/packages",
   },
