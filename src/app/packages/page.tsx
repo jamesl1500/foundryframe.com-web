@@ -9,14 +9,10 @@
  */
 
 import type { Metadata } from "next";
-import AuditCallout from "@/components/AuditCallout";
-import PackageHighlights from "@/components/PackageHighlights";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbList, webPage } from "@/lib/seo/schema";
-import SparkSpotlight from "@/components/SparkSpotlight";
-import PrintShopAddOn from "@/components/PrintShopAddOn";
 import {
   formatPriceLabel,
   getPublishedPackages,
@@ -173,6 +169,54 @@ export default async function PackagesPage() {
           ...category,
         }));
 
+  /* Price labels come from the CMS when it has them, else from the fallbacks. */
+  const priceFor = (href: string, fallback: string) =>
+    categories.find((c) => c.href === href)?.priceRange ?? fallback;
+  const offers = [
+    {
+      name: "Website Packages",
+      href: "/packages/website",
+      summary: "Custom, hand-coded sites. Start with The Spark.",
+      bestFor: "A new or rebuilt business website",
+      price: priceFor("/packages/website", "From $1,500"),
+    },
+    {
+      name: "Shopify Stores",
+      href: "/packages/shopify",
+      summary: "Online stores set up to sell.",
+      bestFor: "Makers, retail and product brands",
+      price: "From $1,500",
+    },
+    {
+      name: "Launch Bundles",
+      href: "/packages/launch",
+      summary: "Logo, website or store, hosting and print in one.",
+      bestFor: "A brand-new business",
+      price: priceFor("/packages/launch", "From $2,500"),
+    },
+    {
+      name: "Maintenance Plans",
+      href: "/packages/maintenance",
+      summary: "Hosting, updates and support after launch.",
+      bestFor: "Keeping your site fast and safe",
+      price: priceFor("/packages/maintenance", "From $99/mo"),
+    },
+    {
+      name: "Marketing",
+      href: "/packages/marketing",
+      summary: "SEO, social and ads that bring in leads.",
+      bestFor: "Getting found online",
+      price: priceFor("/packages/marketing", "From $500/mo"),
+    },
+    {
+      name: "Print Shop",
+      href: "/packages/print-shop",
+      summary: "Cards, brochures and signs that match your brand.",
+      bestFor: "Looking the part offline",
+      price: "$150 add-on",
+    },
+  ];
+
   return (
     <>
       <JsonLd
@@ -210,178 +254,95 @@ export default async function PackagesPage() {
         }
         intro={
           <p>
-            Four categories. Every scope. One team. Every price below is a
-            starting point — you&apos;ll get the exact number in a written proposal,
-            with no obligation to move forward.{" "}
+            Choose what you need below. Every price is a starting point, and
+            you get the exact number in a written proposal with no obligation.{" "}
             <strong className="text-ink">{ANY_BUDGET_TEXT}</strong>
           </p>
         }
         actions={
           <>
-            <Link href="/packages/website/spark" className="btn btn-molten min-h-13 px-7">
-              The Spark &middot; $1,500 or $149/mo &rarr;
+            <Link href="/packages/builder" data-track="Packages hero: Package builder" className="btn btn-primary min-h-14 px-8 text-base">
+              Build your package &rarr;
             </Link>
-            <Link
-              href="/packages/builder"
-              data-track="Packages hero: Package builder"
-              className="btn btn-primary min-h-13 px-7"
-            >
-              Build your package &middot; instant quote
-            </Link>
-            <Link href={PROPOSAL_HREF} className="btn btn-glass min-h-13 px-7">
+            <Link href={PROPOSAL_HREF} className="btn btn-glass min-h-14 px-8 text-base">
               {PROPOSAL_CTA_LABEL}
             </Link>
           </>
         }
         photo="shopOwners"
-        photoLabel="No hidden fees"
-      >
-        <Link
-          href="/founding"
-          data-track="Packages hero: Founding"
-          className="group inline-flex min-h-11 items-center gap-3 rounded-full border-[1.5px] border-ink bg-paper py-1.5 pl-1.5 pr-4 text-sm text-ink mb-3 mr-3"
-        >
-          <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
-            Founding
-          </span>
-          <span>
-            <span className="font-semibold">The Spark for ${FOUNDING_SPARK_PRICE.toLocaleString("en-US")}</span> or{" "}
-            {FOUNDING_DISCOUNT_PERCENT}% off launch bundles, {FOUNDING_SPOTS_OPEN} spots
-          </span>
-          <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </Link>
-        <Link
-          href="/packages/print-shop"
-          data-track="Packages hero: Print Shop"
-          className="group inline-flex min-h-11 items-center gap-3 rounded-full border-[1.5px] border-ink bg-paper py-1.5 pl-1.5 pr-4 text-sm text-ink"
-        >
-          <span className="shrink-0 rounded-full bg-molten-fill px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
-            New
-          </span>
-          <span>
-            <span className="font-semibold">Print Shop</span> free with launch bundles, $150 with any other package
-          </span>
-          <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </Link>
-        <Link
-          href="/packages/shopify"
-          data-track="Packages hero: Shopify"
-          className="group inline-flex min-h-11 items-center gap-3 rounded-full border-[1.5px] border-ink bg-paper py-1.5 pl-1.5 pr-4 text-sm text-ink mt-3"
-        >
-          <span className="shrink-0 rounded-full bg-molten-fill px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
-            New
-          </span>
-          <span>
-            <span className="font-semibold">Shopify stores</span> from $1,500, or inside any launch bundle
-          </span>
-          <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </Link>
-      </PageHero>
-
-      {/* =============================================
-          THE SPARK
-          ============================================= */}
-      <SparkSpotlight heading="New here? Start with The Spark" />
-
-      {/* =============================================
-          PRINT SHOP (NEW)
-          ============================================= */}
-      <PrintShopAddOn trackLabel="Packages hub: Print Shop" />
-
-      {/* =============================================
-          FEATURED: LAUNCH BUNDLES + MAINTENANCE PLANS
-          ============================================= */}
-      <PackageHighlights
-        heading="Start with a launch bundle. Stay sharp with a maintenance plan."
-        showAllLink={false}
       />
 
-
       {/* =============================================
-          CATEGORY GRID
+          CHOOSE WHAT YOU NEED: one row per offer
           ============================================= */}
-      <section>
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {categories.map((cat) => (
-              <a
-                key={cat.number}
-                href={cat.href}
-                className="glass-card rounded-card group p-10 lg:p-14 flex flex-col"
-              >
-                <div className="flex items-start justify-between mb-8">
-                  <span className="text-xs uppercase tracking-[0.3em] text-muted">
-                    {cat.number}
+      <section aria-labelledby="choose-heading" className="py-20 lg:py-28 border-t border-ink/15">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+          <span className="eyebrow">Compare</span>
+          <h2 id="choose-heading" className="mt-4 max-w-3xl font-heading font-bold text-ink text-4xl sm:text-5xl tracking-[-0.035em] leading-[1.05]">
+            What do you need?
+          </h2>
+          <ul className="mt-12 border-t border-ink/20">
+            {offers.map((offer) => (
+              <li key={offer.href}>
+                <Link
+                  href={offer.href}
+                  data-track={`Packages: ${offer.name}`}
+                  className="group grid grid-cols-12 items-center gap-x-4 gap-y-2 border-b border-ink/20 px-3 py-8 transition-colors hover:bg-paper sm:px-5"
+                >
+                  <span className="col-span-12 sm:col-span-5">
+                    <span className="block font-heading text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                      {offer.name}
+                    </span>
+                    <span className="mt-1 block text-base text-body">{offer.summary}</span>
                   </span>
-                  <span className="text-xs uppercase tracking-[0.2em] text-muted group-hover:text-ink transition-colors">
-                    View &rarr;
+                  <span className="col-span-12 sm:col-span-4 text-base text-body">
+                    <span className="block text-xs uppercase tracking-[0.14em] text-muted">Best for</span>
+                    {offer.bestFor}
                   </span>
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-2 leading-tight">
-                  {cat.name}
-                </h2>
-                <p className="text-xs uppercase tracking-widest text-muted mb-6">
-                  {cat.tagline}
-                </p>
-                <p className="text-body text-sm leading-relaxed mb-8 max-w-sm">
-                  {cat.description}
-                </p>
-                <div className="mt-auto">
-                  <p className="text-xs text-muted uppercase tracking-widest mb-3">
-                    Tiers
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {cat.tiers.map((tier) => (
-                      <span
-                        key={tier}
-                        className="text-xs uppercase tracking-widest border border-ink/10 text-muted px-2 py-1 rounded-full"
-                      >
-                        {tier}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-ink font-heading font-bold text-lg mt-6">
-                    {cat.priceRange}
-                  </p>
-                </div>
-              </a>
+                  <span className="col-span-9 sm:col-span-2 font-heading text-xl font-bold tracking-tight text-ink">
+                    {offer.price}
+                  </span>
+                  <span aria-hidden="true" className="col-span-3 sm:col-span-1 justify-self-end text-xl text-ink transition-transform group-hover:translate-x-1">
+                    &rarr;
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-8 max-w-3xl text-base leading-relaxed text-body">
+            <Link href="/founding" data-track="Packages: Founding" className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
+              Founding offer
+            </Link>
+            : The Spark for ${FOUNDING_SPARK_PRICE.toLocaleString("en-US")} or {FOUNDING_DISCOUNT_PERCENT}% off launch bundles
+            ({FOUNDING_SPOTS_OPEN} spots). Print Shop is free with launch bundles and $150 with any other package.
+          </p>
         </div>
       </section>
 
       {/* =============================================
           CTA
           ============================================= */}
-      <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="max-w-3xl">
-            <h2 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] mb-6">
-              Need a custom mix?
+      <section className="py-20 lg:py-28 border-t border-ink/15 bg-paper">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+          <div className="max-w-2xl">
+            <h2 className="font-heading font-bold text-ink text-4xl sm:text-5xl tracking-[-0.035em] leading-[1.05] mb-6">
+              Not sure what fits?
             </h2>
-            <p className="text-muted text-sm mb-8 max-w-lg">
-              Build your own mix in the package builder and get an itemized
-              quote sheet instantly, then a written proposal within one
-              business day. Or tell us your goals and we&apos;ll scope it for you.
+            <p className="text-body text-lg leading-relaxed mb-8">
+              Build your own mix in the package builder for an instant quote,
+              or tell us your goals and we&apos;ll scope it for you in writing.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/packages/builder"
-                className="btn btn-primary text-center"
-              >
-                Build Your Package
+              <Link href="/packages/builder" className="btn btn-primary min-h-14 px-8 text-base text-center">
+                Build your package
               </Link>
-              <Link
-                href="/contact"
-                className="btn btn-glass text-center"
-              >
-                Get in Touch
+              <Link href="/contact" className="btn btn-glass min-h-14 px-8 text-base text-center">
+                Get in touch
               </Link>
             </div>
           </div>
         </div>
       </section>
-      <AuditCallout />
     </>
   );
 }

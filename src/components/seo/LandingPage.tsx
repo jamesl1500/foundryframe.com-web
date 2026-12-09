@@ -336,7 +336,7 @@ export default function LandingPage({
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7">
             <p className="eyebrow mb-6">Next Step</p>
-            <h2 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] mb-6">
+            <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Work directly with the person who&apos;ll build your site.
             </h2>
             <p className="text-muted text-sm leading-relaxed mb-10 max-w-lg">

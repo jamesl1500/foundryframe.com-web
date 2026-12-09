@@ -319,7 +319,7 @@ export default function ShopifyPage() {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">Next Step</p>
-            <h2 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] mb-6">
+            <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Open your store.
             </h2>
             <p className="text-muted text-sm leading-relaxed mb-10 max-w-lg">

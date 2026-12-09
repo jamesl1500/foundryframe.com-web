@@ -55,8 +55,8 @@ export default function PageHero({
   photo,
   photoLabel,
   aside,
-  titleClassName = "text-5xl sm:text-7xl lg:text-[6.6rem]",
-  hidePhoto = false,
+  titleClassName = "text-4xl sm:text-6xl lg:text-7xl",
+  hidePhoto = true,
 }: PageHeroProps) {
   const copy = (
     <>
@@ -69,10 +69,10 @@ export default function PageHero({
   );
 
   return (
-    <section className="relative isolate overflow-hidden pt-36 pb-14 lg:pt-44 lg:pb-20">
+    <section className="relative isolate overflow-hidden pt-36 pb-16 lg:pt-48 lg:pb-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         {/* --- Rule row: eyebrow and back link --- */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-ink pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <span className="eyebrow">{eyebrow}</span>
           {back && (
             <Link
@@ -92,7 +92,7 @@ export default function PageHero({
 
         {/* --- Oversized headline --- */}
         <h1
-          className={`mt-10 lg:mt-14 max-w-6xl font-heading font-bold text-ink leading-[0.92] tracking-[-0.045em] ${titleClassName}`}
+          className={`mt-10 lg:mt-14 max-w-6xl font-heading font-bold text-ink leading-[1.02] tracking-[-0.04em] ${titleClassName}`}
         >
           {kicker && (
             <span className="block mb-5 text-base sm:text-lg font-semibold tracking-normal leading-snug text-muted">
@@ -113,14 +113,14 @@ export default function PageHero({
           <>
             {(intro || actions || children) && (
               <div className="mt-10 lg:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <div className="lg:col-span-7 lg:col-start-6">{copy}</div>
+                <div className="lg:col-span-7 max-w-2xl">{copy}</div>
               </div>
             )}
 
             {/* --- Wide photo band --- */}
             {!hidePhoto && (
             <div className="relative mt-12 lg:mt-16 aspect-[16/10] sm:aspect-[2/1] lg:aspect-[21/8] overflow-hidden rounded-panel border-[1.5px] border-ink bg-sand">
-              <div className="absolute inset-0 animate-ken-burns">
+              <div className="absolute inset-0">
                 <Photo name={photo} sizes="(min-width: 1400px) 1320px, 100vw" preload />
               </div>
               {photoLabel && (

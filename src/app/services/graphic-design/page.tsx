@@ -360,7 +360,7 @@ export default function GraphicDesignServicePage() {
             <p className="eyebrow mb-6">
               Next Step
             </p>
-            <h2 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] mb-4">
+            <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-4">
               Need visuals that stop the scroll?
             </h2>
             <p className="text-body text-sm leading-relaxed mb-10 max-w-lg">
