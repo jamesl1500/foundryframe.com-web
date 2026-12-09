@@ -170,7 +170,7 @@ export default async function WebsitePackagePage({
       <PageHero
         back={{ href: "/packages/website", label: "Website Packages" }}
         eyebrow={<>Website Package &middot; Tier {pkg.tier}</>}
-        titleClassName="text-6xl sm:text-7xl lg:text-8xl"
+        titleClassName="text-4xl sm:text-5xl lg:text-6xl"
         title={
           <>
             {isSpark ? (
@@ -568,7 +568,7 @@ export default async function WebsitePackagePage({
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">Next Step</p>
-            <h2 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] mb-6">
+            <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               {isCustom
                 ?`Let's scope your ${pkg.name.replace("The ", "")} project.`
                 : `Ready to start ${pkg.name}?`}

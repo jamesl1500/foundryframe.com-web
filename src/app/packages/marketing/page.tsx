@@ -280,7 +280,7 @@ export default function MarketingPackagesPage() {
       <section className="py-24 lg:py-32">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
-            <h2 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] mb-6">
+            <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Ready to grow?
             </h2>
             <p className="text-muted text-sm mb-8 max-w-lg">

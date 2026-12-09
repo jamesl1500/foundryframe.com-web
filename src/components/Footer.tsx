@@ -12,7 +12,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/analytics";
-import { BUILDER_HREF, BUSINESS_HOURS_LINES, OPTIONAL_CALL_LABEL, SPARK_PRICE } from "@/lib/site-facts";
+import { BUILDER_HREF, BUSINESS_HOURS_LINES, OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
 
 /* --- Footer Navigation Columns ---
    The header only links to the website pages, so this is where every
@@ -76,30 +76,22 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="on-dark bg-ink text-white">
+    <footer className="border-t border-ink/15 bg-paper text-ink">
       <div className="max-w-[1400px] mx-auto">
         {/* --- Closing statement + CTA --- */}
-        <div className="px-6 lg:px-10 pt-20 pb-14 lg:pt-28 lg:pb-20 border-b border-white/15">
-          <p className="eyebrow">Your turn</p>
-          <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-            <h2 className="max-w-4xl font-heading font-bold text-5xl sm:text-6xl lg:text-[5.5rem] leading-[0.92] tracking-[-0.045em]">
+        <div className="px-6 lg:px-10 pt-24 pb-16 lg:pt-32 lg:pb-24 border-b border-ink/15">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+            <h2 className="max-w-3xl font-heading font-bold text-4xl sm:text-5xl leading-[1.05] tracking-[-0.035em]">
               Let&apos;s build something{" "}
-              <em className="serif-accent text-molten">worth noticing.</em>
+              <em className="serif-accent text-molten-deep">worth noticing.</em>
             </h2>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href={BUILDER_HREF}
                 data-track="Footer: start a project"
-                className="btn btn-molten min-h-14 px-7"
+                className="btn btn-primary min-h-14 px-7"
               >
                 Start a project <span aria-hidden="true">&rarr;</span>
-              </Link>
-              <Link
-                href="/packages/website/spark"
-                data-track="Footer: The Spark"
-                className="btn btn-ghost-light min-h-14 px-7"
-              >
-                The Spark &middot; from ${SPARK_PRICE.toLocaleString("en-US")}
               </Link>
             </div>
           </div>
@@ -116,14 +108,14 @@ export default function Footer() {
                 aria-label="Foundry Frame - Home"
               >
                 <Image
-                  src="/FF_Lockup_Horizontal_Light.svg"
+                  src="/FF_Lockup_Horizontal_Color.svg"
                   alt="Foundry Frame"
                   width={748}
                   height={200}
                   className="h-12 w-auto"
                 />
               </Link>
-              <p className="text-white/65 text-sm leading-relaxed max-w-xs">
+              <p className="text-body text-base leading-relaxed max-w-xs">
                 Custom, hand-coded websites for small businesses, designed and
                 built by James Latten in Lorain, Ohio.
               </p>
@@ -132,17 +124,17 @@ export default function Footer() {
               <div className="mt-6 space-y-1">
                 <a
                   href="tel:+12168897822"
-                  className="block py-1 text-white font-heading text-xl hover:text-molten transition-colors"
+                  className="block py-1 text-ink font-heading text-xl hover:text-molten-deep transition-colors"
                 >
                   (216) 889-7822
                 </a>
                 <a
                   href="mailto:jlatten@foundryframe.com"
-                  className="block py-2 text-white/85 text-sm hover:text-molten transition-colors"
+                  className="block py-2 text-ink-soft text-base hover:text-molten-deep transition-colors"
                 >
                   jlatten@foundryframe.com
                 </a>
-                <p className="pt-3 text-white/55 text-xs leading-relaxed">
+                <p className="pt-3 text-muted text-sm leading-relaxed">
                   {BUSINESS_HOURS_LINES.map((line) => (
                     <span key={line} className="block">
                       {line}
@@ -153,7 +145,7 @@ export default function Footer() {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-ghost-light mt-4 min-h-10 px-4 text-sm"
+                  className="btn btn-glass mt-4 min-h-10 px-4 text-sm"
                 >
                   {OPTIONAL_CALL_LABEL} &rarr;
                 </a>
@@ -165,7 +157,7 @@ export default function Footer() {
                   <a
                     key={s.label}
                     href={s.href}
-                    className="px-3.5 py-2.5 rounded-full border border-white/20 text-white/70 text-xs hover:text-white hover:bg-molten-fill hover:border-molten transition-colors"
+                    className="px-3.5 py-2.5 rounded-full border border-ink/25 text-ink-soft text-sm hover:text-white hover:bg-ink hover:border-ink transition-colors"
                     aria-label={s.label}
                   >
                     {s.label}
@@ -177,7 +169,7 @@ export default function Footer() {
             {/* Nav Columns */}
             {footerColumns.map((column) => (
               <div key={column.title} className="lg:col-span-2">
-                <h3 className="text-molten text-xs font-semibold uppercase tracking-[0.14em] mb-5">
+                <h3 className="text-muted text-xs font-semibold uppercase tracking-[0.14em] mb-5">
                   {column.title}
                 </h3>
                 <ul className="space-y-3">
@@ -185,7 +177,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-white/75 text-sm hover:text-white hover:underline underline-offset-4 decoration-molten decoration-2 transition-colors"
+                        className="text-ink-soft text-base hover:text-ink hover:underline underline-offset-4 decoration-molten decoration-2 transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -197,26 +189,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* --- Oversized wordmark --- */}
-        <div
-          aria-hidden="true"
-          className="px-4 lg:px-8 select-none overflow-hidden"
-        >
-          <p className="text-center font-heading font-bold text-white/[0.07] leading-[0.8] tracking-[-0.06em] text-[13.6vw] min-[1400px]:text-[11.9rem] whitespace-nowrap -mb-[0.06em]">
-            Foundry Frame
-          </p>
-        </div>
-
         {/* --- Bottom Bar --- */}
-        <div className="border-t border-white/15">
+        <div className="border-t border-ink/15">
           <div className="px-6 lg:px-10 pt-5 pb-24 sm:pb-6">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-white/55 text-xs">
+              <p className="text-muted text-sm">
                 &copy; {new Date().getFullYear()} Foundry Frame. All rights
                 reserved.
               </p>
-              <p className="text-white/55 text-xs">
-                Designed &amp; Developed by <Link href="https://www.jameslatten.com/" className="hover:text-white">
+              <p className="text-muted text-sm">
+                Designed &amp; Developed by <Link href="https://www.jameslatten.com/" className="hover:text-ink">
                   James Latten
                 </Link>{" "}
                 of Foundry Frame, with Love

@@ -54,7 +54,7 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
       )}
       <div className="max-w-3xl mx-auto px-6 lg:px-10">
         <p className="eyebrow mb-6">{processing ? "Payment processing" : "Order confirmed"}</p>
-        <h1 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] tracking-tight">
+        <h1 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] tracking-tight">
           {processing ? "Almost there." : "You're booked in."}
         </h1>
         <p className="text-body text-lg mt-6">

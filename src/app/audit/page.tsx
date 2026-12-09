@@ -205,7 +205,7 @@ export default function AuditPage() {
             <em className="serif-accent text-molten-deep">what&apos;s holding your site back?</em>
           </>
         }
-        titleClassName="text-5xl sm:text-6xl lg:text-7xl"
+        titleClassName="text-4xl sm:text-5xl lg:text-6xl"
         intro={
           <p>
             Drop your URL in below. In about a minute, you&apos;ll see your site&apos;s

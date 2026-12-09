@@ -59,7 +59,7 @@ function Shell({ eyebrow, title, children }: { eyebrow: string; title: string; c
     <section className="pt-32 pb-24 lg:pt-40">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <p className="eyebrow mb-6">{eyebrow}</p>
-        <h1 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] tracking-tight max-w-4xl">{title}</h1>
+        <h1 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] tracking-tight max-w-4xl">{title}</h1>
         {children}
       </div>
     </section>
@@ -127,7 +127,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Sea
     <section className="pt-32 pb-24 lg:pt-40">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <p className="eyebrow mb-6">Checkout</p>
-        <h1 className="text-5xl sm:text-6xl font-heading font-bold text-ink leading-[0.95] tracking-tight max-w-4xl">
+        <h1 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] tracking-tight max-w-4xl">
           Tell us about your business. Then you&apos;re booked in.
         </h1>
         <p className="text-body mt-6 max-w-2xl">

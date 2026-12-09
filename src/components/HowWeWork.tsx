@@ -78,20 +78,20 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
   ];
 
   return (
-    <section id="how-we-work" aria-labelledby="how-we-work-heading" className="py-16 lg:py-24 scroll-mt-28">
+    <section id="how-we-work" aria-labelledby="how-we-work-heading" className="py-24 lg:py-32 border-t border-ink/15 scroll-mt-28">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <FadeIn className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <span className="eyebrow">How we work</span>
             <h2
               id="how-we-work-heading"
-              className="mt-5 max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-heading font-bold tracking-[-0.035em] leading-[0.95] text-ink"
+              className="mt-4 max-w-3xl text-4xl sm:text-5xl font-heading font-bold tracking-[-0.035em] leading-[1.05] text-ink"
             >
               No meetings.{" "}
               <em className="serif-accent text-molten-deep">Just progress you can see.</em>
             </h2>
           </div>
-          <p className="max-w-sm text-body leading-relaxed">
+          <p className="max-w-sm text-body text-lg leading-relaxed">
             You&apos;re busy running a business. Start your website online in
             about ten minutes, and everything after that runs in writing, so you
             never have to block out an afternoon for a sales or status call.
@@ -118,7 +118,7 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
                 )}
               </span>
               <h3 className="mt-5 font-heading text-xl font-bold tracking-tight text-ink">{step.step}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-body">{step.description}</p>
+              <p className="mt-2 text-base leading-relaxed text-body">{step.description}</p>
             </li>
           ))}
         </ol>
@@ -128,7 +128,7 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
           {notes.map((note) => (
             <div key={note.title} className="glass-card rounded-card border-[1.5px] border-ink/10 p-6">
               <p className="font-heading font-semibold text-ink">{note.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-body">{note.body}</p>
+              <p className="mt-2 text-base leading-relaxed text-body">{note.body}</p>
             </div>
           ))}
         </div>
