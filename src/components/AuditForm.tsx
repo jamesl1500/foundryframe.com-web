@@ -178,7 +178,7 @@ export default function AuditForm() {
                 placeholder="yourwebsite.com"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                className="flex-1 bg-paper border border-ink/15 text-ink text-sm px-4 py-3 placeholder:text-muted focus:outline-none focus:border-accent transition-colors rounded-2xl"
+                className="flex-1 bg-paper border border-ink/15 text-ink text-base sm:text-sm px-4 py-3 placeholder:text-muted focus:outline-none focus:border-accent transition-colors rounded-2xl"
               />
               <button
                 type="submit"

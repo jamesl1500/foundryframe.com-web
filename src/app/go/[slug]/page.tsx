@@ -204,10 +204,10 @@ export default async function AdLandingPage({
         <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-8 flex flex-col sm:flex-row gap-3 justify-between text-xs text-muted">
           <span>© {new Date().getFullYear()} Foundry Frame · Lorain, Ohio</span>
           <span className="flex gap-6">
-            <Link href="/privacy" className="hover:text-ink">
+            <Link href="/privacy" className="py-2 hover:text-ink">
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-ink">
+            <Link href="/terms" className="py-2 hover:text-ink">
               Terms
             </Link>
           </span>

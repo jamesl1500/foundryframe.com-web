@@ -460,7 +460,7 @@ export default function PackageBuilder() {
             ["#pb-marketing", "04 Marketing"],
             ["#pb-quote", "05 Quote"],
           ].map(([href, label]) => (
-            <a key={href} href={href} className="rounded-full border border-ink/15 px-3 py-1.5 text-muted hover:text-ink hover:border-ink transition-colors">
+            <a key={href} href={href} className="rounded-full border border-ink/15 px-3.5 py-2.5 text-muted hover:text-ink hover:border-ink transition-colors">
               {label}
             </a>
           ))}

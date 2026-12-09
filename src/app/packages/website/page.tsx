@@ -267,7 +267,7 @@ export default function WebsitePackagesPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-track="Website package: example"
-                      className={`mt-4 self-start text-sm font-semibold underline underline-offset-4 decoration-2 ${pkg.slug === "spark" ? "text-white" : "text-ink hover:text-molten-deep"}`}
+                      className={`mt-2 self-start py-2 text-sm font-semibold underline underline-offset-4 decoration-2 ${pkg.slug === "spark" ? "text-white" : "text-ink hover:text-molten-deep"}`}
                     >
                       {pkg.exampleCTA} &#8599;
                     </a>

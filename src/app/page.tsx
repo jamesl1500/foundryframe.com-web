@@ -205,7 +205,7 @@ export default async function Home() {
                 <Link
                   href={cap.href}
                   data-track={`Home capabilities: ${cap.title}`}
-                  className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
+                  className="mt-3 inline-flex items-center gap-2 py-2 text-base font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
                 >
                   {cap.cta} <span aria-hidden="true">&rarr;</span>
                 </Link>
