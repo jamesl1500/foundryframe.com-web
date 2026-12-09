@@ -85,7 +85,7 @@ const extras: { name: string; price: string; description: string; href?: string 
     name: "E-commerce setup",
     price: "$1,000+",
     description:
-      "A custom headless storefront added to The Spark or The Blueprint. The Architect and The Monument already include e-commerce. Want Shopify instead? See Shopify stores below.",
+      "A custom headless storefront added to The Spark or The Blueprint. The Architect and The Monument already include e-commerce. Want Shopify instead? See Shopify stores above.",
   },
   {
     name: "Store migration to Shopify",
@@ -183,95 +183,68 @@ export default function WebsitePackagesPage() {
       />
 
       {/* =============================================
-          PRICING TIERS — 2x2 grid
+          PRICING TIERS: four cards, a short list each
           ============================================= */}
-      <section className="py-20 lg:py-28">
+      <section className="py-20 lg:py-28 border-t border-ink/15">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {packages.map((pkg) => {
               const isSpark = pkg.slug === "spark";
               return (
                 <div
                   key={pkg.slug}
-                  className={`rounded-card p-8 lg:p-10 flex flex-col ${
-                    isSpark ? "lift border-[1.5px] border-ink bg-molten-fill" : "glass-card"
+                  className={`flex flex-col rounded-card border-[1.5px] p-8 lg:p-10 ${
+                    isSpark ? "border-ink bg-molten-soft" : "border-ink/20 bg-paper"
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-8">
-                    <span className={`text-xs uppercase tracking-[0.3em] ${isSpark ? "text-white/90" : "text-muted"}`}>
-                      Tier {pkg.tier}
-                    </span>
-                    {pkg.badge && (
-                      <span
-                        className={`text-xs uppercase tracking-widest px-3 py-1 font-bold rounded-full ${
-                          isSpark ? "bg-ink text-white -rotate-2" : "border border-ink/20 text-ink-soft"
-                        }`}
-                      >
-                        {pkg.badge}
-                      </span>
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-heading text-3xl font-bold tracking-tight text-ink">{pkg.name}</h2>
+                    {pkg.badge && <span className="sticker">{pkg.badge}</span>}
+                  </div>
+                  <p className="mt-2 text-base text-body">{pkg.headline}</p>
+                  <div className="mt-6">
+                    {pkg.pricePrefix && (
+                      <span className="block text-xs uppercase tracking-[0.14em] text-muted">{pkg.pricePrefix}</span>
+                    )}
+                    <div className="font-heading text-5xl font-bold tracking-[-0.04em] text-ink">{pkg.price}</div>
+                    {pkg.slug in monthlyFrom && (
+                      <p className="mt-2 text-base text-body">
+                        or from ${websiteMonthlyRate(monthlyFrom[pkg.slug], 24)}/mo over 24 months, hosting and care included
+                      </p>
+                    )}
+                    {isSpark && (
+                      <>
+                        <p className="mt-2 text-base text-body">
+                          or <span className="font-semibold text-ink">{SPARK_MONTHLY.name}</span>: $0 down, ${SPARK_MONTHLY.monthly}/mo for{" "}
+                          {SPARK_MONTHLY.months} months, hosting and care included
+                        </p>
+                        <FoundingPriceTag price={SPARK_PRICE} className="mt-3 self-start" />
+                      </>
                     )}
                   </div>
-                  <h2 className={`font-heading text-3xl font-bold tracking-tight ${isSpark ? "text-white" : "text-ink"}`}>{pkg.name}</h2>
-                  <p className={`mt-1 mb-6 text-sm ${isSpark ? "text-white/90" : "text-muted"}`}>{pkg.headline}</p>
-                  {pkg.pricePrefix && (
-                    <span className={`text-xs uppercase tracking-widest block ${isSpark ? "text-white/90" : "text-muted"}`}>
-                      {pkg.pricePrefix}
-                    </span>
-                  )}
-                  <div className={`text-5xl font-heading font-bold tracking-[-0.04em] mb-3 ${isSpark ? "text-white" : "text-ink"}`}>{pkg.price}</div>
-                  {pkg.slug in monthlyFrom && (
-                    <p className={`text-sm mb-3 ${isSpark ? "text-white/90" : "text-ink-soft"}`}>
-                      or from ${websiteMonthlyRate(monthlyFrom[pkg.slug], 24)}/mo over 24 months, hosting and care included
-                    </p>
-                  )}
-                  {isSpark && (
-                    <>
-                      <p className="text-sm text-white mb-3">
-                        or <span className="font-bold">{SPARK_MONTHLY.name}</span>: $0 down, ${SPARK_MONTHLY.monthly}/mo for{" "}
-                        {SPARK_MONTHLY.months} months, hosting and care included
-                      </p>
-                      <FoundingPriceTag price={SPARK_PRICE} className="self-start mb-3" />
-                    </>
-                  )}
-                  <div className={`mt-4 border-t flex-1 ${isSpark ? "border-white/40" : "border-ink/10"}`}>
-                    {pkg.features.map(({ label }) => (
-                      <div
-                        key={label}
-                        className={`flex items-start gap-3 py-3 border-b ${isSpark ? "border-white/40" : "border-ink/10"}`}
-                      >
-                        <span className={`font-bold shrink-0 ${isSpark ? "text-white" : "text-accent-ink"}`} aria-hidden="true">
-                          &#10003;
-                        </span>
-                        <span className={`text-sm ${isSpark ? "text-white" : "text-ink-soft"}`}>{label}</span>
-                      </div>
+                  <ul className="mt-8 flex-1 space-y-3 border-t border-ink/15 pt-6">
+                    {pkg.features.slice(0, 4).map(({ label }) => (
+                      <li key={label} className="flex items-start gap-3 text-base text-ink-soft">
+                        <span className="text-accent-ink font-bold shrink-0" aria-hidden="true">&#10003;</span>
+                        {label}
+                      </li>
                     ))}
-                  </div>
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  </ul>
+                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                     <Link
                       href={pkg.slug === "monument" ? PROPOSAL_HREF : `${CHECKOUT_HREF}?package=${pkg.slug}`}
                       data-track={`Website packages: ${pkg.name} CTA`}
-                      className="btn btn-primary"
+                      className="btn btn-primary min-h-12 px-7"
                     >
                       {pkg.cta}
                     </Link>
                     <Link
                       href={`/packages/website/${pkg.slug}`}
-                      className={`btn btn-glass ${isSpark ? "text-white border-white hover:bg-ink hover:text-white" : ""}`}
+                      className="py-2 text-base font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
                     >
-                      Full details <span className="sr-only">on {pkg.name}</span> &rarr;
+                      See everything included <span className="sr-only">in {pkg.name}</span> &rarr;
                     </Link>
                   </div>
-                  {pkg.exampleCTA && pkg.exampleUrl && (
-                    <a
-                      href={pkg.exampleUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-track="Website package: example"
-                      className={`mt-2 self-start py-2 text-sm font-semibold underline underline-offset-4 decoration-2 ${pkg.slug === "spark" ? "text-white" : "text-ink hover:text-molten-deep"}`}
-                    >
-                      {pkg.exampleCTA} &#8599;
-                    </a>
-                  )}
                 </div>
               );
             })}
@@ -280,135 +253,70 @@ export default function WebsitePackagesPage() {
       </section>
 
       {/* =============================================
-          SHOPIFY STORES
+          SHOPIFY + WORDPRESS: simple lists
           ============================================= */}
       <section id="shopify" className="pb-20 lg:pb-28 scroll-mt-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">Shopify</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">
-            Selling products? Get a Shopify store.
-          </h2>
-          <p className="text-body text-base leading-relaxed max-w-2xl mb-12">
-            When the website&apos;s main job is selling, Shopify is the right tool: checkout,
-            inventory, shipping, and taxes are built in, and you can run the store yourself.
-            Every store is styled to your brand and tested end to end before launch.
-            Shopify&apos;s own monthly plan is separate and paid directly to Shopify. Moving from
-            another platform?{" "}
-            <Link
-              href={SHOPIFY.href}
-              className="font-semibold text-ink underline underline-offset-4 hover:text-molten-deep"
-            >
-              Store migration is {SHOPIFY_MIGRATION.priceLabel}
-            </Link>
-            .
-          </p>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {SHOPIFY_TIERS.map((tier) => (
-              <div key={tier.id} className="glass-card rounded-card p-8 flex flex-col">
-                <div className="flex min-h-7 items-center justify-between gap-3">
-                  <span className="text-xs uppercase tracking-[0.3em] text-muted">Shopify</span>
-                  {tier.badge && <span className="sticker">{tier.badge}</span>}
-                </div>
-                <h3 className="mt-4 font-heading font-bold text-2xl text-ink">{tier.name}</h3>
-                <p className="mt-1 mb-6 text-base text-body">{tier.bestFor}</p>
-                {tier.pricePrefix && (
-                  <span className="text-xs uppercase tracking-widest text-muted block">
-                    {tier.pricePrefix}
-                  </span>
-                )}
-                <div className="text-4xl font-heading font-bold tracking-[-0.04em] text-ink">
-                  {tier.priceLabel}
-                </div>
-                <p className="mt-1 mb-5 text-xs text-muted">Launches in {tier.timeline}</p>
-                <ul className="mt-auto mb-8 flex flex-col gap-2.5 border-t border-ink/10 pt-5">
-                  {tier.includes.slice(0, 4).map((item) => (
-                    <li key={item} className="flex gap-2.5 text-base text-ink-soft">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-molten"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-3">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-14">
+          <div>
+            <p className="eyebrow mb-4">Shopify</p>
+            <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-4 leading-[1.1]">
+              Selling products? Get a Shopify store.
+            </h2>
+            <p className="text-body text-base leading-relaxed mb-6">
+              Checkout, inventory and shipping are built in, and you can run the store yourself.
+              Shopify&apos;s own monthly plan is paid directly to Shopify.
+            </p>
+            <ul className="border-t border-ink/20">
+              {SHOPIFY_TIERS.map((tier) => (
+                <li key={tier.id} className="border-b border-ink/20">
                   <Link
                     href={SHOPIFY.href}
                     data-track={`Website packages: ${tier.name}`}
-                    className="btn btn-glass"
+                    className="flex items-baseline justify-between gap-4 py-4 hover:text-molten-deep"
                   >
-                    Full details <span className="sr-only">on {tier.name}</span> &rarr;
+                    <span className="font-heading text-xl font-bold text-ink">{tier.name}</span>
+                    <span className="text-base text-body">{tier.priceLabel} &rarr;</span>
                   </Link>
-                  <Link href={BUILDER_HREF} className="btn btn-primary">
-                    Build your package
-                  </Link>
-                </div>
-              </div>
-            ))}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-base text-body">
+              Moving from another platform?{" "}
+              <Link href={SHOPIFY.href} className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
+                Store migration is {SHOPIFY_MIGRATION.priceLabel}
+              </Link>
+              .
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* =============================================
-          WORDPRESS
-          ============================================= */}
-      <section className="pb-20 lg:pb-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">WordPress</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">
-            Prefer WordPress? We build it the careful way.
-          </h2>
-          <p className="text-body text-base leading-relaxed max-w-2xl mb-12">
-            Custom-coded sites are our default, but WordPress is the right tool when you want to
-            edit pages yourself, run a blog, or sell with WooCommerce. Every WordPress build uses
-            a lightweight theme and a short list of vetted plugins, and comes with a required care
-            plan from $99/mo. Already have a WordPress site that&apos;s slow, hacked, or broken?{" "}
-            <Link
-              href="/services/wordpress-rescue"
-              className="font-semibold text-ink underline underline-offset-4 hover:text-molten-deep"
-            >
-              Rescue and migration starts at $500
-            </Link>
-            .
-          </p>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {wordpressPackages.map((pkg) => (
-              <div key={pkg.slug} className="glass-card rounded-card p-8 flex flex-col">
-                <span className="text-xs uppercase tracking-[0.3em] text-muted">
-                  Tier {pkg.tier}
-                </span>
-                <h3 className="mt-4 font-heading font-bold text-2xl text-ink">{pkg.name}</h3>
-                <p className="mt-1 mb-6 text-base text-body">{pkg.headline}</p>
-                <span className="text-xs uppercase tracking-widest text-muted block">
-                  {pkg.pricePrefix}
-                </span>
-                <div className="text-4xl font-heading font-bold tracking-[-0.04em] text-ink mb-5">
-                  {pkg.price}
-                </div>
-                <ul className="mt-auto mb-8 flex flex-col gap-2.5 border-t border-ink/10 pt-5">
-                  {pkg.features.slice(0, 4).map(({ label }) => (
-                    <li key={label} className="flex gap-2.5 text-base text-ink-soft">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-molten"
-                      />
-                      {label}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-3">
+          <div>
+            <p className="eyebrow mb-4">WordPress</p>
+            <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-4 leading-[1.1]">
+              Prefer WordPress?
+            </h2>
+            <p className="text-body text-base leading-relaxed mb-6">
+              The right tool when you want to edit pages yourself, run a blog, or sell with WooCommerce.
+              Built on a lightweight theme with vetted plugins and a care plan from $99/mo.
+            </p>
+            <ul className="border-t border-ink/20">
+              {wordpressPackages.map((pkg) => (
+                <li key={pkg.slug} className="border-b border-ink/20">
                   <Link
                     href={`/packages/website/${pkg.slug}`}
-                    className="btn btn-glass"
+                    className="flex items-baseline justify-between gap-4 py-4 hover:text-molten-deep"
                   >
-                    Full details <span className="sr-only">on {pkg.name}</span> &rarr;
+                    <span className="font-heading text-xl font-bold text-ink">{pkg.name}</span>
+                    <span className="text-base text-body">{pkg.price} &rarr;</span>
                   </Link>
-                  <Link href={PROPOSAL_HREF} className="btn btn-primary">
-                    Request a proposal
-                  </Link>
-                </div>
-              </div>
-            ))}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-base text-body">
+              Already have a slow or broken WordPress site?{" "}
+              <Link href="/services/wordpress-rescue" className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
+                Rescue and migration starts at $500
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
@@ -427,15 +335,15 @@ export default function WebsitePackagesPage() {
               <div key={extra.name} className="flex items-start justify-between gap-6 py-5 border-b border-ink/10">
                 <div>
                   {extra.href ? (
-                    <Link href={extra.href} className="text-ink text-sm font-semibold block underline-offset-4 hover:underline">
+                    <Link href={extra.href} className="text-ink text-base font-semibold block underline-offset-4 hover:underline">
                       {extra.name} &rarr;
                     </Link>
                   ) : (
-                    <span className="text-ink text-sm font-semibold block">{extra.name}</span>
+                    <span className="text-ink text-base font-semibold block">{extra.name}</span>
                   )}
-                  <span className="text-muted text-sm mt-1 block">{extra.description}</span>
+                  <span className="text-body text-base mt-1 block">{extra.description}</span>
                 </div>
-                <span className="text-ink font-heading font-semibold text-sm shrink-0">{extra.price}</span>
+                <span className="text-ink font-heading font-semibold text-base shrink-0">{extra.price}</span>
               </div>
             ))}
           </div>
@@ -458,7 +366,7 @@ export default function WebsitePackagesPage() {
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Not sure which one fits?
             </h2>
-            <p className="text-muted text-sm mb-8 max-w-lg">
+            <p className="text-body text-lg leading-relaxed mb-8 max-w-lg">
               Build your package and check out online in about ten minutes, or get an
               itemized quote sheet instantly. Still torn? Tell us about your business
               and James will recommend a tier in a written proposal.

@@ -143,7 +143,7 @@ export default function LandingPage({
           FEATURES
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">{featuresEyebrow}</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-16 max-w-4xl">
             {featuresHeading}
@@ -155,7 +155,7 @@ export default function LandingPage({
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="text-ink font-heading font-bold text-lg mb-3">{feature.title}</h3>
-                <p className="text-body text-sm leading-relaxed">{feature.description}</p>
+                <p className="text-body text-base leading-relaxed">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -166,7 +166,7 @@ export default function LandingPage({
           CHECKLIST
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <h2 className="lg:col-span-5 text-3xl sm:text-4xl font-heading font-bold text-ink">
             {checklistHeading}
           </h2>
@@ -200,7 +200,7 @@ export default function LandingPage({
           ============================================= */}
       {work.length > 0 ? (
         <section className="py-24 lg:py-28">
-          <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+          <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
               <div>
                 <p className="eyebrow mb-4">Recent Work</p>
@@ -269,11 +269,11 @@ export default function LandingPage({
           AUDIT LEAD CAPTURE
           ============================================= */}
       <section id="audit" className="py-24 lg:py-28 scroll-mt-16">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-10">
             <p className="eyebrow mb-4">Free Website Audit</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">{auditHeading}</h2>
-            <p className="text-body text-sm leading-relaxed">
+            <p className="text-body text-base leading-relaxed">
               Enter your URL and get your SEO, speed, design, and accessibility scores in about a
               minute, plus a prioritized fix list. Free, no obligation.
             </p>
@@ -292,13 +292,13 @@ export default function LandingPage({
           <div className="border-t border-ink/10">
             {faqs.map((faq) => (
               <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
                   <span className="pr-6">{faq.q}</span>
                   <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <div className="pb-5 text-body text-sm leading-relaxed">{faq.a}</div>
+                <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
               </details>
             ))}
           </div>
@@ -309,7 +309,7 @@ export default function LandingPage({
           RELATED
           ============================================= */}
       <section className="py-16">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-12">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-12">
           {related.map((group) => (
             <nav key={group.heading} aria-label={group.heading}>
               <p className="eyebrow mb-6">{group.heading}</p>
@@ -333,13 +333,13 @@ export default function LandingPage({
           CTA
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7">
             <p className="eyebrow mb-6">Next Step</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Work directly with the person who&apos;ll build your site.
             </h2>
-            <p className="text-muted text-sm leading-relaxed mb-10 max-w-lg">
+            <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Know what you need? Pick a package, send your details once, and check out online in about
               ten minutes. Not sure yet? Tell James, the founder, about your business and get a written
               proposal with honest advice, even if you don&apos;t hire us. No meetings required.
@@ -375,7 +375,7 @@ export default function LandingPage({
 
           {/* Visible name, area, phone, and hours, matching the Google
               Business Profile word for word (see lib/site-facts.ts). */}
-          <address className="lg:col-span-5 glass rounded-card p-8 not-italic text-sm text-body leading-relaxed">
+          <address className="lg:col-span-5 glass rounded-card p-8 not-italic text-base text-body leading-relaxed">
             <p className="font-heading font-bold text-ink text-lg">Foundry Frame</p>
             <p>Lorain, OH 44053</p>
             <p className="mt-1 text-muted">Serving {serviceArea}</p>
