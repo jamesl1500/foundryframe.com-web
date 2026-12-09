@@ -288,7 +288,7 @@ export default function PrintShopPage() {
           WHAT'S INCLUDED
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">What&apos;s Included</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6 max-w-4xl">
             Everything you hand to customers, designed and printed
@@ -306,7 +306,7 @@ export default function PrintShopPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-molten-deep mb-4">
                   {item.spec}
                 </p>
-                <p className="text-body text-sm leading-relaxed">{item.description}</p>
+                <p className="text-body text-base leading-relaxed">{item.description}</p>
                 {item.included && (
                   <p className="mt-auto pt-5 font-heading font-bold text-ink">{item.included}</p>
                 )}
@@ -327,7 +327,7 @@ export default function PrintShopPage() {
           PRINT KITS
           ============================================= */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">Print Kits</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6 max-w-4xl">
             Three kits, from a first box of cards to a full brand launch
@@ -351,7 +351,7 @@ export default function PrintShopPage() {
                 </p>
                 <ul className="mt-5 space-y-1.5">
                   {kit.contents.map(({ quantity, item }) => (
-                    <li key={item} className="flex items-baseline gap-2 text-sm text-ink-soft">
+                    <li key={item} className="flex items-baseline gap-2 text-base text-ink-soft">
                       <span className="font-heading font-bold text-molten-deep">{quantity}</span>
                       {item}
                     </li>
@@ -371,7 +371,7 @@ export default function PrintShopPage() {
           THE SPARK + PRINT SHOP
           ============================================= */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="overflow-hidden rounded-panel border-[1.5px] border-ink bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16">
               <span className="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white -rotate-2">
@@ -436,7 +436,7 @@ export default function PrintShopPage() {
                   </div>
                   <ul className="mt-2 space-y-1.5">
                     {group.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                      <li key={item} className="flex items-start gap-2.5 text-base text-ink-soft">
                         <span aria-hidden="true" className="text-accent-ink font-bold">&#10003;</span>
                         {item}
                       </li>
@@ -457,13 +457,13 @@ export default function PrintShopPage() {
           HOW IT WORKS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-4">How It Works</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6">
               From your brand to your hands
             </h2>
-            <p className="text-muted text-sm leading-relaxed max-w-sm">
+            <p className="text-body text-base leading-relaxed max-w-sm">
               Print Shop runs alongside your package, so your print pieces are ready when your
               site goes live.
             </p>
@@ -474,7 +474,7 @@ export default function PrintShopPage() {
                 <span className="text-xs font-mono text-body pt-1">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="text-ink font-heading font-bold text-lg mb-2">{item.step}</h3>
-                  <p className="text-muted text-sm leading-relaxed">{item.description}</p>
+                  <p className="text-body text-base leading-relaxed">{item.description}</p>
                 </div>
               </li>
             ))}
@@ -486,7 +486,7 @@ export default function PrintShopPage() {
           WORKS WITH EVERY PACKAGE
           ============================================= */}
       <section className="py-16 lg:py-20">
-        <nav aria-label="Packages that include Print Shop" className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <nav aria-label="Packages that include Print Shop" className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">Works With Every Package</p>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-10 max-w-3xl">
             Add Print Shop to any package for {PRINT_SHOP.priceLabel}, or get it free with a launch bundle
@@ -520,13 +520,13 @@ export default function PrintShopPage() {
           <div className="border-t border-ink/10">
             {PRINT_SHOP_FAQS.map((faq) => (
               <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
                   <span className="pr-6">{faq.q}</span>
                   <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <div className="pb-5 text-body text-sm leading-relaxed">{faq.a}</div>
+                <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
               </details>
             ))}
           </div>
@@ -539,13 +539,13 @@ export default function PrintShopPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">Next Step</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Launch online and in print.
             </h2>
-            <p className="text-muted text-sm leading-relaxed mb-10 max-w-lg">
+            <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Start with The Spark, add Print Shop for {PRINT_SHOP.priceLabel}, and get a website,
               business cards, postcards, envelopes, and brochures that all look like they belong
               together.
