@@ -63,8 +63,8 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
   {
     id: "shopify-growth",
     name: "Shopify Growth",
-    price: 3500,
-    priceLabel: "$3,500",
+    price: 2250,
+    priceLabel: "$2,250",
     pricePrefix: "Starting at",
     timeline: "5–7 weeks",
     bestFor: "Growing brands with a bigger catalog or a store that has outgrown its theme",
@@ -82,8 +82,8 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
   {
     id: "shopify-custom",
     name: "Shopify Custom Theme",
-    price: 6000,
-    priceLabel: "$6,000",
+    price: 3500,
+    priceLabel: "$3,500",
     pricePrefix: "Starting at",
     timeline: "8–12 weeks",
     bestFor: "Established brands that need a one-of-a-kind store or custom integrations",
@@ -110,7 +110,7 @@ export const SHOPIFY_MIGRATION = {
 export const SHOPIFY_FAQS = [
   {
     q: "How much does a Shopify store cost?",
-    a: "Shopify Launch starts at $1,500, Shopify Growth at $3,500, and a custom Shopify theme at $6,000. Moving an existing store is $750 for up to 250 products. Shopify's own plan is separate and paid to Shopify; most small stores start on the Basic plan.",
+    a: "Shopify Launch starts at $1,500, Shopify Growth at $2,250, and a custom Shopify theme at $3,500. Moving an existing store is $750 for up to 250 products. Shopify's own plan is separate and paid to Shopify; most small stores start on the Basic plan.",
   },
   {
     q: "Do I pay Shopify separately?",
