@@ -7,6 +7,7 @@ import { locations } from "@/lib/seo/locations";
 import { PUBLIC_SITE_URL as SITE_URL } from "@/lib/seo/schema";
 import { launchBundles } from "@/lib/packages/launch";
 import { allWebsitePackages } from "@/lib/packages/website";
+import { SHOPIFY_TIERS, shopifyTierHref } from "@/lib/packages/shopify";
 
 /* Reads from the Supabase CMS. Admin saves refresh this page right away
    (see lib/cms/revalidate.ts); this is the fallback for other edits. */
@@ -88,6 +89,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
     ...allWebsitePackages.map(({ slug }) => `/packages/website/${slug}`),
     ...launchBundles.map(({ slug }) => `/packages/launch/${slug}`),
+    ...SHOPIFY_TIERS.map(shopifyTierHref),
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: LANDING_CONTENT_UPDATED,

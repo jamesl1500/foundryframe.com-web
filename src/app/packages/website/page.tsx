@@ -14,7 +14,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { PRINT_SHOP } from "@/lib/packages/print-shop";
-import { SHOPIFY, SHOPIFY_MIGRATION, SHOPIFY_TIERS } from "@/lib/packages/shopify";
+import { SHOPIFY, SHOPIFY_MIGRATION, SHOPIFY_TIERS, shopifyTierHref } from "@/lib/packages/shopify";
 import { websitePackages as packages, wordpressPackages } from "@/lib/packages/website";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import { absoluteUrl, breadcrumbList } from "@/lib/seo/schema";
@@ -270,7 +270,7 @@ export default function WebsitePackagesPage() {
               {SHOPIFY_TIERS.map((tier) => (
                 <li key={tier.id} className="border-b border-ink/20">
                   <Link
-                    href={SHOPIFY.href}
+                    href={shopifyTierHref(tier)}
                     data-track={`Website packages: ${tier.name}`}
                     className="flex items-baseline justify-between gap-4 py-4 hover:text-molten-deep"
                   >

@@ -26,6 +26,16 @@ export type ShopifyTier = {
   summary: string;
   includes: string[];
   badge: string | null;
+  /** URL slug for the tier's own page, /packages/shopify/<slug>. */
+  slug: "launch" | "growth" | "custom-theme";
+  /** One-line headline for the tier page and share image. */
+  headline: string;
+  metaTitle: string;
+  metaDescription: string;
+  /** Two short paragraphs for the top of the tier page. */
+  intro: readonly string[];
+  /** Questions answered on this tier's page (rendered with FAQPage schema). */
+  faqs: ReadonlyArray<{ q: string; a: string }>;
 };
 
 export const SHOPIFY = {
@@ -59,6 +69,33 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
       "A 1-hour training call and a recorded walkthrough",
     ],
     badge: null,
+    slug: "launch",
+    headline: "Your first Shopify store, styled to your brand and ready to sell",
+    metaTitle: "Shopify Launch: Store Setup from $1,500",
+    metaDescription:
+      "Shopify Launch from $1,500: a Shopify store styled to your brand, up to 25 products loaded, payments, shipping, taxes and domain set up, live in 3–4 weeks.",
+    intro: [
+      "Shopify Launch is the fastest way to open your own online store. We style a Shopify theme to your brand, load up to 25 products, and set up payments, shipping, taxes and your domain, so you can take orders on day one.",
+      "It's built for makers and new product brands moving off Etsy, Instagram DMs or market tables. The store lives in your own Shopify account, and you get a walkthrough so you can run it yourself.",
+    ],
+    faqs: [
+      {
+        q: "How much does Shopify Launch cost?",
+        a: "Shopify Launch starts at $1,500. Shopify's own monthly plan and card fees are separate and paid directly to Shopify. You get a firm price in a written proposal before any work starts.",
+      },
+      {
+        q: "How long does it take?",
+        a: "Most Shopify Launch stores go live in 3–4 weeks, once we have your products, photos and logo.",
+      },
+      {
+        q: "What if I have more than 25 products?",
+        a: "Shopify Growth covers up to 100 products with filters, or we can quote extra product loading on Launch. If you're moving an existing store, the migration add-on moves up to 250 products for $750.",
+      },
+      {
+        q: "Do I need a logo first?",
+        a: "It helps. If you don't have one yet, the Ignite launch bundle builds your logo and brand from scratch and includes a Shopify Launch store.",
+      },
+    ],
   },
   {
     id: "shopify-growth",
@@ -78,6 +115,33 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
       "On-page SEO and a speed pass before launch",
     ],
     badge: "Most popular",
+    slug: "growth",
+    headline: "A bigger, faster Shopify store for brands that are growing",
+    metaTitle: "Shopify Growth: Custom Store from $3,500",
+    metaDescription:
+      "Shopify Growth from $3,500: custom-designed theme sections, up to 100 products with filters, abandoned-cart emails, SEO and a speed pass. Live in 5–7 weeks.",
+    intro: [
+      "Shopify Growth is for brands with a bigger catalog, or a store that has outgrown its theme. It includes everything in Shopify Launch, plus custom-designed sections, up to 100 products with filters, and the email flows that bring shoppers back.",
+      "We also set up subscriptions, bundles or wholesale if you need them, and finish with on-page SEO and a speed pass, so the store is ready to scale.",
+    ],
+    faqs: [
+      {
+        q: "How much does Shopify Growth cost?",
+        a: "Shopify Growth starts at $3,500. Shopify's own monthly plan and app fees are separate and paid directly to Shopify. You get a firm price in writing before any work starts.",
+      },
+      {
+        q: "How is Growth different from Launch?",
+        a: "Launch styles a theme and loads up to 25 products. Growth adds custom-designed sections, up to 100 products with collections and filters, welcome and abandoned-cart emails, subscriptions or wholesale if needed, and an SEO and speed pass.",
+      },
+      {
+        q: "Can you redesign my existing Shopify store?",
+        a: "Yes. Growth works well for stores that have outgrown their theme. We keep your products, customers and orders, and rebuild the design around them.",
+      },
+      {
+        q: "How long does it take?",
+        a: "Most Shopify Growth stores launch in 5–7 weeks, depending on catalog size and any subscriptions or wholesale setup.",
+      },
+    ],
   },
   {
     id: "shopify-custom",
@@ -96,8 +160,42 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
       "Accessibility and performance testing",
     ],
     badge: null,
+    slug: "custom-theme",
+    headline: "A one-of-a-kind Shopify theme, designed and coded from scratch",
+    metaTitle: "Custom Shopify Theme Design from $6,000",
+    metaDescription:
+      "Custom Shopify theme design and development from $6,000: unique product and cart layouts, POS and inventory integrations, large catalogs and B2B pricing.",
+    intro: [
+      "A Custom Theme is a Shopify store designed and coded from scratch for your brand. Product pages, collections and the cart are laid out around how your customers shop, not around a template's limits.",
+      "It's built for established brands that need integrations with POS, inventory or fulfillment tools, large catalogs, or B2B and wholesale pricing. Every custom theme is scoped in a written proposal.",
+    ],
+    faqs: [
+      {
+        q: "How much does a custom Shopify theme cost?",
+        a: "Custom Shopify themes start at $6,000. The final price depends on the pages, integrations and catalog size, and you get it in a written proposal before any work starts.",
+      },
+      {
+        q: "Why choose a custom theme over a premium one?",
+        a: "A premium theme is a fast, solid start. A custom theme makes sense when your brand needs layouts, features or integrations a theme can't do cleanly, or when speed and accessibility matter at scale.",
+      },
+      {
+        q: "Can you connect my POS, inventory or fulfillment tools?",
+        a: "Yes. Integrations with your POS, inventory or fulfillment tools are part of the Custom Theme scope, and we test them end to end before launch.",
+      },
+      {
+        q: "How long does it take?",
+        a: "Most custom themes take 8–12 weeks from approved design to launch.",
+      },
+    ],
   },
 ];
+
+/** A Shopify tier by its page slug (launch, growth, custom-theme). */
+export function getShopifyTier(slug: string) {
+  return SHOPIFY_TIERS.find((tier) => tier.slug === slug);
+}
+
+export const shopifyTierHref = (tier: Pick<ShopifyTier, "slug">) => `${SHOPIFY.href}/${tier.slug}`;
 
 export const SHOPIFY_MIGRATION = {
   name: "Store migration",
