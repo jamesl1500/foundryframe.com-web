@@ -186,6 +186,67 @@ const SHOPIFY_PLANS: readonly AdPlan[] = [
   },
 ];
 
+
+/* --- One ad page per Shopify tier: /go/shopify-launch, -growth, -custom-theme ---
+   Same layout as /go/shopify, focused on one tier. Prices, timelines and
+   what's included come from lib/packages/shopify.ts. */
+type ShopifyTierFunnelInput = {
+  tier: (typeof SHOPIFY_TIERS)[number];
+  eyebrow: string;
+  headline: string;
+  subhead: string;
+  problems: Funnel["problems"];
+  /** The neighbouring tier shown as the second price option. */
+  alternative: (typeof SHOPIFY_TIERS)[number];
+  alternativeDetail: string;
+  extraFaq: { question: string; answer: string };
+};
+
+function shopifyTierFunnel(input: ShopifyTierFunnelInput): Funnel {
+  const { tier, alternative } = input;
+  const isCustom = tier.slug === "custom-theme";
+  return {
+    slug: `shopify-${tier.slug}`,
+    title: tier.metaTitle,
+    description: tier.metaDescription,
+    eyebrow: input.eyebrow,
+    headline: input.headline,
+    subhead: input.subhead,
+    problems: input.problems,
+    includes: tier.includes,
+    plans: [
+      { name: tier.name, amount: `From ${tier.priceLabel}`, detail: `${tier.summary} About ${tier.timeline}.` },
+      { name: alternative.name, amount: `From ${alternative.priceLabel}`, detail: input.alternativeDetail },
+      SHOPIFY_PLANS[SHOPIFY_PLANS.length - 1],
+    ],
+    builderLabel: "Pick your store package online",
+    budgetBody: "Tell us what you can spend, and we'll work with you to get your store open at a price that fits.",
+    steps: [
+      { title: "Send your link", body: "Your current store, Etsy shop, Instagram or website. It takes about 30 seconds." },
+      {
+        title: isCustom ? "Get a scoped proposal" : "Get a plan",
+        body: isCustom
+          ? "James reviews your catalog, integrations and goals, and sends a written proposal with scope, price and timeline."
+          : "James looks at what you sell and emails you a short plan and a firm price. No call needed.",
+      },
+      { title: "Open the store", body: `We build it, load your products, test real orders, and launch, usually in ${tier.timeline}.` },
+    ],
+    faqs: [
+      { question: "How much does it cost?", answer: tier.faqs[0].a },
+      { question: "Do I pay Shopify separately?", answer: SHOPIFY_FEE_ANSWER },
+      input.extraFaq,
+      { question: "How long does it take?", answer: tier.faqs.find((f) => f.q === "How long does it take?")?.a ?? `Usually ${tier.timeline}.` },
+    ],
+    form: {
+      heading: isCustom ? "Get your custom theme proposal" : `Get your ${tier.name} plan`,
+      body: "No call needed to start. Send your link and James will email you a plan and a firm price.",
+      linkLabel: "Your store, shop or Instagram *",
+      linkPlaceholder: "yourbrand.com or etsy.com/shop/yourbrand",
+      submitLabel: isCustom ? "Send me a proposal" : "Send me a plan",
+    },
+  };
+}
+
 /** Ignite, Velocity and Ascend, with what makes each one different. */
 const bundlePlan = (b: typeof IGNITE, detail: string): AdPlan => ({
   name: b.name,
@@ -488,6 +549,84 @@ export const funnels: readonly Funnel[] = [
       submitLabel: "Send me a plan",
     },
   },
+  shopifyTierFunnel({
+    tier: SHOPIFY_LAUNCH,
+    eyebrow: "For makers and new product brands opening their first store",
+    headline: "Open your own Shopify store in about a month.",
+    subhead: `${SHOPIFY_LAUNCH.name} styles a Shopify theme to your brand, loads up to 25 products, and sets up payments, shipping and taxes, from ${SHOPIFY_LAUNCH.priceLabel}. Move off Etsy or DMs and keep every sale.`,
+    problems: [
+      {
+        title: "Marketplace fees on every sale",
+        body: "Etsy and Amazon take a cut, list competitors next to you, and keep your customers' details. Your own store keeps all three.",
+      },
+      {
+        title: "Setup eats your evenings",
+        body: "Themes, apps, shipping rules, taxes and policies. A missed setting shows up later as a lost order.",
+      },
+      {
+        title: "A default theme doesn't build trust",
+        body: "Shoppers who just found you need a store that looks like a real brand before they buy for the first time.",
+      },
+    ],
+    alternative: SHOPIFY_GROWTH,
+    alternativeDetail: "More than 25 products, custom sections, and abandoned-cart emails.",
+    extraFaq: {
+      question: "Can I keep selling on Etsy?",
+      answer: "Yes. Plenty of brands keep a marketplace shop for discovery and send repeat customers to their own store, where there's no marketplace cut.",
+    },
+  }),
+  shopifyTierFunnel({
+    tier: SHOPIFY_GROWTH,
+    eyebrow: "For growing brands that have outgrown their store",
+    headline: "A Shopify store built to grow with your catalog.",
+    subhead: `${SHOPIFY_GROWTH.name} adds custom-designed sections, up to 100 products with filters, and abandoned-cart emails, from ${SHOPIFY_GROWTH.priceLabel}. Built to sell more to the shoppers you already have.`,
+    problems: [
+      {
+        title: "Shoppers can't find the right product",
+        body: "As the catalog grows, a basic theme turns into endless scrolling. Collections and filters get people to the right product fast.",
+      },
+      {
+        title: "Carts left behind",
+        body: "Most visitors leave without buying. Welcome and abandoned-cart emails bring a share of them back without more ad spend.",
+      },
+      {
+        title: "The theme is holding you back",
+        body: "Workarounds, slow pages and sections that don't fit your products. Custom sections fix the look and the speed.",
+      },
+    ],
+    alternative: SHOPIFY_CUSTOM,
+    alternativeDetail: "A theme designed from scratch, with POS, inventory or B2B integrations.",
+    extraFaq: {
+      question: "Can you redesign my existing Shopify store?",
+      answer: "Yes. We keep your products, customers and orders, and rebuild the design and email flows around them.",
+    },
+  }),
+  shopifyTierFunnel({
+    tier: SHOPIFY_CUSTOM,
+    eyebrow: "For established brands that need a one-of-a-kind store",
+    headline: "A custom Shopify theme, designed around your brand.",
+    subhead: `A Shopify theme designed and coded from scratch, with custom product and cart layouts and integrations with your POS or inventory tools, from ${SHOPIFY_CUSTOM.priceLabel}. Scoped in a written proposal.`,
+    problems: [
+      {
+        title: "Every store looks the same",
+        body: "Premium themes are everywhere. A custom theme gives your brand layouts and details shoppers won't see on a competitor's store.",
+      },
+      {
+        title: "Your tools don't talk to each other",
+        body: "POS, inventory and fulfillment in separate places means manual work and overselling. We connect them to the store.",
+      },
+      {
+        title: "Wholesale and big catalogs need more",
+        body: "B2B pricing, large catalogs and custom product options push a theme past its limits. A custom build handles them cleanly.",
+      },
+    ],
+    alternative: SHOPIFY_GROWTH,
+    alternativeDetail: "Custom sections on a premium theme, up to 100 products, and email flows.",
+    extraFaq: {
+      question: "Why not a premium theme?",
+      answer: "A premium theme is a fast, solid start. A custom theme makes sense when you need layouts, features or integrations a theme can't do cleanly, or speed and accessibility at scale.",
+    },
+  }),
   {
     slug: "brand-launch",
     title: "Brand + Website Launch Bundles for New Businesses",
