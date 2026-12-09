@@ -31,9 +31,11 @@ type HowWeWorkProps = {
   proposalHref?: string;
   /** Analytics label prefix for the section's links. */
   trackLabel?: string;
+  /** Section label, e.g. a numbered "05 · How we work" on the homepage. */
+  eyebrow?: string;
 };
 
-export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "How we work" }: HowWeWorkProps) {
+export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "How we work", eyebrow = "How we work" }: HowWeWorkProps) {
   const notes = [
     {
       title: "One place to follow progress",
@@ -82,7 +84,7 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <FadeIn className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="eyebrow">How we work</span>
+            <span className="eyebrow">{eyebrow}</span>
             <h2
               id="how-we-work-heading"
               className="mt-4 max-w-3xl text-4xl sm:text-5xl font-heading font-bold tracking-[-0.035em] leading-[1.05] text-ink"

@@ -26,6 +26,7 @@ import ContactForm from "@/components/ContactForm";
 import { BrowserDemo, PhoneDemo } from "@/components/DemoSiteMockups";
 import HowWeWork from "@/components/HowWeWork";
 import FadeIn from "@/components/motion/FadeIn";
+import Image from "next/image";
 import WorkCard from "@/components/WorkCard";
 import { BOOKING_URL } from "@/lib/analytics";
 import { getPublishedCaseStudies } from "@/lib/cms/public-data";
@@ -103,47 +104,83 @@ export default async function Home() {
   return (
     <>
       {/* =============================================
-          HERO — short headline, one sentence, one button
+          HERO — a bold, warm ink panel that grabs attention
           ============================================= */}
-      <section className="pt-40 pb-20 lg:pt-52 lg:pb-28">
-        <div className={WRAP}>
-          {/* Static (no FadeIn) so the headline, the page's LCP element, paints immediately. */}
-          <h1 className="max-w-4xl font-heading font-bold text-ink text-5xl sm:text-6xl lg:text-7xl tracking-[-0.04em] leading-[1.02]">
-            <span className="block mb-6 text-base sm:text-lg font-semibold tracking-normal text-muted leading-snug">
-              Foundry Frame<span className="sr-only">{": "}</span>
-              <span aria-hidden="true" className="mx-2 text-molten-deep before:content-['/']" />
-              Ohio Web Design &amp; Branding Agency
-              <span className="sr-only">{" — "}</span>
-            </span>
-            Websites that bring in{" "}
-            <em className="serif-accent text-molten-deep">more customers.</em>
-          </h1>
-          <p className="mt-8 max-w-2xl text-body text-xl leading-relaxed">
-            Custom websites, logos and print for small businesses. Pick a
-            package, fill out one form, and check out online. No sales calls.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href={HERO_PRIMARY_CTA.href} data-track="Home hero: start a project" className="btn btn-primary min-h-14 px-8 text-base">
-              {HERO_PRIMARY_CTA.label} <span aria-hidden="true">&rarr;</span>
-            </Link>
-            <Link
-              href={`/packages/website/${spark.slug}`}
-              data-track="Home hero: The Spark"
-              className="text-base font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
-            >
-              Websites from {spark.price} &rarr;
-            </Link>
-          </div>
-        </div>
+      <section className="pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-24">
+        <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-10">
+          <div className="on-dark relative isolate overflow-hidden rounded-panel bg-ink text-white">
+            {/* Warm glow behind the headline */}
+            <div
+              aria-hidden="true"
+              className="absolute -left-40 -top-40 -z-10 h-[36rem] w-[36rem] rounded-full bg-molten opacity-25 blur-[120px]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -right-24 bottom-[-12rem] -z-10 h-[30rem] w-[30rem] rounded-full bg-molten-fill opacity-30 blur-[120px]"
+            />
 
-        <div className="mt-16 lg:mt-24 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="relative isolate overflow-hidden rounded-panel border-[1.5px] border-ink bg-sand aspect-[4/3] sm:aspect-[16/9]">
-            <div aria-hidden="true" className="paper-grid absolute inset-0 -z-10" />
-            <div className="absolute left-[6%] right-[6%] top-[8%] h-[56%] sm:left-[10%] sm:right-auto sm:w-[58%] sm:h-[80%] lg:left-[14%]">
-              <BrowserDemo preload />
-            </div>
-            <div className="absolute bottom-[6%] right-[8%] aspect-[9/17] w-[30%] sm:w-[18%] lg:right-[14%] lg:w-[14%]">
-              <PhoneDemo />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 px-6 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-24">
+              {/* --- Copy --- */}
+              <div className="lg:col-span-7">
+                <p className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/5 py-1.5 pl-2 pr-4 text-sm text-white/90">
+                  <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
+                    <span className="absolute inset-0 rounded-full bg-molten motion-safe:animate-ping opacity-60" />
+                    <span className="relative h-2.5 w-2.5 rounded-full bg-molten" />
+                  </span>
+                  A small studio in Lorain, Ohio. Booking new projects.
+                </p>
+
+                {/* Static (no FadeIn) so the headline, the page's LCP element, paints immediately. */}
+                <h1 className="mt-8 font-heading font-bold text-white text-[2.9rem] leading-[1] sm:text-7xl lg:text-[5.6rem] tracking-[-0.045em] lg:leading-[0.95]">
+                  <span className="block mb-6 text-base sm:text-lg font-semibold tracking-normal text-white/70 leading-snug">
+                    Foundry Frame<span className="sr-only">{": "}</span>
+                    <span aria-hidden="true" className="mx-2 text-molten before:content-['/']" />
+                    Ohio Web Design &amp; Branding Agency
+                    <span className="sr-only">{" — "}</span>
+                  </span>
+                  Websites that bring in{" "}
+                  <em className="serif-accent text-molten">more customers.</em>
+                </h1>
+                <p className="mt-8 max-w-xl text-lg sm:text-xl leading-relaxed text-white/80">
+                  Custom websites, logos and print for small businesses, made
+                  by a real person you can talk to. Pick a package, fill out one
+                  form, and check out online.
+                </p>
+                <div className="mt-10 flex flex-wrap items-center gap-3">
+                  <Link href={HERO_PRIMARY_CTA.href} data-track="Home hero: start a project" className="btn btn-molten min-h-14 px-8 text-base">
+                    {HERO_PRIMARY_CTA.label} <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                  <Link
+                    href={`/packages/website/${spark.slug}`}
+                    data-track="Home hero: The Spark"
+                    className="btn btn-ghost-light min-h-14 px-8 text-base"
+                  >
+                    Websites from {spark.price}
+                  </Link>
+                </div>
+                <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm text-white/75">
+                  <li><span className="font-semibold text-white">Hand-coded</span>, never a template</li>
+                  <li>Live in <span className="font-semibold text-white">{spark.timeline}</span></li>
+                  <li><span className="font-semibold text-white">You own</span> everything</li>
+                </ul>
+              </div>
+
+              {/* --- Visual: a demo site with a review pinned to it --- */}
+              <div className="lg:col-span-5 relative min-h-[20rem] sm:min-h-[26rem] lg:min-h-0">
+                <div className="absolute inset-x-0 top-0 h-[78%] rotate-[1.5deg] lg:top-6">
+                  <BrowserDemo preload />
+                </div>
+                {kindWords[0] && (
+                  <figure className="absolute bottom-0 left-0 w-[85%] sm:w-[70%] -rotate-2 rounded-card border-[1.5px] border-ink bg-paper p-5 text-ink shadow-[6px_6px_0_var(--color-molten)]">
+                    <p className="text-molten-deep tracking-[0.15em] text-sm" role="img" aria-label={`${kindWords[0].rating} out of 5 stars`}>
+                      {"★".repeat(kindWords[0].rating)}
+                    </p>
+                    <blockquote className="mt-2 font-heading text-lg leading-snug">&ldquo;{kindWords[0].quote}&rdquo;</blockquote>
+                    <figcaption className="mt-2 text-sm text-muted">{kindWords[0].name} &middot; Google review</figcaption>
+                  </figure>
+                )}
+                <span className="sticker absolute right-2 top-[-0.75rem] z-10 lg:top-0">From {spark.price}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -156,7 +193,7 @@ export default async function Home() {
         <div className={WRAP}>
           <FadeIn className="mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <span className="eyebrow">Our work</span>
+              <span className="eyebrow">01 &middot; Our work</span>
               <h2 id="work-heading" className={H2}>Recent projects</h2>
             </div>
             <Link href="/case-studies" data-track="Home work: see all" className="text-base font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
@@ -187,12 +224,57 @@ export default async function Home() {
       </section>
 
       {/* =============================================
+          MEET JAMES — the person behind the studio
+          ============================================= */}
+      <section aria-labelledby="meet-heading" className={`${SECTION} border-t border-ink/15 bg-sand/60`}>
+        <div className={`${WRAP} grid grid-cols-1 md:grid-cols-12 gap-12 items-center`}>
+          <FadeIn className="md:col-span-5">
+            <figure className="relative mx-auto max-w-sm -rotate-2">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-card border-[1.5px] border-ink bg-sand shadow-[8px_8px_0_var(--color-molten)]">
+                <Image
+                  src="/james-latten.jpg"
+                  alt="James Latten, founder of Foundry Frame"
+                  fill
+                  sizes="(min-width: 768px) 24rem, 80vw"
+                  className="object-cover"
+                />
+              </div>
+            </figure>
+          </FadeIn>
+          <FadeIn delay={0.1} className="md:col-span-7">
+            <span className="eyebrow">02 &middot; Meet the studio</span>
+            <h2 id="meet-heading" className={H2}>
+              Hi, I&apos;m James. <em className="serif-accent text-molten-deep">Nice to meet you.</em>
+            </h2>
+            <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-body">
+              <p>
+                Foundry Frame is my studio in Lorain, Ohio. I design and build
+                every site myself, so you always know who&apos;s working on your
+                project and who to call.
+              </p>
+              <p>
+                I keep things simple: clear prices, plain updates in writing,
+                and a site you own when we&apos;re done.
+              </p>
+            </div>
+            <p className="mt-6 font-heading text-base text-ink">
+              <span className="font-semibold">James Latten</span>
+              <span className="text-muted"> &middot; Founder, designer &amp; developer</span>
+            </p>
+            <Link href="/about" data-track="Home meet: about" className="btn btn-glass mt-8 min-h-12 px-6">
+              More about the studio &rarr;
+            </Link>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* =============================================
           WHAT WE DO — four plain columns
           ============================================= */}
       <section id="capabilities" aria-labelledby="capabilities-heading" className={`${SECTION} border-t border-ink/15 bg-paper scroll-mt-28`}>
         <div className={WRAP}>
           <FadeIn className="mb-14">
-            <span className="eyebrow">What we do</span>
+            <span className="eyebrow">03 &middot; What we do</span>
             <h2 id="capabilities-heading" className={H2}>
               Your website and brand, <em className="serif-accent text-molten-deep">one studio.</em>
             </h2>
@@ -222,7 +304,7 @@ export default async function Home() {
         <div className={WRAP}>
           <FadeIn className="mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <span className="eyebrow">Website packages</span>
+              <span className="eyebrow">04 &middot; Pricing</span>
               <h2 id="packages-heading" className={H2}>Pick a package. Start today.</h2>
               <p className="mt-5 max-w-xl text-body text-lg leading-relaxed">
                 Every site is designed from scratch and hand-coded. Start small
@@ -286,7 +368,7 @@ export default async function Home() {
       {/* =============================================
           HOW WE WORK
           ============================================= */}
-      <HowWeWork proposalHref="#start" trackLabel="Home how we work" />
+      <HowWeWork proposalHref="#start" trackLabel="Home how we work" eyebrow="05 · How it works" />
 
       {/* =============================================
           KIND WORDS
@@ -294,7 +376,7 @@ export default async function Home() {
       {kindWords.length > 0 && (
         <section aria-labelledby="kind-words-heading" className={`${SECTION} border-t border-ink/15`}>
           <div className={WRAP}>
-            <span className="eyebrow">Kind words</span>
+            <span className="eyebrow">06 &middot; Kind words</span>
             <h2 id="kind-words-heading" className="sr-only">What clients say</h2>
             <div className="mt-10 grid grid-cols-1 gap-14 lg:grid-cols-2">
               {kindWords.map((item) => (
@@ -325,7 +407,7 @@ export default async function Home() {
         <div className={WRAP}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14">
             <FadeIn className="lg:col-span-5">
-              <span className="eyebrow">Start a project</span>
+              <span className="eyebrow">07 &middot; Say hello</span>
               <h2 id="start-heading" className={H2}>
                 Tell us what you&apos;re <em className="serif-accent text-molten-deep">building.</em>
               </h2>
