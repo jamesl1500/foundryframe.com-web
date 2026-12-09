@@ -16,7 +16,7 @@ import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { BOOKING_URL } from "@/lib/analytics";
 import { PRINT_SHOP } from "@/lib/packages/print-shop";
-import { SHOPIFY, SHOPIFY_FAQS, SHOPIFY_MIGRATION, SHOPIFY_TIERS } from "@/lib/packages/shopify";
+import { SHOPIFY, SHOPIFY_FAQS, SHOPIFY_MIGRATION, SHOPIFY_TIERS, shopifyTierHref } from "@/lib/packages/shopify";
 import {
   AREA_SERVED,
   ORGANIZATION_ID,
@@ -200,7 +200,14 @@ export default function ShopifyPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-auto pt-6 text-xs text-muted">Best for: {tier.bestFor}</p>
+                <p className="mt-auto pt-6 text-sm text-muted">Best for: {tier.bestFor}</p>
+                <Link
+                  href={shopifyTierHref(tier)}
+                  data-track={`Shopify tiers: ${tier.name}`}
+                  className="mt-5 self-start py-2 text-base font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
+                >
+                  See {tier.name} <span aria-hidden="true">&rarr;</span>
+                </Link>
               </div>
             ))}
           </div>
