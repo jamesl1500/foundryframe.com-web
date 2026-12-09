@@ -226,7 +226,7 @@ export default function MaintenancePlansPage() {
           PLAN CARDS — 3 columns
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
             {/* ---- Steady (dark) ---- */}
@@ -240,7 +240,7 @@ export default function MaintenancePlansPage() {
               )}
               <div className="text-4xl font-heading font-bold text-ink mb-2">{plans[0].price}</div>
               <p className="text-xs italic text-muted mb-4">&ldquo;{plans[0].tagline}&rdquo;</p>
-              <p className="text-sm text-body leading-relaxed mb-8">{plans[0].description}</p>
+              <p className="text-base text-body leading-relaxed mb-8">{plans[0].description}</p>
               <div className="border-t border-ink/10 flex-1">
                 {plans[0].features.map((f) => (
                   <div key={f} className="flex items-start gap-3 py-3 border-b border-ink/10">
@@ -302,7 +302,7 @@ export default function MaintenancePlansPage() {
               )}
               <div className="text-4xl font-heading font-bold text-ink mb-2">{plans[2].price}</div>
               <p className="text-xs italic text-muted mb-4">&ldquo;{plans[2].tagline}&rdquo;</p>
-              <p className="text-sm text-body leading-relaxed mb-8">{plans[2].description}</p>
+              <p className="text-base text-body leading-relaxed mb-8">{plans[2].description}</p>
               <div className="border-t border-ink/10 flex-1">
                 {plans[2].features.map((f) => (
                   <div key={f} className="flex items-start gap-3 py-3 border-b border-ink/10">
@@ -337,13 +337,13 @@ export default function MaintenancePlansPage() {
           <div className="border-t border-ink/10">
             {faqs.map((faq) => (
               <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
                   <span className="pr-6">{faq.q}</span>
                   <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <div className="pb-5 text-body text-sm leading-relaxed">
+                <div className="pb-5 text-body text-base leading-relaxed">
                   {faq.a}
                 </div>
               </details>
@@ -366,7 +366,7 @@ export default function MaintenancePlansPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Already a client?

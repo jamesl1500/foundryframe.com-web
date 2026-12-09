@@ -103,7 +103,7 @@ export default async function CaseStudiesPage() {
       />
 
       <section className="pb-20 lg:pb-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
 
           {studies.length === 0 ? (
             <div className="glass rounded-card p-8 text-sm text-body">
@@ -122,7 +122,7 @@ export default async function CaseStudiesPage() {
       </section>
 
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">
               Your Project
@@ -130,7 +130,7 @@ export default async function CaseStudiesPage() {
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-4">
               Want to be our first client case study?
             </h2>
-            <p className="text-body text-sm leading-relaxed mb-10 max-w-lg">
+            <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               We&apos;re taking {FOUNDING_SPOTS_OPEN} Founding Clients this
               quarter: The Spark for $
               {FOUNDING_SPARK_PRICE.toLocaleString("en-US")} or {FOUNDING_DISCOUNT_PERCENT}% off

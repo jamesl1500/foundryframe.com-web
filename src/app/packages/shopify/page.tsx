@@ -80,12 +80,6 @@ const steps = [
   },
 ];
 
-const care = [
-  { name: "Steady", price: "$99/mo", note: "App and theme updates, monthly checks, fixes" },
-  { name: "Active", price: "$249/mo", note: "Plus a dev hour and 2 product or content updates a month" },
-  { name: "Elite", price: "$499/mo", note: "Plus 3 dev hours, 6 updates a month, and priority support" },
-];
-
 export default function ShopifyPage() {
   const pageUrl = absoluteUrl(path);
 
@@ -178,7 +172,7 @@ export default function ShopifyPage() {
           TIERS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">Shopify Packages</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6 max-w-4xl">
             Three ways to open your store
@@ -197,10 +191,10 @@ export default function ShopifyPage() {
                 <p className="text-xs uppercase tracking-widest text-muted">{tier.pricePrefix}</p>
                 <p className="text-4xl font-heading font-bold tracking-[-0.04em] text-molten-deep">{tier.priceLabel}</p>
                 <p className="mt-1 text-xs text-muted">{tier.timeline}</p>
-                <p className="mt-4 text-body text-sm leading-relaxed">{tier.summary}</p>
+                <p className="mt-4 text-body text-base leading-relaxed">{tier.summary}</p>
                 <ul className="mt-5 space-y-1.5">
                   {tier.includes.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                    <li key={item} className="flex items-start gap-2.5 text-base text-ink-soft">
                       <span aria-hidden="true" className="text-accent-ink font-bold">&#10003;</span>
                       {item}
                     </li>
@@ -216,14 +210,14 @@ export default function ShopifyPage() {
                 <h3 className="font-heading font-bold text-lg text-ink">Moving an existing store?</h3>
                 <p className="font-heading font-bold text-ink whitespace-nowrap">+{SHOPIFY_MIGRATION.priceLabel}</p>
               </div>
-              <p className="mt-2 text-sm text-body leading-relaxed">{SHOPIFY_MIGRATION.summary}</p>
+              <p className="mt-2 text-base text-body leading-relaxed">{SHOPIFY_MIGRATION.summary}</p>
             </div>
             <div className="rounded-card border-[1.5px] border-ink bg-paper p-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-heading font-bold text-lg text-ink">Packaging, cards, and inserts</h3>
                 <p className="font-heading font-bold text-ink whitespace-nowrap">+{PRINT_SHOP.priceLabel}</p>
               </div>
-              <p className="mt-2 text-sm text-body leading-relaxed">
+              <p className="mt-2 text-base text-body leading-relaxed">
                 Add{" "}
                 <Link href={PRINT_SHOP.href} className="font-semibold text-ink underline underline-offset-4">
                   Print Shop
@@ -240,11 +234,11 @@ export default function ShopifyPage() {
           HOW IT WORKS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-4">How It Works</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6">From idea to first order</h2>
-            <p className="text-muted text-sm leading-relaxed max-w-sm">
+            <p className="text-body text-base leading-relaxed max-w-sm">
               We build in a Shopify development store, then transfer it to your account at launch.
             </p>
           </div>
@@ -254,7 +248,7 @@ export default function ShopifyPage() {
                 <span className="text-xs font-mono text-body pt-1">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="text-ink font-heading font-bold text-lg mb-2">{item.step}</h3>
-                  <p className="text-muted text-sm leading-relaxed">{item.description}</p>
+                  <p className="text-body text-base leading-relaxed">{item.description}</p>
                 </div>
               </li>
             ))}
@@ -262,30 +256,13 @@ export default function ShopifyPage() {
         </div>
       </section>
 
-      {/* =============================================
-          STORE CARE
-          ============================================= */}
-      <section className="py-16 lg:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">After Launch</p>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-4 max-w-3xl">
-            Keep the store running with a Maintenance Plan
-          </h2>
-          <p className="text-body mb-10 max-w-2xl">
-            Shopify hosts your store, so there&apos;s no hosting fee from us. Your plan covers updates, fixes, and new
-            products.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {care.map((plan) => (
-              <Link key={plan.name} href="/packages/maintenance" className="glass-card rounded-card p-6 flex flex-col">
-                <span className="font-heading font-bold text-lg text-ink">{plan.name}</span>
-                <span className="font-heading font-bold text-molten-deep">{plan.price}</span>
-                <span className="mt-2 text-sm text-muted">{plan.note}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <p className="max-w-[1200px] mx-auto px-6 lg:px-10 pb-16 text-base leading-relaxed text-body">
+        Shopify hosts your store, so there&apos;s no hosting fee from us. Keep it updated with a{" "}
+        <Link href="/packages/maintenance" className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
+          Maintenance Plan
+        </Link>
+        .
+      </p>
 
       {/* =============================================
           FAQ
@@ -297,13 +274,13 @@ export default function ShopifyPage() {
           <div className="border-t border-ink/10">
             {SHOPIFY_FAQS.map((faq) => (
               <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
                   <span className="pr-6">{faq.q}</span>
                   <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <div className="pb-5 text-body text-sm leading-relaxed">{faq.a}</div>
+                <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
               </details>
             ))}
           </div>
@@ -316,13 +293,13 @@ export default function ShopifyPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">Next Step</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Open your store.
             </h2>
-            <p className="text-muted text-sm leading-relaxed mb-10 max-w-lg">
+            <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Tell us what you sell and get a written proposal with the scope, price, and timeline. No call needed.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">

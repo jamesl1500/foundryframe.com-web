@@ -130,7 +130,7 @@ export default function AboutPage() {
           FOUNDER BIO
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             {/* Image */}
             <FadeIn
@@ -154,7 +154,7 @@ export default function AboutPage() {
               <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-tight mb-8">
                 Hi, I&apos;m James.
               </h2>
-              <div className="space-y-5 text-body text-sm leading-relaxed">
+              <div className="space-y-5 text-body text-base leading-relaxed">
                 <p>
                   I&apos;m a software engineer and designer from Lorain, Ohio. I
                   built Foundry Frame in 2026 after years of watching great
@@ -228,7 +228,7 @@ export default function AboutPage() {
           VALUES
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <FadeIn>
             <p className="eyebrow mb-4">
               Core Values
@@ -250,7 +250,7 @@ export default function AboutPage() {
                 <h3 className="md:col-span-4 text-ink font-heading font-semibold text-lg">
                   {value.title}
                 </h3>
-                <p className="md:col-span-7 text-muted text-sm leading-relaxed">
+                <p className="md:col-span-7 text-body text-base leading-relaxed">
                   {value.description}
                 </p>
               </StaggerItem>
@@ -272,12 +272,12 @@ export default function AboutPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-4">
               Want to work together?
             </h2>
-            <p className="text-body text-sm leading-relaxed mb-10 max-w-lg">
+            <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               James takes on a limited number of projects each quarter. If
               you&apos;re serious about growing your business, request a written
               proposal before the next slot fills. No meetings required.

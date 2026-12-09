@@ -186,7 +186,7 @@ export default function WebsitePackagesPage() {
           PRICING TIERS — 2x2 grid
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {packages.map((pkg) => {
               const isSpark = pkg.slug === "spark";
@@ -283,12 +283,12 @@ export default function WebsitePackagesPage() {
           SHOPIFY STORES
           ============================================= */}
       <section id="shopify" className="pb-20 lg:pb-28 scroll-mt-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">Shopify</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">
             Selling products? Get a Shopify store.
           </h2>
-          <p className="text-body text-sm leading-relaxed max-w-2xl mb-12">
+          <p className="text-body text-base leading-relaxed max-w-2xl mb-12">
             When the website&apos;s main job is selling, Shopify is the right tool: checkout,
             inventory, shipping, and taxes are built in, and you can run the store yourself.
             Every store is styled to your brand and tested end to end before launch.
@@ -310,7 +310,7 @@ export default function WebsitePackagesPage() {
                   {tier.badge && <span className="sticker">{tier.badge}</span>}
                 </div>
                 <h3 className="mt-4 font-heading font-bold text-2xl text-ink">{tier.name}</h3>
-                <p className="mt-1 mb-6 text-sm text-muted">{tier.bestFor}</p>
+                <p className="mt-1 mb-6 text-base text-body">{tier.bestFor}</p>
                 {tier.pricePrefix && (
                   <span className="text-xs uppercase tracking-widest text-muted block">
                     {tier.pricePrefix}
@@ -322,7 +322,7 @@ export default function WebsitePackagesPage() {
                 <p className="mt-1 mb-5 text-xs text-muted">Launches in {tier.timeline}</p>
                 <ul className="mt-auto mb-8 flex flex-col gap-2.5 border-t border-ink/10 pt-5">
                   {tier.includes.slice(0, 4).map((item) => (
-                    <li key={item} className="flex gap-2.5 text-sm text-ink-soft">
+                    <li key={item} className="flex gap-2.5 text-base text-ink-soft">
                       <span
                         aria-hidden="true"
                         className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-molten"
@@ -353,12 +353,12 @@ export default function WebsitePackagesPage() {
           WORDPRESS
           ============================================= */}
       <section className="pb-20 lg:pb-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">WordPress</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">
             Prefer WordPress? We build it the careful way.
           </h2>
-          <p className="text-body text-sm leading-relaxed max-w-2xl mb-12">
+          <p className="text-body text-base leading-relaxed max-w-2xl mb-12">
             Custom-coded sites are our default, but WordPress is the right tool when you want to
             edit pages yourself, run a blog, or sell with WooCommerce. Every WordPress build uses
             a lightweight theme and a short list of vetted plugins, and comes with a required care
@@ -378,7 +378,7 @@ export default function WebsitePackagesPage() {
                   Tier {pkg.tier}
                 </span>
                 <h3 className="mt-4 font-heading font-bold text-2xl text-ink">{pkg.name}</h3>
-                <p className="mt-1 mb-6 text-sm text-muted">{pkg.headline}</p>
+                <p className="mt-1 mb-6 text-base text-body">{pkg.headline}</p>
                 <span className="text-xs uppercase tracking-widest text-muted block">
                   {pkg.pricePrefix}
                 </span>
@@ -387,7 +387,7 @@ export default function WebsitePackagesPage() {
                 </div>
                 <ul className="mt-auto mb-8 flex flex-col gap-2.5 border-t border-ink/10 pt-5">
                   {pkg.features.slice(0, 4).map(({ label }) => (
-                    <li key={label} className="flex gap-2.5 text-sm text-ink-soft">
+                    <li key={label} className="flex gap-2.5 text-base text-ink-soft">
                       <span
                         aria-hidden="true"
                         className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-molten"
@@ -453,7 +453,7 @@ export default function WebsitePackagesPage() {
           CTA
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Not sure which one fits?

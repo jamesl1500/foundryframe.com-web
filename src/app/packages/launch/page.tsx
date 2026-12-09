@@ -14,7 +14,6 @@ import PageHero from "@/components/PageHero";
 import PrintShopAddOn from "@/components/PrintShopAddOn";
 import FoundingPriceTag from "@/components/FoundingPriceTag";
 import { launchBundles as bundles } from "@/lib/packages/launch";
-import { FOUNDING_DISCOUNT_PERCENT, foundingPrice } from "@/lib/site-facts";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
@@ -156,191 +155,58 @@ export default function LaunchBundlesPage() {
       />
 
       {/* =============================================
-          BUNDLE OVERVIEW STRIP
+          BUNDLES: four cards, a short list each. The full
+          list lives on each bundle's own page.
           ============================================= */}
-      <section>
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {bundles.map((b) => (
-              <Link
-                key={`strip-${b.number}`}
-                href={`/packages/launch/${b.slug}`}
-                className="glass-card rounded-bubble py-5 px-5 lg:px-6"
-              >
-                <span className="text-xs uppercase tracking-[0.3em] text-muted block mb-1">
-                  {b.number}
-                </span>
-                <span className="text-ink font-heading font-bold text-base sm:text-lg block">
-                  {b.name}
-                </span>
-                <span className="text-muted text-xs mt-0.5 block">
-                  {b.pricePrefix ? `${b.pricePrefix} ` : ""}
-                  {b.price}
-                </span>
-                <span className="text-ink text-xs font-bold mt-0.5 block">
-                  {b.priceValue === null
-                    ? `Founding: ${FOUNDING_DISCOUNT_PERCENT}% off`
-                    : `Founding from $${foundingPrice(b.priceValue).toLocaleString("en-US")}`}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =============================================
-          BUNDLE CARDS — 2x2 grid
-          ============================================= */}
-      <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-            {/* ---- Ignite (dark) ---- */}
-            <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col">
-              <div className="flex items-center justify-between mb-8">
-                <span className="text-xs uppercase tracking-[0.3em] text-muted">Bundle 01</span>
-              </div>
-              <p className="text-lg uppercase tracking-widest text-muted mb-2">{bundles[0].name}</p>
-              {bundles[0].pricePrefix && (
-                <span className="text-xs uppercase tracking-widest text-muted block">{bundles[0].pricePrefix}</span>
-              )}
-              <div className="text-4xl font-heading font-bold text-ink mb-2">{bundles[0].price}</div>
-              <FoundingPriceTag price={bundles[0].priceValue} from className="self-start mb-4" />
-              <p className="text-xs italic text-muted mb-4">&ldquo;{bundles[0].tagline}&rdquo;</p>
-              <p className="text-sm text-body leading-relaxed mb-8">{bundles[0].description}</p>
-              <div className="border-t border-ink/10 flex-1">
-                {bundles[0].items.map(({ label: f }) => (
-                  <div key={f} className="flex items-start gap-3 py-3 border-b border-ink/10">
-                    <span className="text-accent-ink font-bold shrink-0" aria-hidden="true">&#10003;</span>
-                    <span className="text-body text-sm">{f}</span>
+      <section className="py-20 lg:py-28 border-t border-ink/15">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {bundles.map((b) => {
+              const recommended = b.slug === "velocity";
+              return (
+                <div
+                  key={b.slug}
+                  className={`flex flex-col rounded-card border-[1.5px] p-8 lg:p-10 ${
+                    recommended ? "border-ink bg-molten-soft" : "border-ink/20 bg-paper"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-heading text-3xl font-bold tracking-tight text-ink">{b.name}</h2>
+                    {recommended && <span className="sticker">Recommended</span>}
                   </div>
-                ))}
-              </div>
-              <Link
-                href={`/packages/launch/${bundles[0].slug}`}
-                className="btn btn-glass min-h-10 px-5 text-sm self-start mt-8"
-              >
-                Full details: {bundles[0].name} &rarr;
-              </Link>
-              <Link
-                href={`/checkout?package=${bundles[0].slug}`}
-                className="btn btn-primary flex text-center mt-4"
-              >
-                {bundles[0].cta}
-              </Link>
-            </div>
-
-            {/* ---- Velocity (light / highlighted) ---- */}
-            <div className="glass rounded-card ring-2 ring-accent/40 p-8 lg:p-10 flex flex-col">
-              <div className="flex items-center justify-between mb-8">
-                <span className="text-xs uppercase tracking-[0.3em] text-body">Bundle 02</span>
-                <span className="text-xs uppercase tracking-widest bg-ink text-white px-3 py-1 font-bold rounded-full">
-                  Recommended
-                </span>
-              </div>
-              <p className="text-lg uppercase tracking-widest text-muted mb-2">{bundles[1].name}</p>
-              {bundles[1].pricePrefix && (
-                <span className="text-xs uppercase tracking-widest text-body block">{bundles[1].pricePrefix}</span>
-              )}
-              <div className="text-4xl font-heading font-bold text-ink mb-2">{bundles[1].price}</div>
-              <FoundingPriceTag price={bundles[1].priceValue} from className="self-start mb-4" />
-              <p className="text-xs italic text-muted mb-4">&ldquo;{bundles[1].tagline}&rdquo;</p>
-              <p className="text-sm text-muted leading-relaxed mb-8">{bundles[1].description}</p>
-              <div className="border-t border-ink/10 flex-1">
-                {bundles[1].items.map(({ label: f }) => (
-                  <div key={f} className="flex items-start gap-3 py-3 border-b border-ink/10">
-                    <span className="text-accent-ink font-bold shrink-0" aria-hidden="true">&#10003;</span>
-                    <span className="text-ink-soft text-sm">{f}</span>
+                  <p className="mt-2 text-base text-body">{b.tagline}</p>
+                  <div className="mt-6">
+                    {b.pricePrefix && (
+                      <span className="block text-xs uppercase tracking-[0.14em] text-muted">{b.pricePrefix}</span>
+                    )}
+                    <div className="font-heading text-5xl font-bold tracking-[-0.04em] text-ink">{b.price}</div>
+                    <FoundingPriceTag price={b.priceValue} from className="mt-3 self-start" />
                   </div>
-                ))}
-              </div>
-              <Link
-                href={`/packages/launch/${bundles[1].slug}`}
-                className="btn btn-glass min-h-10 px-5 text-sm self-start mt-8"
-              >
-                Full details: {bundles[1].name} &rarr;
-              </Link>
-              <Link
-                href={`/checkout?package=${bundles[1].slug}`}
-                className="btn btn-primary flex text-center mt-4"
-              >
-                {bundles[1].cta}
-              </Link>
-            </div>
-
-            {/* ---- Ascend (dark) ---- */}
-            <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col">
-              <div className="flex items-center justify-between mb-8">
-                <span className="text-xs uppercase tracking-[0.3em] text-muted">Bundle 03</span>
-              </div>
-              <p className="text-lg uppercase tracking-widest text-muted mb-2">{bundles[2].name}</p>
-              {bundles[2].pricePrefix && (
-                <span className="text-xs uppercase tracking-widest text-muted block">{bundles[2].pricePrefix}</span>
-              )}
-              <div className="text-4xl font-heading font-bold text-ink mb-2">{bundles[2].price}</div>
-              <FoundingPriceTag price={bundles[2].priceValue} from className="self-start mb-4" />
-              <p className="text-xs italic text-muted mb-4">&ldquo;{bundles[2].tagline}&rdquo;</p>
-              <p className="text-sm text-body leading-relaxed mb-8">{bundles[2].description}</p>
-              <div className="border-t border-ink/10 flex-1">
-                {bundles[2].items.map(({ label: f }) => (
-                  <div key={f} className="flex items-start gap-3 py-3 border-b border-ink/10">
-                    <span className="text-accent-ink font-bold shrink-0" aria-hidden="true">&#10003;</span>
-                    <span className="text-body text-sm">{f}</span>
+                  <ul className="mt-8 flex-1 space-y-3 border-t border-ink/15 pt-6">
+                    {b.items.slice(0, 4).map(({ label }) => (
+                      <li key={label} className="flex items-start gap-3 text-base text-ink-soft">
+                        <span className="text-accent-ink font-bold shrink-0" aria-hidden="true">&#10003;</span>
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Link
+                      href={b.slug === "apex" ? "/contact" : `/checkout?package=${b.slug}`}
+                      className="btn btn-primary min-h-12 px-7"
+                    >
+                      {b.cta}
+                    </Link>
+                    <Link
+                      href={`/packages/launch/${b.slug}`}
+                      className="py-2 text-base font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
+                    >
+                      See everything included &rarr;
+                    </Link>
                   </div>
-                ))}
-              </div>
-              <Link
-                href={`/packages/launch/${bundles[2].slug}`}
-                className="btn btn-glass min-h-10 px-5 text-sm self-start mt-8"
-              >
-                Full details: {bundles[2].name} &rarr;
-              </Link>
-              <Link
-                href={`/checkout?package=${bundles[2].slug}`}
-                className="btn btn-primary flex text-center mt-4"
-              >
-                {bundles[2].cta}
-              </Link>
-            </div>
-
-            {/* ---- Apex (dark + white accent top border) ---- */}
-            <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col border-t-2 border-ink/20">
-              <div className="flex items-center justify-between mb-8">
-                <span className="text-xs uppercase tracking-[0.3em] text-muted">Bundle 04</span>
-                <span className="text-xs uppercase tracking-widest border border-ink/20 text-body px-3 py-1 rounded-full">
-                  Full Service
-                </span>
-              </div>
-              <p className="text-lg uppercase tracking-widest text-muted mb-2">{bundles[3].name}</p>
-              {bundles[3].pricePrefix && (
-                <span className="text-xs uppercase tracking-widest text-muted block">{bundles[3].pricePrefix}</span>
-              )}
-              <div className="text-4xl font-heading font-bold text-ink mb-2">{bundles[3].price}</div>
-              <FoundingPriceTag price={bundles[3].priceValue} from className="self-start mb-4" />
-              <p className="text-xs italic text-muted mb-4">&ldquo;{bundles[3].tagline}&rdquo;</p>
-              <p className="text-sm text-body leading-relaxed mb-8">{bundles[3].description}</p>
-              <div className="border-t border-ink/10 flex-1">
-                {bundles[3].items.map(({ label: f }) => (
-                  <div key={f} className="flex items-start gap-3 py-3 border-b border-ink/10">
-                    <span className="text-accent-ink font-bold shrink-0" aria-hidden="true">&#10003;</span>
-                    <span className="text-body text-sm">{f}</span>
-                  </div>
-                ))}
-              </div>
-              <Link
-                href={`/packages/launch/${bundles[3].slug}`}
-                className="btn btn-glass min-h-10 px-5 text-sm self-start mt-8"
-              >
-                Full details: {bundles[3].name} &rarr;
-              </Link>
-              <Link
-                href="/contact"
-                className="btn btn-primary flex text-center mt-4"
-              >
-                {bundles[3].cta}
-              </Link>
-            </div>
-
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -364,13 +230,13 @@ export default function LaunchBundlesPage() {
           <div className="border-t border-ink/10">
             {faqs.map((faq) => (
               <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
                   <span className="pr-6">{faq.q}</span>
                   <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <div className="pb-5 text-body text-sm leading-relaxed">
+                <div className="pb-5 text-body text-base leading-relaxed">
                   {faq.a}
                 </div>
               </details>
@@ -393,7 +259,7 @@ export default function LaunchBundlesPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Not sure which bundle fits?
