@@ -132,13 +132,13 @@ export default function Footer() {
               <div className="mt-6 space-y-1">
                 <a
                   href="tel:+12168897822"
-                  className="block text-white font-heading text-xl hover:text-molten transition-colors"
+                  className="block py-1 text-white font-heading text-xl hover:text-molten transition-colors"
                 >
                   (216) 889-7822
                 </a>
                 <a
                   href="mailto:jlatten@foundryframe.com"
-                  className="block text-white/85 text-sm hover:text-molten transition-colors"
+                  className="block py-2 text-white/85 text-sm hover:text-molten transition-colors"
                 >
                   jlatten@foundryframe.com
                 </a>
@@ -165,7 +165,7 @@ export default function Footer() {
                   <a
                     key={s.label}
                     href={s.href}
-                    className="px-3 py-1.5 rounded-full border border-white/20 text-white/70 text-xs hover:text-white hover:bg-molten-fill hover:border-molten transition-colors"
+                    className="px-3.5 py-2.5 rounded-full border border-white/20 text-white/70 text-xs hover:text-white hover:bg-molten-fill hover:border-molten transition-colors"
                     aria-label={s.label}
                   >
                     {s.label}

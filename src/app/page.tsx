@@ -392,7 +392,7 @@ export default async function Home() {
                 <Link
                   href={cap.href}
                   data-track={`Home capabilities: ${cap.title}`}
-                  className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
+                  className="mt-auto inline-flex items-center gap-2 py-2 text-sm font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep"
                 >
                   {cap.cta} <span aria-hidden="true">&rarr;</span>
                 </Link>
@@ -635,7 +635,7 @@ export default async function Home() {
                       <span className="block text-[11px] uppercase tracking-[0.14em] text-muted">Launch</span>
                       {pkg.timeline}
                     </span>
-                    <span className="col-span-5 sm:col-span-2 text-right sm:text-left">
+                    <span className="col-span-4 sm:col-span-2 text-right sm:text-left">
                       <span className="block text-[11px] uppercase tracking-[0.14em] text-muted">
                         {pkg.pricePrefix ?? "Custom quote"}
                       </span>
@@ -645,7 +645,7 @@ export default async function Home() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`col-span-1 justify-self-end flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-ink transition-all duration-300 group-hover:-rotate-45 ${
+                      className={`col-span-2 sm:col-span-1 justify-self-end flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-[1.5px] border-ink transition-all duration-300 group-hover:-rotate-45 ${
                         featured ? "bg-molten-fill border-molten-fill text-white" : "text-ink group-hover:bg-ink group-hover:text-white"
                       }`}
                     >
