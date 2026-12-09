@@ -278,7 +278,7 @@ export default async function ServicesPage() {
           SERVICES GRID
           ============================================= */}
       <section>
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {services.map((service) => (
               <Link
@@ -361,7 +361,7 @@ export default async function ServicesPage() {
           PROCESS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">
             How We Work
           </p>
@@ -381,7 +381,7 @@ export default async function ServicesPage() {
                 <h3 className="md:col-span-3 text-ink font-heading font-semibold text-lg">
                   {item.step}
                 </h3>
-                <p className="md:col-span-8 text-muted text-sm leading-relaxed">
+                <p className="md:col-span-8 text-body text-base leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -394,7 +394,7 @@ export default async function ServicesPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">
               Next Step
@@ -402,7 +402,7 @@ export default async function ServicesPage() {
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-4">
               Get a written proposal
             </h2>
-            <p className="text-body text-sm leading-relaxed mb-10 max-w-lg">
+            <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Tell us about your goals. We&apos;ll walk you through exactly
               how we&apos;d approach them — and what it would cost. No
               obligation, no hard sell.
