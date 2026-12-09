@@ -60,7 +60,7 @@ export default function PackageHighlights({
 }) {
   return (
     <section className="py-24 lg:py-32">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12">
           <div>
             <p className="eyebrow mb-4">
@@ -94,7 +94,7 @@ export default function PackageHighlights({
               <h3 className="text-2xl sm:text-3xl font-heading font-bold text-ink mb-4 leading-tight">
                 {item.title}
               </h3>
-              <p className="text-body text-sm leading-relaxed mb-6 max-w-lg">
+              <p className="text-body text-base leading-relaxed mb-6 max-w-lg">
                 {item.description}
               </p>
               {"foundingFrom" in item && (

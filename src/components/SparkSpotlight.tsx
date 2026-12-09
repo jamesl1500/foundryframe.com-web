@@ -32,7 +32,7 @@ export default function SparkSpotlight({
 
   return (
     <section className="py-16 lg:py-24">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="relative overflow-hidden rounded-panel border-[1.5px] border-ink bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16">
             <div className="flex flex-wrap items-center gap-3">
@@ -43,7 +43,7 @@ export default function SparkSpotlight({
                 Entry-level website package
               </span>
             </div>
-            <h2 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-[-0.045em] leading-[0.92] text-white">
+            <h2 className="mt-6 text-4xl sm:text-5xl font-heading font-bold tracking-[-0.035em] leading-[1.05] text-white">
               {heading}
             </h2>
             <p className="mt-5 text-xl text-white font-heading">

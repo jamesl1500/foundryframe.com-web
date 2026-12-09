@@ -315,7 +315,7 @@ export default function WebDesignServicePage() {
           OVERVIEW
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
               <p className="eyebrow mb-4">
@@ -325,7 +325,7 @@ export default function WebDesignServicePage() {
                 Your website is your hardest-working salesperson
               </h2>
             </div>
-            <div className="lg:col-span-8 space-y-5 text-body text-sm leading-relaxed">
+            <div className="lg:col-span-8 space-y-5 text-body text-base leading-relaxed">
               <p>
                 Most small business websites are built from the same handful
                 of templates — swap the logo, swap the colors, ship it. They
@@ -351,7 +351,7 @@ export default function WebDesignServicePage() {
           CAPABILITIES
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">
             What&apos;s Included
           </p>
@@ -367,7 +367,7 @@ export default function WebDesignServicePage() {
                 <h3 className="text-ink font-heading font-bold text-lg mb-3">
                   {cap.title}
                 </h3>
-                <p className="text-body text-sm leading-relaxed">
+                <p className="text-body text-base leading-relaxed">
                   {cap.description}
                 </p>
               </div>
@@ -388,7 +388,7 @@ export default function WebDesignServicePage() {
           TYPES OF WEBSITES
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">
             Range
           </p>
@@ -407,7 +407,7 @@ export default function WebDesignServicePage() {
                 <h3 className="md:col-span-3 text-ink font-heading font-semibold text-lg">
                   {type.title}
                 </h3>
-                <p className="md:col-span-8 text-muted text-sm leading-relaxed">
+                <p className="md:col-span-8 text-body text-base leading-relaxed">
                   {type.description}
                 </p>
               </div>
@@ -420,7 +420,7 @@ export default function WebDesignServicePage() {
           TECHNOLOGY + PERFORMANCE
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Tech stack */}
             <div>
@@ -430,7 +430,7 @@ export default function WebDesignServicePage() {
               <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-6">
                 What we build with
               </h2>
-              <p className="text-muted text-sm leading-relaxed mb-8">
+              <p className="text-body text-base leading-relaxed mb-8">
                 No page builders, no bloated plugin stacks. We build on the
                 same modern, production-grade technology that powers this
                 site you&apos;re reading right now.
@@ -455,7 +455,7 @@ export default function WebDesignServicePage() {
               <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-6">
                 Built to be found and to load fast
               </h2>
-              <div className="space-y-4 text-muted text-sm leading-relaxed">
+              <div className="space-y-4 text-body text-base leading-relaxed">
                 <p>
                   Speed and search visibility aren&apos;t an afterthought —
                   they&apos;re part of the build. Every site ships with
@@ -478,7 +478,7 @@ export default function WebDesignServicePage() {
           PROCESS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">
             How We Work
           </p>
@@ -497,7 +497,7 @@ export default function WebDesignServicePage() {
                 <h3 className="md:col-span-3 text-ink font-heading font-semibold text-lg">
                   {item.step}
                 </h3>
-                <p className="md:col-span-8 text-body text-sm leading-relaxed">
+                <p className="md:col-span-8 text-body text-base leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -520,13 +520,13 @@ export default function WebDesignServicePage() {
           <div className="border-t border-ink/10">
             {faqs.map((faq) => (
               <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
                   <span className="pr-6">{faq.q}</span>
                   <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <div className="pb-5 text-muted text-sm leading-relaxed">
+                <div className="pb-5 text-body text-base leading-relaxed">
                   {faq.a}
                 </div>
               </details>
@@ -539,7 +539,7 @@ export default function WebDesignServicePage() {
           RELATED SERVICES
           ============================================= */}
       <section className="py-16">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-6">
             Pairs Well With
           </p>
@@ -612,7 +612,7 @@ export default function WebDesignServicePage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">
               Next Step
@@ -620,7 +620,7 @@ export default function WebDesignServicePage() {
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-4">
               Let&apos;s build your next client-winning website.
             </h2>
-            <p className="text-body text-sm leading-relaxed mb-10 max-w-lg">
+            <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Custom websites starting at $1,500. No templates, no fluff — built
               to convert visitors into paying clients and delivered in 4–12
               weeks, with no meetings required. Buy a package online in about

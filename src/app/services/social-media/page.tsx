@@ -222,7 +222,7 @@ export default function SocialMediaServicePage() {
           CAPABILITIES
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">
             What&apos;s Included
           </p>
@@ -238,7 +238,7 @@ export default function SocialMediaServicePage() {
                 <h3 className="text-ink font-heading font-bold text-lg mb-3">
                   {cap.title}
                 </h3>
-                <p className="text-body text-sm leading-relaxed">
+                <p className="text-body text-base leading-relaxed">
                   {cap.description}
                 </p>
               </div>
@@ -251,7 +251,7 @@ export default function SocialMediaServicePage() {
           PROCESS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">
             How We Work
           </p>
@@ -270,7 +270,7 @@ export default function SocialMediaServicePage() {
                 <h3 className="md:col-span-3 text-ink font-heading font-semibold text-lg">
                   {item.step}
                 </h3>
-                <p className="md:col-span-8 text-muted text-sm leading-relaxed">
+                <p className="md:col-span-8 text-body text-base leading-relaxed">
                   {item.description}
                 </p>
               </div>
@@ -293,13 +293,13 @@ export default function SocialMediaServicePage() {
           <div className="border-t border-ink/10">
             {faqs.map((faq) => (
               <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
                   <span className="pr-6">{faq.q}</span>
                   <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <div className="pb-5 text-muted text-sm leading-relaxed">
+                <div className="pb-5 text-body text-base leading-relaxed">
                   {faq.a}
                 </div>
               </details>
@@ -312,7 +312,7 @@ export default function SocialMediaServicePage() {
           RELATED SERVICES
           ============================================= */}
       <section className="py-16">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-6">
             Pairs Well With
           </p>
@@ -343,7 +343,7 @@ export default function SocialMediaServicePage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">
               Next Step
@@ -351,7 +351,7 @@ export default function SocialMediaServicePage() {
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-4">
               Ready to build an audience that actually buys?
             </h2>
-            <p className="text-body text-sm leading-relaxed mb-10 max-w-lg">
+            <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Tell us about your goals. We&apos;ll walk you through exactly
               how we&apos;d approach your social presence — and what it would
               cost. No obligation, no hard sell.
