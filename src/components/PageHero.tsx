@@ -2,11 +2,11 @@
  * PageHero - Foundry Frame
  * ==========================
  * The shared hero for interior pages, in the same studio style as the
- * homepage: an eyebrow on a ruled line, an oversized headline across the
- * full width, the intro and actions offset to the right, then a wide,
- * framed photo band with a slow Ken Burns push-in. Pages that pass an
- * `aside` (a price card, a form) get copy left and the aside right instead
- * of the photo band.
+ * homepage: a mono label row on a hairline, a giant condensed uppercase
+ * headline across the full width, then the intro and actions offset onto
+ * the right-hand columns, and an optional wide, rounded photo band. Pages
+ * that pass an `aside` (a price card, a form) get copy left and the aside
+ * right instead of the photo band.
  *
  * The h1 and copy are server-rendered with no reveal animation, so they
  * paint immediately (they're usually the page's LCP element).
@@ -55,7 +55,7 @@ export default function PageHero({
   photo,
   photoLabel,
   aside,
-  titleClassName = "text-4xl sm:text-6xl lg:text-7xl",
+  titleClassName = "text-[3.25rem] sm:text-7xl lg:text-[7.5rem]",
   hidePhoto = true,
 }: PageHeroProps) {
   const copy = (
@@ -71,8 +71,8 @@ export default function PageHero({
   return (
     <section className="relative isolate overflow-hidden pt-36 pb-16 lg:pt-48 lg:pb-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        {/* --- Rule row: eyebrow and back link --- */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        {/* --- Label row on a hairline: eyebrow and back link --- */}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line pb-4">
           <span className="eyebrow">{eyebrow}</span>
           {back && (
             <Link
@@ -81,7 +81,7 @@ export default function PageHero({
             >
               <span
                 aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-ink transition-colors group-hover:bg-ink group-hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-md bg-ink/5 transition-colors group-hover:bg-ink group-hover:text-white"
               >
                 &larr;
               </span>
@@ -92,10 +92,10 @@ export default function PageHero({
 
         {/* --- Oversized headline --- */}
         <h1
-          className={`mt-10 lg:mt-14 max-w-6xl font-heading font-bold text-ink leading-[1.02] tracking-[-0.04em] ${titleClassName}`}
+          className={`mt-10 lg:mt-14 max-w-6xl font-display text-ink ${titleClassName}`}
         >
           {kicker && (
-            <span className="block mb-5 text-base sm:text-lg font-semibold tracking-normal leading-snug text-muted">
+            <span className="block mb-6 font-mono text-xs sm:text-sm font-normal normal-case tracking-[0.04em] leading-snug text-muted [font-stretch:100%]">
               {kicker}
               <span className="sr-only">{": "}</span>
             </span>
@@ -113,13 +113,13 @@ export default function PageHero({
           <>
             {(intro || actions || children) && (
               <div className="mt-10 lg:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <div className="lg:col-span-7 max-w-2xl">{copy}</div>
+                <div className="lg:col-span-6 lg:col-start-7 max-w-2xl">{copy}</div>
               </div>
             )}
 
             {/* --- Wide photo band --- */}
             {!hidePhoto && (
-            <div className="relative mt-12 lg:mt-16 aspect-[16/10] sm:aspect-[2/1] lg:aspect-[21/8] overflow-hidden rounded-panel border-[1.5px] border-ink bg-sand">
+            <div className="relative mt-12 lg:mt-16 aspect-[16/10] sm:aspect-[2/1] lg:aspect-[21/8] overflow-hidden rounded-panel bg-sand">
               <div className="absolute inset-0">
                 <Photo name={photo} sizes="(min-width: 1400px) 1320px, 100vw" preload />
               </div>

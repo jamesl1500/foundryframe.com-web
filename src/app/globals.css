@@ -1,9 +1,11 @@
 /**
  * Global Styles - Foundry Frame
  * ==============================
- * Flat editorial theme: a warm paper canvas, solid surfaces with hairline
- * ink borders, and no blur or soft drop shadows. Depth comes from color
- * blocks, photography, and hard offset shadows that appear on hover.
+ * Independent-studio theme: a pale stone canvas with faint column lines,
+ * oversized condensed display type, small mono labels, rounded image
+ * cards, a bold sans statement that trails off into a lighter serif, and a
+ * black footer closed by a giant wordmark. No drop shadows: depth comes
+ * from color blocks, photography and scale.
  *
  * Color roles:
  *   ink      — text and primary actions
@@ -42,14 +44,17 @@
   --color-molten-deep: #8A5A0F; /* dark C4821A, safe for text on paper */
 
   /* Ink and canvas */
-  --color-ink: #16130F;
-  --color-ink-soft: #3D3830;
-  --color-body: #4A453D;
-  --color-muted: #5A544B;
-  --color-canvas: #F4F1EC;
-  --color-paper: #FFFDF9;
-  --color-sand: #E9E2D5;
-  --color-line: rgba(22, 19, 15, 0.14);
+  --color-ink: #0F0F0D;
+  --color-ink-soft: #33322E;
+  --color-body: #45443F;
+  --color-muted: #5C5B55;
+  --color-canvas: #EFEEEA;
+  --color-paper: #F8F7F4;
+  --color-sand: #E3E0D8;
+  --color-line: rgba(15, 15, 13, 0.12);
+  /* Soft panel tints for stacked sections */
+  --color-sage: #D9DED3;
+  --color-clay: #E8D6C6;
 
   /* Neutral palette */
   --color-black: #000000;
@@ -63,15 +68,17 @@
   --color-gray-100: #F2F2F2;
   --color-white: #FFFFFF;
 
-  /* Corner radii: tighter than the glass theme for a crisper, flat look */
-  --radius-bubble: 0.75rem;
-  --radius-card: 1rem;
-  --radius-panel: 1.5rem;
+  /* Corner radii: soft rounded image cards, near-square buttons */
+  --radius-bubble: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
 
   /* Fonts */
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-archivo);
+  --font-display: var(--font-archivo);
   --font-serif: var(--font-instrument-serif);
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 /* --- Base Styles --- */
@@ -112,15 +119,74 @@ body {
 /* --- Headings --- */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+  /* Archivo is variable on width: headings run semi-condensed */
+  font-stretch: 88%;
 }
 
-/* Italic serif accent for a word or phrase inside a heading:
-   <h2>Meet <em className="serif-accent">The Spark</em></h2> */
+/* Oversized condensed uppercase display lines: hero headlines, section
+   titles, the footer wordmark. */
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+}
+
+/* The lighter second half of a statement: a word or phrase in an upright
+   serif. <h2>Meet <em className="serif-accent">The Spark</em></h2>
+   Inside a display line it keeps its own case. */
 .serif-accent {
   font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  font-stretch: 100%;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+.font-display .serif-accent {
+  letter-spacing: -0.02em;
+}
+/* Grey trailing text, for "Bold statement. lighter continuation." lines */
+.text-trail {
+  color: color-mix(in srgb, currentColor 42%, transparent);
+}
+
+/* Mono labels and numbers */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* --- Column lines ---
+   Faint vertical rules at the page's quarter lines, fixed behind the
+   content (rendered once in the root layout). */
+.site-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.site-grid span {
+  border-left: 1px solid rgba(15, 15, 13, 0.055);
+}
+.site-grid span:first-child {
+  border-left-color: transparent;
+}
+@media (min-width: 1024px) {
+  .site-grid { padding: 0 2.5rem; }
+}
+/* Page content stacks above the column lines (the header is fixed and
+   already sits on its own layer) */
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
 }
 
 /* Outlined display numerals/letters */
@@ -325,38 +391,30 @@ button[type="submit"]{
     border: 1px solid var(--color-ink);
   }
 
-  /* Interactive card: lifts off the page with a hard ink shadow on hover */
+  /* Interactive card: the border darkens and the content nudges on hover.
+     No drop shadows in this theme. */
   .glass-card {
     position: relative;
     background-color: var(--color-paper);
     border: 1px solid var(--color-line);
     transition:
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.2s ease;
+      border-color 0.25s ease,
+      background-color 0.25s ease;
   }
-  .glass-card:hover {
-    transform: translate(-4px, -4px);
-    border-color: var(--color-ink);
-    box-shadow: 6px 6px 0 var(--color-ink);
-  }
+  .glass-card:hover,
   .glass-card:focus-visible {
     border-color: var(--color-ink);
-    box-shadow: 6px 6px 0 var(--color-ink);
+    background-color: #fff;
   }
 
-  /* Same lift for any element: cards built from other surfaces */
+  /* Formerly a hard-shadow lift; now a quiet hover for any card */
   .lift {
     transition:
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 0.25s ease,
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .lift:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 6px 6px 0 var(--color-ink);
-  }
-  .lift-molten:hover {
-    box-shadow: 6px 6px 0 var(--color-molten);
+    border-color: var(--color-ink);
   }
 
   /* Formerly a soft glow behind a section; now just a positioning context */
@@ -365,32 +423,33 @@ button[type="submit"]{
     isolation: isolate;
   }
 
-  /* --- Buttons and chips --- */
+  /* --- Buttons ---
+     Near-square, flat blocks. On hover the fill swaps and the arrow
+     slides along. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     min-height: 3rem;
-    padding: 0 1.5rem;
-    border-radius: 999px;
-    border: 1.5px solid transparent;
+    padding: 0 1.35rem;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: -0.005em;
     text-align: center;
     transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease,
-      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
   }
-  .btn:hover {
-    transform: translate(-2px, -2px);
+  .btn > span[aria-hidden="true"] {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .btn:active {
-    transform: translate(0, 0);
-    box-shadow: none;
+  .btn:hover > span[aria-hidden="true"] {
+    transform: translateX(3px);
   }
   .btn-primary {
     color: #fff;
@@ -399,9 +458,10 @@ button[type="submit"]{
   }
   .btn-primary:hover {
     color: #fff;
-    box-shadow: 4px 4px 0 var(--color-molten);
+    background-color: var(--color-molten-fill);
+    border-color: var(--color-molten-fill);
   }
-  /* Loud CTA: molten fill with white text */
+  /* Loud CTA: brass fill with white text */
   .btn-accent,
   .btn-molten {
     color: #fff;
@@ -410,51 +470,56 @@ button[type="submit"]{
   }
   .btn-accent:hover,
   .btn-molten:hover {
-    box-shadow: 4px 4px 0 var(--color-ink);
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
   }
   .on-dark .btn-accent:hover,
   .on-dark .btn-molten:hover,
   .glass-dark .btn-accent:hover,
   .glass-dark .btn-molten:hover {
-    box-shadow: 4px 4px 0 #fff;
+    color: var(--color-ink);
+    background-color: #fff;
+    border-color: #fff;
   }
-  /* Outline button */
+  /* Quiet grey block button (outline on dark panels) */
   .btn-glass {
     color: var(--color-ink);
-    background-color: transparent;
-    border-color: var(--color-ink);
+    background-color: rgba(15, 15, 13, 0.06);
+    border-color: transparent;
   }
   .btn-glass:hover {
-    background-color: var(--color-paper);
-    box-shadow: 4px 4px 0 var(--color-ink);
+    color: #fff;
+    background-color: var(--color-ink);
   }
   /* Outline button for dark backgrounds */
   .btn-ghost-light {
     color: #fff;
-    background-color: transparent;
-    border-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
   }
   .btn-ghost-light:hover {
+    color: var(--color-ink);
+    background-color: #fff;
     border-color: #fff;
-    box-shadow: 4px 4px 0 var(--color-molten);
   }
 
-  /* Small uppercase label with a molten square marker */
+  /* Small mono uppercase label with a brass square marker */
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-ink-soft);
   }
   .eyebrow::before {
     content: "";
     flex-shrink: 0;
-    width: 0.55rem;
-    height: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
     background-color: var(--color-molten);
   }
   .glass-dark .eyebrow,
@@ -462,21 +527,42 @@ button[type="submit"]{
     color: rgba(255, 255, 255, 0.75);
   }
 
-  /* Sticker label: tilted molten tag */
+  /* Tag label: a small flat mono chip */
   .sticker {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.35rem 0.8rem;
-    border: 1.5px solid var(--color-ink);
-    border-radius: 999px;
-    background-color: var(--color-molten-fill);
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.25rem;
+    background-color: var(--color-ink);
     color: #fff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    transform: rotate(-3deg);
+  }
+
+  /* Image that slowly zooms when its card is hovered */
+  .zoom-media {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .zoom-media {
+    transform: scale(1.04);
+  }
+
+  /* Underlined text link that draws its rule in from the left */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 2px;
+  }
+  .link-draw:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
   }
 }
 
@@ -501,8 +587,8 @@ button[type="submit"]{
     border-color: #B91C1C;
   }
   .btn-danger:hover {
+    color: #B91C1C;
     background-color: #FEF2F2;
-    box-shadow: 4px 4px 0 #B91C1C;
   }
   .btn:disabled {
     transform: none;
@@ -557,5 +643,15 @@ button[type="submit"]{
     border: 0;
     box-shadow: none;
     padding: 0;
+  }
+}
+
+/* Small uppercase labels read as mono captions, matching the studio system. */
+@layer components {
+  .uppercase.text-xs,
+  .uppercase.text-\[11px\],
+  .uppercase.text-\[10px\] {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
   }
 }

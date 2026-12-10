@@ -49,8 +49,8 @@ export default function HoverRevealList({ items }: { items: RevealItem[] }) {
         className="pointer-events-none absolute left-0 top-0 z-20 hidden [@media(hover:hover)]:block transition-[translate] duration-300 ease-out"
       >
         <div
-          className={`relative -translate-x-1/2 -translate-y-1/2 w-72 aspect-[4/5] overflow-hidden rounded-card border-[1.5px] border-ink transition-[opacity,scale,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            hovered === null ? "opacity-0 scale-75 rotate-0" : "opacity-100 scale-100 -rotate-3"
+          className={`relative -translate-x-1/2 -translate-y-1/2 w-72 aspect-[4/5] overflow-hidden rounded-card border border-line transition-[opacity,scale,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            hovered === null ? "opacity-0 scale-75 rotate-0" : "opacity-100 scale-100 "
           }`}
         >
           {items.map((item, i) => (
@@ -91,7 +91,7 @@ export default function HoverRevealList({ items }: { items: RevealItem[] }) {
             </span>
             <span
               aria-hidden="true"
-              className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-[1.5px] border-current text-xl transition-[rotate,background-color,color] duration-300 group-hover:-rotate-45 group-hover:bg-molten-fill group-hover:text-white group-hover:border-molten"
+              className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-current text-xl transition-[rotate,background-color,color] duration-300 group-hover:-rotate-45 group-hover:bg-molten-fill group-hover:text-white group-hover:border-molten"
             >
               &rarr;
             </span>

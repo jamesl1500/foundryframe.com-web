@@ -31,6 +31,7 @@ import {
   SPARK_PRICE,
   websiteMonthlyRate,
 } from "@/lib/site-facts";
+import RiskFreePromise from "@/components/RiskFreePromise";
 
 /* Build prices for the tiers that can be paid monthly at checkout. */
 const monthlyFrom: Record<string, number> = { blueprint: BLUEPRINT_PRICE, architect: ARCHITECT_PRICE };
@@ -186,14 +187,14 @@ export default function WebsitePackagesPage() {
           PRICING TIERS: four cards, a short list each
           ============================================= */}
       <section className="py-20 lg:py-28 border-t border-ink/15">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {packages.map((pkg) => {
               const isSpark = pkg.slug === "spark";
               return (
                 <div
                   key={pkg.slug}
-                  className={`flex flex-col rounded-card border-[1.5px] p-8 lg:p-10 ${
+                  className={`flex flex-col rounded-card border p-8 lg:p-10 ${
                     isSpark ? "border-ink bg-molten-soft" : "border-ink/20 bg-paper"
                   }`}
                 >
@@ -249,6 +250,7 @@ export default function WebsitePackagesPage() {
               );
             })}
           </div>
+          <RiskFreePromise className="mt-10" />
         </div>
       </section>
 
@@ -256,7 +258,7 @@ export default function WebsitePackagesPage() {
           SHOPIFY + WORDPRESS: simple lists
           ============================================= */}
       <section id="shopify" className="pb-20 lg:pb-28 scroll-mt-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-14">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-14">
           <div>
             <p className="eyebrow mb-4">Shopify</p>
             <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-4 leading-[1.1]">
@@ -325,35 +327,41 @@ export default function WebsitePackagesPage() {
           EXTRAS
           ============================================= */}
       <section className="pb-20 lg:pb-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">Extras</p>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-10">
-            Add what you need
-          </h2>
-          <div className="border-t border-ink/10">
-            {extras.map((extra) => (
-              <div key={extra.name} className="flex items-start justify-between gap-6 py-5 border-b border-ink/10">
-                <div>
-                  {extra.href ? (
-                    <Link href={extra.href} className="text-ink text-base font-semibold block underline-offset-4 hover:underline">
-                      {extra.name} &rarr;
-                    </Link>
-                  ) : (
-                    <span className="text-ink text-base font-semibold block">{extra.name}</span>
-                  )}
-                  <span className="text-body text-base mt-1 block">{extra.description}</span>
-                </div>
-                <span className="text-ink font-heading font-semibold text-base shrink-0">{extra.price}</span>
-              </div>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">Extras</p>
+              <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-10">
+                Add what you need
+              </h2>
+            </div>
           </div>
-          <p className="mt-8 text-sm text-body">
-            Want a logo and brand with your site?{" "}
-            <Link href="/packages/launch" className="font-semibold text-ink underline underline-offset-4 hover:text-molten-deep">
-              Launch Bundles
-            </Link>{" "}
-            pair each website with branding, print, and months of care.
-          </p>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {extras.map((extra) => (
+                <div key={extra.name} className="flex items-start justify-between gap-6 py-5 border-b border-ink/10">
+                  <div>
+                    {extra.href ? (
+                      <Link href={extra.href} className="text-ink text-base font-semibold block underline-offset-4 hover:underline">
+                        {extra.name} &rarr;
+                      </Link>
+                    ) : (
+                      <span className="text-ink text-base font-semibold block">{extra.name}</span>
+                    )}
+                    <span className="text-body text-base mt-1 block">{extra.description}</span>
+                  </div>
+                  <span className="text-ink font-heading font-semibold text-base shrink-0">{extra.price}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-sm text-body">
+              Want a logo and brand with your site?{" "}
+              <Link href="/packages/launch" className="font-semibold text-ink underline underline-offset-4 hover:text-molten-deep">
+                Launch Bundles
+              </Link>{" "}
+              pair each website with branding, print, and months of care.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -361,7 +369,7 @@ export default function WebsitePackagesPage() {
           CTA
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Not sure which one fits?

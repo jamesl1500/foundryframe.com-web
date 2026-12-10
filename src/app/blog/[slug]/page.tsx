@@ -305,8 +305,8 @@ export default async function BlogPostPage({
           ARTICLE
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <article className="max-w-3xl mx-auto px-6 lg:px-10">
-          <div className="space-y-6">
+        <article className="max-w-[1400px] mx-auto px-6 lg:px-10 lg:grid lg:grid-cols-12 lg:gap-x-10">
+          <div className="space-y-6 max-w-3xl lg:col-span-7 lg:col-start-6">
             {post.content.map((paragraph, index) =>
               paragraph.startsWith("## ") ? (
                 <h2
@@ -334,31 +334,37 @@ export default async function BlogPostPage({
           POST CTA
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">
-            Work With Us
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink leading-tight mb-4">
-            Ready to apply this to your business?
-          </h2>
-          <p className="text-body text-sm leading-relaxed mb-8 max-w-md">
-            We build custom websites and brand experiences for small businesses
-            across Ohio and beyond. Tell us about your goals and get a written
-            proposal. No meetings required.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link
-              href={PROPOSAL_HREF}
-              className="btn btn-primary text-center"
-            >
-              {PROPOSAL_CTA_LABEL}
-            </Link>
-            <Link
-              href="/packages"
-              className="btn btn-glass text-center"
-            >
-              See Our Packages
-            </Link>
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">
+                Work With Us
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink leading-tight mb-4">
+                Ready to apply this to your business?
+              </h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="text-body text-sm leading-relaxed mb-8 max-w-md">
+              We build custom websites and brand experiences for small businesses
+              across Ohio and beyond. Tell us about your goals and get a written
+              proposal. No meetings required.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link
+                href={PROPOSAL_HREF}
+                className="btn btn-primary text-center"
+              >
+                {PROPOSAL_CTA_LABEL}
+              </Link>
+              <Link
+                href="/packages"
+                className="btn btn-glass text-center"
+              >
+                See Our Packages
+              </Link>
+            </div>
           </div>
         </div>
       </section>

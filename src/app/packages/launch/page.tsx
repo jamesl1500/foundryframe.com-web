@@ -17,6 +17,7 @@ import { launchBundles as bundles } from "@/lib/packages/launch";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
+import RiskFreePromise from "@/components/RiskFreePromise";
 
 const siteUrl = "https://www.foundryframe.com";
 
@@ -159,14 +160,14 @@ export default function LaunchBundlesPage() {
           list lives on each bundle's own page.
           ============================================= */}
       <section className="py-20 lg:py-28 border-t border-ink/15">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {bundles.map((b) => {
               const recommended = b.slug === "velocity";
               return (
                 <div
                   key={b.slug}
-                  className={`flex flex-col rounded-card border-[1.5px] p-8 lg:p-10 ${
+                  className={`flex flex-col rounded-card border p-8 lg:p-10 ${
                     recommended ? "border-ink bg-molten-soft" : "border-ink/20 bg-paper"
                   }`}
                 >
@@ -208,6 +209,7 @@ export default function LaunchBundlesPage() {
               );
             })}
           </div>
+          <RiskFreePromise className="mt-10" />
         </div>
       </section>
 
@@ -220,38 +222,44 @@ export default function LaunchBundlesPage() {
           FAQ
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">
-            Questions
-          </p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
-            Launch bundle FAQ
-          </h2>
-          <div className="border-t border-ink/10">
-            {faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-body text-base leading-relaxed">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">
+                Questions
+              </p>
+              <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
+                Launch bundle FAQ
+              </h2>
+            </div>
           </div>
-          <p className="text-muted text-sm mt-10">
-            Already have a website?{" "}
-            <Link
-              href="/packages/maintenance"
-              className="text-ink border-b border-ink/20 pb-0.5 hover:border-ink transition-colors"
-            >
-              Website Maintenance Plans
-            </Link>{" "}
-            start at $99/mo.
-          </p>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-body text-base leading-relaxed">
+                    {faq.a}
+                  </div>
+                </details>
+              ))}
+            </div>
+            <p className="text-muted text-sm mt-10">
+              Already have a website?{" "}
+              <Link
+                href="/packages/maintenance"
+                className="text-ink border-b border-ink/20 pb-0.5 hover:border-ink transition-colors"
+              >
+                Website Maintenance Plans
+              </Link>{" "}
+              start at $99/mo.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -259,7 +267,7 @@ export default function LaunchBundlesPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Not sure which bundle fits?

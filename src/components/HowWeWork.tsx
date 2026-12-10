@@ -102,7 +102,7 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
 
         <FadeIn delay={0.1}>
         <ol
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-[1.5px] border-ink rounded-card overflow-hidden bg-paper"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line rounded-card overflow-hidden bg-paper"
         >
           {HOW_WE_WORK_STEPS.map((step, i) => (
             <li
@@ -128,7 +128,7 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
 
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           {notes.map((note) => (
-            <div key={note.title} className="glass-card rounded-card border-[1.5px] border-ink/10 p-6">
+            <div key={note.title} className="glass-card rounded-card border border-ink/10 p-6">
               <p className="font-heading font-semibold text-ink">{note.title}</p>
               <p className="mt-2 text-base leading-relaxed text-body">{note.body}</p>
             </div>

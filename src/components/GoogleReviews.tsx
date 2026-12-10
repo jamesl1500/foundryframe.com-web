@@ -14,7 +14,7 @@ import { GOOGLE_MAPS_URL, GOOGLE_REVIEWS } from "@/lib/site-facts";
 export default function GoogleReviews({ className = "" }: { className?: string }) {
   return (
     <section className={`py-16 lg:py-24 ${className}`}>
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="glass rounded-panel p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-5">From Our Google Reviews</p>

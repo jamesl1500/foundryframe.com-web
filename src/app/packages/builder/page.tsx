@@ -65,7 +65,7 @@ export default function PackageBuilderPage() {
           </p>
           <ol className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-3 max-w-5xl">
             {BUILDER_STEPS.map((step, index) => (
-              <li key={step.title} className="rounded-card border-[1.5px] border-ink bg-paper p-5">
+              <li key={step.title} className="rounded-card border border-line bg-paper p-5">
                 <span className="text-xs uppercase tracking-[0.3em] text-molten-deep font-bold">
                   Step {index + 1}
                 </span>

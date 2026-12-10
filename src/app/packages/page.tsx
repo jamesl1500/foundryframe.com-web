@@ -276,7 +276,7 @@ export default async function PackagesPage() {
           CHOOSE WHAT YOU NEED: one row per offer
           ============================================= */}
       <section aria-labelledby="choose-heading" className="py-20 lg:py-28 border-t border-ink/15">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <span className="eyebrow">Compare</span>
           <h2 id="choose-heading" className="mt-4 max-w-3xl font-heading font-bold text-ink text-4xl sm:text-5xl tracking-[-0.035em] leading-[1.05]">
             What do you need?
@@ -323,7 +323,7 @@ export default async function PackagesPage() {
           CTA
           ============================================= */}
       <section className="py-20 lg:py-28 border-t border-ink/15 bg-paper">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-2xl">
             <h2 className="font-heading font-bold text-ink text-4xl sm:text-5xl tracking-[-0.035em] leading-[1.05] mb-6">
               Not sure what fits?

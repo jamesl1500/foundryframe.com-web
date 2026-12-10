@@ -11,7 +11,7 @@ import {
   type PublishedCaseStudy,
 } from "@/lib/cms/public-data";
 import { absoluteUrl, breadcrumbList, ORGANIZATION_ID } from "@/lib/seo/schema";
-import { isInHouseProduct, PROPOSAL_CTA_LABEL, PROPOSAL_HREF } from "@/lib/site-facts";
+import { isInHouseProduct, isClientProject, PROPOSAL_CTA_LABEL, PROPOSAL_HREF } from "@/lib/site-facts";
 
 /* Reads from the Supabase CMS. Admin saves refresh this page right away
    (see lib/cms/revalidate.ts); this is the fallback for other edits. */
@@ -115,6 +115,7 @@ export default async function CaseStudyDetailPage({
   }
 
   const inHouse = isInHouseProduct(study);
+  const clientProject = isClientProject(study);
   const metricItems = Array.isArray(study.metrics) ? study.metrics : [];
   /* Only the story sections the CMS entry filled in: an empty one used to
      show "Not specified.", which reads as unfinished to visitors and Google. */
@@ -174,8 +175,8 @@ export default async function CaseStudyDetailPage({
               Case Study
             </p>
             {inHouse ? (
-              <span className="text-xs uppercase tracking-widest border border-accent/40 text-accent-ink px-2 py-1 rounded-full">
-                In-house product
+              <span className="text-xs uppercase tracking-widest border border-accent/40 text-accent-ink px-2 py-1 rounded-md">
+                In-house project
               </span>
             ) : null}
           </div>
@@ -189,9 +190,16 @@ export default async function CaseStudyDetailPage({
 
           {inHouse ? (
             <p className="text-sm text-body leading-relaxed border-l-2 border-accent/40 pl-4 mb-8 max-w-3xl">
-              {study.client_name || study.title} is Foundry Frame&apos;s own
-              product. We designed, built, and run it ourselves, so this is a
+              {study.client_name || study.title} is one of Foundry Frame&apos;s own
+              projects. We designed, built, and run it ourselves, so this is a
               look at our work rather than a client engagement.
+            </p>
+          ) : null}
+
+          {clientProject ? (
+            <p className="text-sm text-body leading-relaxed border-l-2 border-accent/40 pl-4 mb-8 max-w-3xl">
+              {study.client_name || study.title} is a client project: we
+              designed and built it for the business owner.
             </p>
           ) : null}
 

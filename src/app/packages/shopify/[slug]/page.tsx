@@ -137,7 +137,7 @@ export default async function ShopifyTierPage({ params }: { params: Promise<{ sl
         }
         photo="shopOwners"
         aside={
-          <div className="rounded-card border-[1.5px] border-ink bg-paper p-8 shadow-[8px_8px_0_var(--color-molten)]">
+          <div className="rounded-card border border-line bg-paper p-8">
             {tier.badge && <span className="sticker mb-4">{tier.badge}</span>}
             <p className="text-xs uppercase tracking-[0.14em] text-muted">{tier.pricePrefix}</p>
             <p className="font-heading text-6xl font-bold tracking-[-0.04em] text-ink">{tier.priceLabel}</p>
@@ -172,7 +172,7 @@ export default async function ShopifyTierPage({ params }: { params: Promise<{ sl
           WHAT'S INCLUDED + WHO IT'S FOR
           ============================================= */}
       <section aria-labelledby="included-heading" className="py-20 lg:py-28 border-t border-ink/15">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-14">
           <div className="lg:col-span-7">
             <span className="eyebrow">What&apos;s included</span>
             <h2 id="included-heading" className="mt-4 font-heading font-bold text-ink text-4xl sm:text-5xl tracking-[-0.035em] leading-[1.05]">
@@ -208,7 +208,7 @@ export default async function ShopifyTierPage({ params }: { params: Promise<{ sl
           COMPARE: the other tiers
           ============================================= */}
       <section aria-labelledby="compare-heading" className="py-20 lg:py-28 border-t border-ink/15 bg-paper">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <span className="eyebrow">Compare</span>
           <h2 id="compare-heading" className="mt-4 font-heading font-bold text-ink text-3xl sm:text-4xl tracking-[-0.035em] leading-[1.1]">
             Other Shopify packages
@@ -246,21 +246,27 @@ export default async function ShopifyTierPage({ params }: { params: Promise<{ sl
           FAQ
           ============================================= */}
       <section aria-labelledby="faq-heading" className="py-20 lg:py-28 border-t border-ink/15">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <span className="eyebrow">Questions</span>
-          <h2 id="faq-heading" className="mt-4 mb-10 font-heading font-bold text-ink text-3xl sm:text-4xl tracking-[-0.035em]">
-            {tier.name} FAQ
-          </h2>
-          <div className="border-t border-ink/15">
-            {faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/15">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span aria-hidden="true" className="text-muted text-lg shrink-0 transition-transform duration-200 group-open:rotate-45">+</span>
-                </summary>
-                <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <span className="eyebrow">Questions</span>
+              <h2 id="faq-heading" className="mt-4 mb-10 font-heading font-bold text-ink text-3xl sm:text-4xl tracking-[-0.035em]">
+                {tier.name} FAQ
+              </h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/15">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/15">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span aria-hidden="true" className="text-muted text-lg shrink-0 transition-transform duration-200 group-open:rotate-45">+</span>
+                  </summary>
+                  <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -271,7 +277,7 @@ export default async function ShopifyTierPage({ params }: { params: Promise<{ sl
           CTA
           ============================================= */}
       <section className="py-20 lg:py-28 border-t border-ink/15 bg-paper">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 max-w-3xl">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 [&>*]:max-w-3xl">
           <h2 className="font-heading font-bold text-ink text-4xl sm:text-5xl tracking-[-0.035em] leading-[1.05]">
             Ready to open your store?
           </h2>

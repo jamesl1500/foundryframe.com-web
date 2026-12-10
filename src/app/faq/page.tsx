@@ -13,7 +13,7 @@ import { breadcrumbList, faqPage } from "@/lib/seo/schema";
 import AuditCallout from "@/components/AuditCallout";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { PROPOSAL_CTA_LABEL, PROPOSAL_HREF, WEBSITE_PAYMENT_TEXT } from "@/lib/site-facts";
+import { RISK_FREE_TEXT, PROPOSAL_CTA_LABEL, PROPOSAL_HREF, WEBSITE_PAYMENT_TEXT } from "@/lib/site-facts";
 
 
 export const metadata: Metadata = {
@@ -117,6 +117,10 @@ const faqCategories = [
         a: "Yes. The Spark, The Blueprint, The Architect, and the Ignite, Velocity, and Ascend launch bundles can be bought online in about 10 minutes: build your package, send your logo and business details in one form, and pay securely through Stripe, in full or monthly. If you change your mind before you approve your homepage design, we refund everything you've paid. The Monument and other custom work start with a written proposal.",
       },
       {
+        q: "What if I don't like the design?",
+        a: `${RISK_FREE_TEXT} Most changes are handled in those two revision rounds. Once you approve the homepage design, payments for work already done are no longer refundable.`,
+      },
+      {
         q: "Do you offer payment plans?",
         a: `Yes. The Spark ($1,500) can be paid in 3 payments of $500, or with nothing up front and 50% once you approve your homepage design, with the rest at launch. Spark Monthly is $0 down and $149/mo for 12 months (about $1,788 total) with hosting and Steady care included, then $99/mo. ${WEBSITE_PAYMENT_TEXT} Custom projects like The Monument are typically 50% upfront and 50% on completion, with milestone payments available on larger builds. We work with any budget: tell us what you can spend and we'll work with you to get your business a new website. We accept bank transfers, credit cards, and checks.`,
       },
@@ -209,15 +213,15 @@ export default function FAQPage() {
           FAQ CONTENT
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <div className="space-y-16">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+          <div className="space-y-16 lg:space-y-24">
             {faqCategories.map((cat) => (
-              <div key={cat.category}>
-                <p className="eyebrow mb-6">
+              <div key={cat.category} className="lg:grid lg:grid-cols-12 lg:gap-x-10">
+                <p className="eyebrow mb-6 lg:col-span-5 lg:self-start lg:sticky lg:top-28">
                   {cat.category}
                 </p>
 
-                <div className="border-t border-ink/10">
+                <div className="border-t border-ink/10 lg:col-span-7">
                   {cat.questions.map((faq) => (
                     <details
                       key={faq.q}
@@ -245,7 +249,7 @@ export default function FAQPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">
               Next Step

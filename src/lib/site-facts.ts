@@ -232,6 +232,14 @@ export const CHECKOUT_CTA_LABEL = "Continue to checkout";
 export const CHECKOUT_REFUND_TEXT =
   "Change your mind before you approve your homepage design and we refund everything you've paid.";
 export const CHECKOUT_FOLLOW_UP = "one business day";
+
+/* --- Risk-free start ---
+   The design-approval money-back promise, said up front so a deposit
+   doesn't feel like a gamble. Matches CHECKOUT_REFUND_TEXT and the
+   deposit clause in generated agreements (lib/leads/documents.ts). */
+export const RISK_FREE_TITLE = "Love the design, or get your money back";
+export const RISK_FREE_TEXT =
+  "Pay your deposit, see your homepage design and ask for two rounds of changes. If you don't love it, tell us before you approve it and we refund everything you've paid. Just reply to say so.";
 export const CHECKOUT_TEXT = `The Spark, The Blueprint, The Architect, and the Ignite, Velocity, and Ascend launch bundles can be bought online: build the package, fill in your business details, logo, and domain, and pay securely. James reaches out within ${CHECKOUT_FOLLOW_UP}. ${CHECKOUT_REFUND_TEXT}`;
 
 /** Split-payment options when paying for a Spark site outright. */
@@ -255,7 +263,7 @@ export const FOUNDING_OFFER_TEXT = `The Spark for ${usd(FOUNDING_SPARK_PRICE)} i
 /* --- In-house products ---
    Case studies for products Foundry Frame built and runs itself (not client
    work). Matched against a case study's slug, title, or client name. */
-const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot", "scriverly"];
+const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot", "scriverly", "binxportal", "swathbook", "lattenlawncare", "cleanlabdetailing"];
 
 export function isInHouseProduct(study: {
   slug?: string | null;
@@ -268,4 +276,22 @@ export function isInHouseProduct(study: {
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
   return IN_HOUSE_PRODUCTS.some((name) => haystack.includes(name));
+}
+
+/* --- Client projects ---
+   Case studies for real client work, labelled so visitors can tell them
+   apart from in-house projects. Matched the same way as above. */
+const CLIENT_PROJECTS = ["cocoscouturecandyco"];
+
+export function isClientProject(study: {
+  slug?: string | null;
+  title?: string | null;
+  client_name?: string | null;
+}) {
+  const haystack = [study.slug, study.title, study.client_name]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  return CLIENT_PROJECTS.some((name) => haystack.includes(name));
 }

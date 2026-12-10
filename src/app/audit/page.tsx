@@ -217,7 +217,7 @@ export default function AuditPage() {
         photoLabel="Results in ~1 min"
         hidePhoto
       >
-        <div className="max-w-2xl rounded-card border-[1.5px] border-ink bg-paper p-5 sm:p-6 shadow-[6px_6px_0_var(--color-molten)]">
+        <div className="max-w-2xl rounded-card border border-line bg-paper p-5 sm:p-6">
           <AuditForm />
         </div>
         <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-widest text-ink-soft">
@@ -234,7 +234,7 @@ export default function AuditPage() {
           WHAT WE CHECK
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="text-xs uppercase tracking-widest text-muted mb-3 text-center">
             What&apos;s Inside
           </p>
@@ -260,7 +260,7 @@ export default function AuditPage() {
           HOW IT WORKS
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="text-xs uppercase tracking-widest text-muted mb-10 text-center">
             How It Works
           </p>
@@ -286,27 +286,33 @@ export default function AuditPage() {
           FAQ
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="text-xs uppercase tracking-widest text-muted mb-3">
-            Questions
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-10">
-            Website audit FAQ
-          </h2>
-          <div className="border-t border-ink/10">
-            {faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-muted text-sm leading-relaxed">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="text-xs uppercase tracking-widest text-muted mb-3">
+                Questions
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-10">
+                Website audit FAQ
+              </h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-muted text-sm leading-relaxed">
+                    {faq.a}
+                  </div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -315,15 +321,15 @@ export default function AuditPage() {
           NEXT STEP
           ============================================= */}
       <section className="py-20 lg:py-28">
-        <div className="max-w-[900px] mx-auto px-6 lg:px-10 text-center">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-4">
             Want a human to fix what the audit found?
           </h2>
-          <p className="text-body text-sm leading-relaxed mb-8 max-w-xl mx-auto">
+          <p className="text-body text-base leading-relaxed mb-8 max-w-xl">
             Run your audit first, then request a proposal and we&apos;ll reply in writing
             with how we&apos;d fix what it found. No pitch, no pressure.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <Link
               href={PROPOSAL_HREF}
               className="btn btn-primary"

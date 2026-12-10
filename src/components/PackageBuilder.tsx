@@ -31,7 +31,7 @@ const labelClass = "block text-xs uppercase tracking-wider text-muted mb-2";
 function QuoteSheetView({ sheet, quote, email, emailed }: { sheet: QuoteSheet; quote: PricedQuote; email: string; emailed: boolean }) {
   const plus = quote.hasFloorPrices ? "+" : "";
   return (
-    <article className="quote-sheet bg-white text-ink rounded-card border-[1.5px] border-ink p-6 sm:p-10">
+    <article className="quote-sheet bg-white text-ink rounded-card border border-line p-6 sm:p-10">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-ink/15 pb-6">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-muted">Foundry Frame &middot; Quote sheet</p>
@@ -460,7 +460,7 @@ export default function PackageBuilder() {
             ["#pb-marketing", "04 Marketing"],
             ["#pb-quote", "05 Quote"],
           ].map(([href, label]) => (
-            <a key={href} href={href} className="rounded-full border border-ink/15 px-3.5 py-2.5 text-muted hover:text-ink hover:border-ink transition-colors">
+            <a key={href} href={href} className="rounded-md border border-ink/15 px-3.5 py-2.5 text-muted hover:text-ink hover:border-ink transition-colors">
               {label}
             </a>
           ))}
@@ -480,7 +480,7 @@ export default function PackageBuilder() {
                 role="tab"
                 aria-selected={category === item.id}
                 onClick={() => chooseCategory(item.id)}
-                className={`rounded-full border-[1.5px] px-4 py-2.5 text-sm font-semibold transition-colors ${
+                className={`rounded-md border px-4 py-2.5 text-sm font-semibold transition-colors ${
                   category === item.id ? "border-ink bg-ink text-white" : "border-ink/20 text-ink-soft hover:border-ink hover:text-ink"
                 }`}
               >
@@ -502,7 +502,7 @@ export default function PackageBuilder() {
           )}
 
           {payOptions.length > 1 && (
-            <div className="rounded-card border-[1.5px] border-ink bg-molten-soft p-5">
+            <div className="rounded-card border border-line bg-molten-soft p-5">
               <p className="text-xs uppercase tracking-[0.3em] text-ink mb-1">
                 How do you want to pay for {foundation?.name}?
               </p>

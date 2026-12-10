@@ -278,7 +278,7 @@ export default async function ServicesPage() {
           SERVICES GRID
           ============================================= */}
       <section>
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {services.map((service) => (
               <Link
@@ -344,7 +344,7 @@ export default async function ServicesPage() {
                   {service.highlights.map((h) => (
                     <span
                       key={h}
-                      className="text-xs uppercase tracking-widest border border-ink/15 text-muted px-2 py-1 rounded-full"
+                      className="text-xs uppercase tracking-widest border border-ink/15 text-muted px-2 py-1 rounded-md"
                     >
                       {h}
                     </span>
@@ -361,7 +361,7 @@ export default async function ServicesPage() {
           PROCESS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">
             How We Work
           </p>
@@ -394,7 +394,7 @@ export default async function ServicesPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">
               Next Step

@@ -61,11 +61,11 @@ function PrintShopFeature({ heading, trackLabel }: { heading?: string; trackLabe
   return (
     <section aria-labelledby="print-shop-heading" className="py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="overflow-hidden rounded-panel border-[1.5px] border-ink bg-paper grid grid-cols-1 lg:grid-cols-12">
+        <div className="overflow-hidden rounded-panel border border-line bg-paper grid grid-cols-1 lg:grid-cols-12">
           {/* --- Copy + print pieces --- */}
           <div className="lg:col-span-7 p-6 sm:p-12 lg:p-14">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center rounded-full bg-molten-fill px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white border-[1.5px] border-ink -rotate-2">
+              <span className="inline-flex items-center rounded-md bg-molten-fill px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white border border-line ">
                 {PRINT_SHOP.badge}
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-ink">
@@ -93,7 +93,7 @@ function PrintShopFeature({ heading, trackLabel }: { heading?: string; trackLabe
 
             <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {PRINT_CORE_ITEMS.map((item, i) => (
-                <li key={item.name} className="rounded-card border-[1.5px] border-ink/15 bg-canvas p-5">
+                <li key={item.name} className="rounded-card border border-ink/15 bg-canvas p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-heading font-bold text-lg text-ink">{item.name}</h3>
                     <span className="font-mono text-xs text-molten-deep">0{i + 1}</span>
@@ -191,10 +191,10 @@ function PrintShopBanner({ trackLabel, included }: { trackLabel: string; include
   return (
     <section aria-label={included ? "Print Shop, included" : "Print Shop add-on"} className="py-10 lg:py-14">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="rounded-panel border-[1.5px] border-ink bg-paper p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div className="rounded-panel border border-line bg-paper p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           <div className="lg:col-span-8">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center rounded-full bg-molten-fill px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-white border-[1.5px] border-ink">
+              <span className="inline-flex items-center rounded-md bg-molten-fill px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-white border border-line">
                 {included ? "Included" : PRINT_SHOP.badge}
               </span>
               <p className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">

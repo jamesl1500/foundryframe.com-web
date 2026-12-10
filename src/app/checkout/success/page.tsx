@@ -52,7 +52,7 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
       {session?.paid && (
         <PurchaseTracking id={session.id} value={session.value} item={session.item} plan={session.plan} />
       )}
-      <div className="max-w-3xl mx-auto px-6 lg:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 [&>*]:max-w-3xl">
         <p className="eyebrow mb-6">{processing ? "Payment processing" : "Order confirmed"}</p>
         <h1 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] tracking-tight">
           {processing ? "Almost there." : "You're booked in."}
@@ -74,7 +74,7 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
             `You get your ${CLIENT_PORTAL.name} client portal and a short questionnaire about your brand and goals.`,
             "We design your homepage first and send a recorded walkthrough for your feedback.",
           ].map((step, index) => (
-            <li key={step} className="rounded-card border-[1.5px] border-ink bg-paper p-5 flex gap-4">
+            <li key={step} className="rounded-card border border-line bg-paper p-5 flex gap-4">
               <span className="text-xs uppercase tracking-[0.3em] text-molten-deep font-bold pt-1">0{index + 1}</span>
               <span className="text-body">{step}</span>
             </li>

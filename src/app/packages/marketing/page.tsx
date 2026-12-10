@@ -177,7 +177,7 @@ export default function MarketingPackagesPage() {
           PACKAGE CARDS — 3 columns
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
             {/* ---- Presence (dark) ---- */}
@@ -212,7 +212,7 @@ export default function MarketingPackagesPage() {
             <div className="glass rounded-card ring-2 ring-accent/40 p-8 lg:p-10 flex flex-col">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs uppercase tracking-[0.3em] text-body">Plan 02</span>
-                <span className="text-xs uppercase tracking-widest bg-ink text-white px-3 py-1 font-bold rounded-full">
+                <span className="text-xs uppercase tracking-widest bg-ink text-white px-3 py-1 font-bold rounded-md">
                   Recommended
                 </span>
               </div>
@@ -243,7 +243,7 @@ export default function MarketingPackagesPage() {
             <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col border-t-2 border-ink/20">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs uppercase tracking-[0.3em] text-muted">Plan 03</span>
-                <span className="text-xs uppercase tracking-widest border border-ink/20 text-body px-3 py-1 rounded-full">
+                <span className="text-xs uppercase tracking-widest border border-ink/20 text-body px-3 py-1 rounded-md">
                   Full Service
                 </span>
               </div>
@@ -278,7 +278,7 @@ export default function MarketingPackagesPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Ready to grow?

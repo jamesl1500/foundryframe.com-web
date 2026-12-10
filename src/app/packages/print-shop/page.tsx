@@ -238,9 +238,9 @@ export default function PrintShopPage() {
             <div className="relative mr-3 sm:mr-4">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-panel bg-molten border-[1.5px] border-ink"
+                className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-panel bg-molten border border-line"
               />
-              <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-panel border-[1.5px] border-ink bg-ink">
+              <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-panel border border-line bg-ink">
                 <div className="absolute inset-0 animate-ken-burns">
                   <Photo name="coffeeBrand" sizes="(min-width: 1024px) 38vw, 100vw" preload />
                 </div>
@@ -248,7 +248,7 @@ export default function PrintShopPage() {
               </div>
             </div>
             {/* Price card, overlapping the photo */}
-            <div className="absolute bottom-0 left-4 right-10 sm:left-auto sm:right-10 sm:w-80 rounded-card border-[1.5px] border-ink bg-paper p-6 shadow-[6px_6px_0_var(--color-ink)]">
+            <div className="absolute bottom-0 left-4 right-10 sm:left-auto sm:right-10 sm:w-80 rounded-card border border-line bg-paper p-6">
               <span className="text-xs uppercase tracking-widest text-muted block">
                 Add to any package
               </span>
@@ -288,7 +288,7 @@ export default function PrintShopPage() {
           WHAT'S INCLUDED
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">What&apos;s Included</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6 max-w-4xl">
             Everything you hand to customers, designed and printed
@@ -313,7 +313,7 @@ export default function PrintShopPage() {
               </div>
             ))}
           </div>
-          <p className="mt-8 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-card border-[1.5px] border-ink bg-paper p-5 text-sm text-ink">
+          <p className="mt-8 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-card border border-line bg-paper p-5 text-sm text-ink">
             <span className="font-heading font-bold">
               Every order includes {PRINT_SHOP_INCLUDED_TEXT}.
             </span>
@@ -327,7 +327,7 @@ export default function PrintShopPage() {
           PRINT KITS
           ============================================= */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">Print Kits</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6 max-w-4xl">
             Three kits, from a first box of cards to a full brand launch
@@ -360,7 +360,7 @@ export default function PrintShopPage() {
               </div>
             ))}
           </div>
-          <p className="mt-8 rounded-card border-[1.5px] border-ink bg-paper p-5 text-sm text-body">
+          <p className="mt-8 rounded-card border border-line bg-paper p-5 text-sm text-body">
             <span className="font-heading font-bold text-ink">Need something else? </span>
             We also design and print {PRINT_EXTRAS.join(", ")}. Each is quoted before anything is printed.
           </p>
@@ -371,10 +371,10 @@ export default function PrintShopPage() {
           THE SPARK + PRINT SHOP
           ============================================= */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="overflow-hidden rounded-panel border-[1.5px] border-ink bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="overflow-hidden rounded-panel border border-line bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16">
-              <span className="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white -rotate-2">
+              <span className="inline-flex items-center rounded-md bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white ">
                 The perfect pairing
               </span>
               <h2 className="mt-6 text-5xl sm:text-6xl font-heading font-bold tracking-[-0.045em] leading-[0.92] text-white">
@@ -457,7 +457,7 @@ export default function PrintShopPage() {
           HOW IT WORKS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-4">How It Works</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6">
@@ -486,7 +486,7 @@ export default function PrintShopPage() {
           WORKS WITH EVERY PACKAGE
           ============================================= */}
       <section className="py-16 lg:py-20">
-        <nav aria-label="Packages that include Print Shop" className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <nav aria-label="Packages that include Print Shop" className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">Works With Every Package</p>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-ink mb-10 max-w-3xl">
             Add Print Shop to any package for {PRINT_SHOP.priceLabel}, or get it free with a launch bundle
@@ -512,23 +512,29 @@ export default function PrintShopPage() {
           FAQ
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">Questions</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
-            Print Shop FAQ
-          </h2>
-          <div className="border-t border-ink/10">
-            {PRINT_SHOP_FAQS.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">Questions</p>
+              <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
+                Print Shop FAQ
+              </h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {PRINT_SHOP_FAQS.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -539,7 +545,7 @@ export default function PrintShopPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">Next Step</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">

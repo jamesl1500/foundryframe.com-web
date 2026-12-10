@@ -39,6 +39,7 @@ import {
 } from "@/lib/site-facts";
 import { checkoutEligibility } from "@/lib/checkout/plan";
 import { monthlyTermFor } from "@/lib/package-builder/catalog";
+import RiskFreePromise from "@/components/RiskFreePromise";
 
 /* Hero photo for each tier */
 const tierPhotos: Record<string, PhotoKey> = {
@@ -198,9 +199,9 @@ export default async function WebsitePackagePage({
             <div className="relative mr-3 sm:mr-4">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-panel bg-molten border-[1.5px] border-ink"
+                className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-panel bg-molten border border-line"
               />
-              <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-panel border-[1.5px] border-ink bg-ink">
+              <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-panel border border-line bg-ink">
                 <div className="absolute inset-0 animate-ken-burns">
                   <Photo name={heroPhoto} sizes="(min-width: 1024px) 38vw, 100vw" preload />
                 </div>
@@ -210,7 +211,7 @@ export default async function WebsitePackagePage({
               </div>
             </div>
             {/* Price card, overlapping the photo */}
-            <div className="absolute bottom-0 left-4 right-10 sm:left-auto sm:right-10 sm:w-80 rounded-card border-[1.5px] border-ink bg-paper p-6 shadow-[6px_6px_0_var(--color-ink)]">
+            <div className="absolute bottom-0 left-4 right-10 sm:left-auto sm:right-10 sm:w-80 rounded-card border border-line bg-paper p-6">
               {pkg.pricePrefix && (
                 <span className="text-xs uppercase tracking-widest text-muted block">
                   {pkg.pricePrefix}
@@ -298,7 +299,7 @@ export default async function WebsitePackagePage({
             {pkg.bestFor.map((audience) => (
               <li
                 key={audience}
-                className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm"
+                className="glass rounded-md inline-flex items-center min-h-11 px-5 text-ink-soft text-sm"
               >
                 {audience}
               </li>
@@ -538,28 +539,40 @@ export default async function WebsitePackagePage({
           FAQ
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">Questions</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
-            {pkg.name} FAQ
-          </h2>
-          <div className="border-t border-ink/10">
-            {pkg.faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-body text-sm leading-relaxed">{faq.a}</div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">Questions</p>
+              <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
+                {pkg.name} FAQ
+              </h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {pkg.faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-body text-sm leading-relaxed">{faq.a}</div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <GoogleReviews />
+
+      {!isCustom && (
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-16">
+          <RiskFreePromise />
+        </div>
+      )}
 
       {/* =============================================
           CTA

@@ -9,7 +9,7 @@
  */
 
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, Space_Grotesk } from "next/font/google";
+import { Archivo, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -45,18 +45,30 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+/* Headings and the oversized display type. Archivo is variable on width,
+   so the same family gives the semi-condensed section headings and the
+   fully condensed uppercase display lines (see .font-display). */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-/* Italic serif for accent words in headings (see .serif-accent) */
+/* Serif for the lighter second half of a statement (see .serif-accent) */
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
   subsets: ["latin"],
   weight: "400",
-  style: "italic",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+/* Small uppercase labels, numbers and the clock */
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -203,7 +215,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${archivo.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <VercelAnalytics />
@@ -262,6 +274,16 @@ export default function RootLayout({
           </noscript>
         ) : null}
         <JsonLd data={structuredData} />
+
+        {/* Faint column lines behind the public pages */}
+        <HideOnAdmin>
+          <div aria-hidden="true" className="site-grid">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+        </HideOnAdmin>
 
         {/* Site-wide navigation header (left off ad landing pages) */}
         <HideOnAdPages>
