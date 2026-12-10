@@ -131,7 +131,7 @@ export default async function Home() {
           </div>
 
           {/* Static (no FadeIn) so the headline, the page's LCP element, paints immediately. */}
-          <h1 className="mt-10 lg:mt-14 font-display text-ink text-[16.5vw] sm:text-[13vw] lg:text-[13rem] min-[1400px]:text-[14.5rem]">
+          <h1 className="mt-10 lg:mt-14 font-display text-ink text-[16.5vw] sm:text-[13vw] lg:text-[10.5rem] xl:text-[13rem] min-[1400px]:text-[14.5rem]">
             <span className="block mb-6 lg:mb-8 font-mono text-xs sm:text-sm font-normal normal-case tracking-[0.04em] leading-snug text-muted [font-stretch:100%]">
               Foundry Frame<span className="sr-only">{": "}</span>
               <span aria-hidden="true" className="mx-2 text-molten-deep before:content-['/']" />
@@ -149,7 +149,7 @@ export default async function Home() {
               real person you can talk to. Pick a package, fill out one form,
               and check out online.
             </p>
-            <div className="lg:col-span-4 lg:col-start-9 flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row lg:justify-end">
+            <div className="lg:col-span-6 lg:col-start-7 flex flex-col gap-2 sm:flex-row lg:justify-end [&>*]:whitespace-nowrap">
               <Link href={HERO_PRIMARY_CTA.href} data-track="Home hero: start a project" className="btn btn-primary min-h-14 px-7 text-base">
                 {HERO_PRIMARY_CTA.label} <span aria-hidden="true">&rarr;</span>
               </Link>
