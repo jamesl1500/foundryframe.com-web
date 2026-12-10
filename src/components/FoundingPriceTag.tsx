@@ -35,7 +35,7 @@ export default function FoundingPriceTag({
     <Link
       href="/founding"
       data-track="Founding price tag"
-      className={`group inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border-[1.5px] border-ink bg-paper px-3 py-1.5 text-xs text-ink ${className}`}
+      className={`group inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-line bg-paper px-3 py-1.5 text-xs text-ink ${className}`}
     >
       <span className="font-bold uppercase tracking-widest text-molten-deep">Founding price</span>
       <span className="font-heading font-bold text-sm">{label}</span>

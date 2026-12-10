@@ -1,15 +1,14 @@
 /**
  * Footer Component - Foundry Frame
  * ==================================
- * Full-bleed ink block at the page bottom: an oversized closing line with
- * the "Start a project" call to action, brand and contact details, link
- * columns, and an oversized wordmark.
+ * Full-bleed black block at the page bottom: a closing statement with the
+ * "Start a project" call to action, contact details, link columns, and a
+ * giant condensed wordmark filling the width.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
  */
 
-import Image from "next/image";
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/analytics";
 import { BUILDER_HREF, BUSINESS_HOURS_LINES, OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
@@ -76,108 +75,93 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink/15 bg-paper text-ink">
+    <footer className="on-dark bg-ink text-white">
       <div className="max-w-[1400px] mx-auto">
         {/* --- Closing statement + CTA --- */}
-        <div className="px-6 lg:px-10 pt-24 pb-16 lg:pt-32 lg:pb-24 border-b border-ink/15">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-            <h2 className="max-w-3xl font-heading font-bold text-4xl sm:text-5xl leading-[1.05] tracking-[-0.035em]">
+        <div className="px-6 lg:px-10 pt-24 pb-16 lg:pt-36 lg:pb-24 border-b border-white/15">
+          <p className="eyebrow">Your turn</p>
+          <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+            <h2 className="max-w-4xl font-heading font-semibold text-4xl sm:text-6xl leading-[1] tracking-[-0.035em]">
               Let&apos;s build something{" "}
-              <em className="serif-accent text-molten-deep">worth noticing.</em>
+              <em className="serif-accent text-trail">worth noticing.</em>
             </h2>
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="flex flex-wrap gap-2 shrink-0">
               <Link
                 href={BUILDER_HREF}
                 data-track="Footer: start a project"
-                className="btn btn-primary min-h-14 px-7"
+                className="btn btn-molten min-h-14 px-7"
               >
                 Start a project <span aria-hidden="true">&rarr;</span>
               </Link>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost-light min-h-14 px-6"
+              >
+                {OPTIONAL_CALL_LABEL}
+              </a>
             </div>
           </div>
         </div>
 
         {/* --- Main Content --- */}
-        <div className="px-6 lg:px-10 py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
-            {/* Brand */}
-            <div className="lg:col-span-4">
-              <Link
-                href="/"
-                className="mb-4 inline-block"
-                aria-label="Foundry Frame - Home"
+        <div className="px-6 lg:px-10 py-14 lg:py-20">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12">
+            {/* Contact */}
+            <div className="col-span-2 lg:col-span-4">
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-white/50">Get in touch</p>
+              <a
+                href="tel:+12168897822"
+                className="mt-5 block py-1 font-heading text-2xl text-white hover:text-molten transition-colors"
               >
-                <Image
-                  src="/FF_Lockup_Horizontal_Color.svg"
-                  alt="Foundry Frame"
-                  width={748}
-                  height={200}
-                  className="h-12 w-auto"
-                />
-              </Link>
-              <p className="text-body text-base leading-relaxed max-w-xs">
+                (216) 889-7822
+              </a>
+              <a
+                href="mailto:jlatten@foundryframe.com"
+                className="block py-2 text-lg text-white/80 hover:text-molten transition-colors"
+              >
+                jlatten@foundryframe.com
+              </a>
+              <p className="pt-4 max-w-xs text-sm leading-relaxed text-white/55">
                 Custom, hand-coded websites for small businesses, designed and
                 built by James Latten in Lorain, Ohio.
               </p>
-
-              {/* Contact */}
-              <div className="mt-6 space-y-1">
-                <a
-                  href="tel:+12168897822"
-                  className="block py-1 text-ink font-heading text-xl hover:text-molten-deep transition-colors"
-                >
-                  (216) 889-7822
-                </a>
-                <a
-                  href="mailto:jlatten@foundryframe.com"
-                  className="block py-2 text-ink-soft text-base hover:text-molten-deep transition-colors"
-                >
-                  jlatten@foundryframe.com
-                </a>
-                <p className="pt-3 text-muted text-sm leading-relaxed">
-                  {BUSINESS_HOURS_LINES.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </p>
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-glass mt-4 min-h-10 px-4 text-sm"
-                >
-                  {OPTIONAL_CALL_LABEL} &rarr;
-                </a>
-              </div>
+              <p className="pt-3 text-sm leading-relaxed text-white/55">
+                {BUSINESS_HOURS_LINES.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
 
               {/* Social */}
-              <div className="flex flex-wrap items-center gap-2 mt-6">
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1">
                 {socialLinks.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    className="px-3.5 py-2.5 rounded-full border border-ink/25 text-ink-soft text-sm hover:text-white hover:bg-ink hover:border-ink transition-colors"
-                    aria-label={s.label}
-                  >
-                    {s.label}
-                  </a>
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      className="inline-block px-1 py-2 text-sm text-white/80 hover:text-molten transition-colors"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             {/* Nav Columns */}
             {footerColumns.map((column) => (
               <div key={column.title} className="lg:col-span-2">
-                <h3 className="text-muted text-xs font-semibold uppercase tracking-[0.14em] mb-5">
+                <h3 className="font-mono text-xs font-normal uppercase tracking-[0.08em] text-white/50 mb-5">
                   {column.title}
                 </h3>
-                <ul className="space-y-3">
+                <ul className="space-y-2.5">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-ink-soft text-base hover:text-ink hover:underline underline-offset-4 decoration-molten decoration-2 transition-colors"
+                        className="text-[15px] text-white/80 hover:text-white transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -189,19 +173,24 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* --- Giant wordmark --- */}
+        <div aria-hidden="true" className="px-4 lg:px-8 select-none overflow-hidden">
+          <p className="font-display text-center leading-[0.8] text-[14.5vw] lg:text-[16vw] min-[1400px]:text-[14.6rem] whitespace-nowrap translate-y-[6%]">
+            Foundry Frame
+          </p>
+        </div>
+
         {/* --- Bottom Bar --- */}
-        <div className="border-t border-ink/15">
+        <div className="border-t border-white/15">
           <div className="px-6 lg:px-10 pt-5 pb-24 sm:pb-6">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-muted text-sm">
-                &copy; {new Date().getFullYear()} Foundry Frame. All rights
-                reserved.
-              </p>
-              <p className="text-muted text-sm">
-                Designed &amp; Developed by <Link href="https://www.jameslatten.com/" className="hover:text-ink">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.06em] text-white/50">
+              <p>&copy; {new Date().getFullYear()} Foundry Frame. All rights reserved.</p>
+              <p>
+                Designed &amp; developed by{" "}
+                <Link href="https://www.jameslatten.com/" className="hover:text-white">
                   James Latten
-                </Link>{" "}
-                of Foundry Frame, with Love
+                </Link>
+                , with love
               </p>
             </div>
           </div>

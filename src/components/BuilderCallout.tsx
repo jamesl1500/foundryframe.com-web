@@ -16,7 +16,7 @@ export default function BuilderCallout({ trackLabel }: Readonly<{ trackLabel: st
   return (
     <section aria-labelledby="builder-callout-heading" className="py-16 lg:py-24">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 rounded-panel border-[1.5px] border-ink bg-paper p-8 sm:p-12 lg:p-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 rounded-panel border border-line bg-paper p-8 sm:p-12 lg:p-14">
           <div className="lg:col-span-5">
             <span className="eyebrow">Package Builder</span>
             <h2

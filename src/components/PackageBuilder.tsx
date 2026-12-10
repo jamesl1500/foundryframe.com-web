@@ -31,7 +31,7 @@ const labelClass = "block text-xs uppercase tracking-wider text-muted mb-2";
 function QuoteSheetView({ sheet, quote, email, emailed }: { sheet: QuoteSheet; quote: PricedQuote; email: string; emailed: boolean }) {
   const plus = quote.hasFloorPrices ? "+" : "";
   return (
-    <article className="quote-sheet bg-white text-ink rounded-card border-[1.5px] border-ink p-6 sm:p-10">
+    <article className="quote-sheet bg-white text-ink rounded-card border border-line p-6 sm:p-10">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-ink/15 pb-6">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-muted">Foundry Frame &middot; Quote sheet</p>
@@ -502,7 +502,7 @@ export default function PackageBuilder() {
           )}
 
           {payOptions.length > 1 && (
-            <div className="rounded-card border-[1.5px] border-ink bg-molten-soft p-5">
+            <div className="rounded-card border border-line bg-molten-soft p-5">
               <p className="text-xs uppercase tracking-[0.3em] text-ink mb-1">
                 How do you want to pay for {foundation?.name}?
               </p>

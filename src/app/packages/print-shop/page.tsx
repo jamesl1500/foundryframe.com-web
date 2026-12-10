@@ -238,9 +238,9 @@ export default function PrintShopPage() {
             <div className="relative mr-3 sm:mr-4">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-panel bg-molten border-[1.5px] border-ink"
+                className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-panel bg-molten border border-line"
               />
-              <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-panel border-[1.5px] border-ink bg-ink">
+              <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-panel border border-line bg-ink">
                 <div className="absolute inset-0 animate-ken-burns">
                   <Photo name="coffeeBrand" sizes="(min-width: 1024px) 38vw, 100vw" preload />
                 </div>
@@ -248,7 +248,7 @@ export default function PrintShopPage() {
               </div>
             </div>
             {/* Price card, overlapping the photo */}
-            <div className="absolute bottom-0 left-4 right-10 sm:left-auto sm:right-10 sm:w-80 rounded-card border-[1.5px] border-ink bg-paper p-6 shadow-[6px_6px_0_var(--color-ink)]">
+            <div className="absolute bottom-0 left-4 right-10 sm:left-auto sm:right-10 sm:w-80 rounded-card border border-line bg-paper p-6">
               <span className="text-xs uppercase tracking-widest text-muted block">
                 Add to any package
               </span>
@@ -313,7 +313,7 @@ export default function PrintShopPage() {
               </div>
             ))}
           </div>
-          <p className="mt-8 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-card border-[1.5px] border-ink bg-paper p-5 text-sm text-ink">
+          <p className="mt-8 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-card border border-line bg-paper p-5 text-sm text-ink">
             <span className="font-heading font-bold">
               Every order includes {PRINT_SHOP_INCLUDED_TEXT}.
             </span>
@@ -360,7 +360,7 @@ export default function PrintShopPage() {
               </div>
             ))}
           </div>
-          <p className="mt-8 rounded-card border-[1.5px] border-ink bg-paper p-5 text-sm text-body">
+          <p className="mt-8 rounded-card border border-line bg-paper p-5 text-sm text-body">
             <span className="font-heading font-bold text-ink">Need something else? </span>
             We also design and print {PRINT_EXTRAS.join(", ")}. Each is quoted before anything is printed.
           </p>
@@ -372,9 +372,9 @@ export default function PrintShopPage() {
           ============================================= */}
       <section className="py-16 lg:py-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="overflow-hidden rounded-panel border-[1.5px] border-ink bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
+          <div className="overflow-hidden rounded-panel border border-line bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16">
-              <span className="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white -rotate-2">
+              <span className="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white ">
                 The perfect pairing
               </span>
               <h2 className="mt-6 text-5xl sm:text-6xl font-heading font-bold tracking-[-0.045em] leading-[0.92] text-white">

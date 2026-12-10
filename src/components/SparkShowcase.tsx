@@ -191,7 +191,7 @@ function PageBody({ id }: { id: string }) {
             <div className="relative overflow-hidden bg-[#E7EEDF]" aria-hidden="true">
               <div className="absolute inset-0 [background-image:linear-gradient(#fff_2px,transparent_2px),linear-gradient(90deg,#fff_2px,transparent_2px)] [background-size:34px_34px] opacity-90" />
               <div className="absolute left-0 right-0 top-[58%] h-3 bg-[#F6D9A8] -rotate-6" />
-              <div className="absolute top-0 bottom-0 left-[38%] w-3 bg-[#F6D9A8] rotate-3" />
+              <div className="absolute top-0 bottom-0 left-[38%] w-3 bg-[#F6D9A8] " />
               <div className="absolute -right-8 -bottom-10 h-28 w-40 rounded-full bg-[#BFD9EE]" />
               <span className="absolute left-[40%] top-[44%] -translate-x-1/2 -translate-y-full">
                 <span className="block h-7 w-7 rounded-full rounded-br-none rotate-45 bg-molten border-2 border-ink" />
@@ -326,7 +326,7 @@ export default function SparkShowcase() {
       </div>
 
       {/* --- Browser mockup --- */}
-      <div className="mt-5 rounded-card border-[1.5px] border-white/80 bg-paper overflow-hidden shadow-[10px_10px_0_var(--color-molten)]">
+      <div className="mt-5 rounded-card border-[1.5px] border-white/80 bg-paper overflow-hidden">
         <div className="flex items-center gap-3 border-b border-ink/10 bg-sand px-4 py-2.5" aria-hidden="true">
           <span className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-ink/25" />

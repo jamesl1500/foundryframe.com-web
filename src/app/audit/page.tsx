@@ -217,7 +217,7 @@ export default function AuditPage() {
         photoLabel="Results in ~1 min"
         hidePhoto
       >
-        <div className="max-w-2xl rounded-card border-[1.5px] border-ink bg-paper p-5 sm:p-6 shadow-[6px_6px_0_var(--color-molten)]">
+        <div className="max-w-2xl rounded-card border border-line bg-paper p-5 sm:p-6">
           <AuditForm />
         </div>
         <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-widest text-ink-soft">

@@ -81,7 +81,7 @@ function PackagePicker() {
           <Link
             key={option.id}
             href={`/checkout?package=${option.id}`}
-            className="rounded-card border-[1.5px] border-ink bg-paper p-5 hover:bg-white transition-colors"
+            className="rounded-card border border-line bg-paper p-5 hover:bg-white transition-colors"
           >
             <span className="flex items-start justify-between gap-3">
               <span className="font-bold text-ink">{option.name}</span>

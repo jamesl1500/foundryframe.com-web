@@ -74,7 +74,7 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
             `You get your ${CLIENT_PORTAL.name} client portal and a short questionnaire about your brand and goals.`,
             "We design your homepage first and send a recorded walkthrough for your feedback.",
           ].map((step, index) => (
-            <li key={step} className="rounded-card border-[1.5px] border-ink bg-paper p-5 flex gap-4">
+            <li key={step} className="rounded-card border border-line bg-paper p-5 flex gap-4">
               <span className="text-xs uppercase tracking-[0.3em] text-molten-deep font-bold pt-1">0{index + 1}</span>
               <span className="text-body">{step}</span>
             </li>

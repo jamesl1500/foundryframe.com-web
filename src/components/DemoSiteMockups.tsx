@@ -22,7 +22,7 @@ export function BrowserDemo({ preload = false }: { preload?: boolean }) {
     <div
       role="img"
       aria-label="Demo website for Ridgeline Builders, a fictional contractor: a homepage with a job-site photo, the headline Built right the first time, and a Get a free estimate button."
-      className="flex h-full w-full flex-col overflow-hidden rounded-panel border-[1.5px] border-ink bg-white shadow-[0_18px_40px_-18px_rgba(23,20,15,0.45)]"
+      className="flex h-full w-full flex-col overflow-hidden rounded-panel border border-line bg-white shadow-[0_18px_40px_-18px_rgba(23,20,15,0.45)]"
     >
       {/* Browser chrome */}
       <div className="flex items-center gap-2 border-b border-ink/10 bg-sand px-3 py-2">
@@ -96,7 +96,7 @@ export function PhoneDemo() {
     <div
       role="img"
       aria-label="Demo mobile website for Harbor Fitness, a fictional gym: a class photo, a Book a free class button, and today's class schedule."
-      className="h-full w-full rounded-[1.6rem] border-[1.5px] border-ink bg-ink p-1.5 shadow-[0_18px_40px_-18px_rgba(23,20,15,0.55)]"
+      className="h-full w-full rounded-[1.6rem] border border-line bg-ink p-1.5 shadow-[0_18px_40px_-18px_rgba(23,20,15,0.55)]"
     >
       <div className="flex h-full flex-col overflow-hidden rounded-[1.25rem] bg-[#f4f1ec]">
         {/* Status bar + header */}

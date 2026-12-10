@@ -49,8 +49,8 @@ export default function HoverRevealList({ items }: { items: RevealItem[] }) {
         className="pointer-events-none absolute left-0 top-0 z-20 hidden [@media(hover:hover)]:block transition-[translate] duration-300 ease-out"
       >
         <div
-          className={`relative -translate-x-1/2 -translate-y-1/2 w-72 aspect-[4/5] overflow-hidden rounded-card border-[1.5px] border-ink transition-[opacity,scale,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            hovered === null ? "opacity-0 scale-75 rotate-0" : "opacity-100 scale-100 -rotate-3"
+          className={`relative -translate-x-1/2 -translate-y-1/2 w-72 aspect-[4/5] overflow-hidden rounded-card border border-line transition-[opacity,scale,rotate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            hovered === null ? "opacity-0 scale-75 rotate-0" : "opacity-100 scale-100 "
           }`}
         >
           {items.map((item, i) => (

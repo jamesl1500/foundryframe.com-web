@@ -137,7 +137,7 @@ export default async function ShopifyTierPage({ params }: { params: Promise<{ sl
         }
         photo="shopOwners"
         aside={
-          <div className="rounded-card border-[1.5px] border-ink bg-paper p-8 shadow-[8px_8px_0_var(--color-molten)]">
+          <div className="rounded-card border border-line bg-paper p-8">
             {tier.badge && <span className="sticker mb-4">{tier.badge}</span>}
             <p className="text-xs uppercase tracking-[0.14em] text-muted">{tier.pricePrefix}</p>
             <p className="font-heading text-6xl font-bold tracking-[-0.04em] text-ink">{tier.priceLabel}</p>

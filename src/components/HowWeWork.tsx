@@ -102,7 +102,7 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
 
         <FadeIn delay={0.1}>
         <ol
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-[1.5px] border-ink rounded-card overflow-hidden bg-paper"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line rounded-card overflow-hidden bg-paper"
         >
           {HOW_WE_WORK_STEPS.map((step, i) => (
             <li

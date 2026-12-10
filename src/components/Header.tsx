@@ -1,10 +1,12 @@
 /**
  * Header Component - Foundry Frame
  * ==================================
- * A slim announcement bar for The Spark (collapses once the page scrolls)
- * above a full-width, studio-style nav bar: logo, text links with a molten
- * underline, a "Services" menu listing every offer (from lib/home-content),
- * and a single "Start a project" call to action.
+ * Independent-studio header: a slim announcement bar for The Spark
+ * (collapses once the page scrolls), then a quiet top bar with the logo,
+ * a few small text links, a live Lorain clock, a "Start a project" button
+ * and a "Menu" toggle. The menu opens a full-screen ink panel with giant
+ * condensed, numbered page links on one side and every service (from
+ * lib/home-content), contact details and the CTA on the other.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -12,7 +14,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,132 +24,51 @@ import { BUILDER_HREF, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
 
 const sparkPrice = `$${SPARK_PRICE.toLocaleString("en-US")}`;
 
-/* --- Navigation Links Data --- */
+/* --- Top bar links --- */
 const navLinks: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Websites", href: "/packages/website" },
   { label: "Work", href: "/case-studies" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
-/* Lays the label over an invisible bold copy of itself, so the pill is
-   always as wide as its bold (active) state and switching weight on hover
-   or navigation doesn't shift the rest of the nav. */
-function NavLabel({ children }: { children: string }) {
+/* --- Full-screen menu: the big numbered links --- */
+const menuLinks: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "Websites", href: "/packages/website" },
+  { label: "Work", href: "/case-studies" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Journal", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
+
+/* Local time in Lorain, Ohio, the way studios show where they are.
+   Rendered only after mount so server and client markup match. */
+function LorainClock({ className = "" }: { className?: string }) {
+  const [time, setTime] = useState<string | null>(null);
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: "America/New_York",
+    });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 20_000);
+    return () => window.clearInterval(id);
+  }, []);
   return (
-    <span className="inline-grid">
-      <span aria-hidden="true" className="col-start-1 row-start-1 font-semibold invisible">
-        {children}
-      </span>
-      <span className="col-start-1 row-start-1 text-center">{children}</span>
+    <span className={`font-mono text-xs uppercase tracking-[0.06em] tabular-nums ${className}`}>
+      Lorain, OH <span className="text-molten-deep">/</span>{" "}
+      <span className="inline-block min-w-[4.5rem]">{time ?? " "}</span>
     </span>
   );
 }
 
-/* Text-link nav with a molten underline that grows in on hover and stays
-   under the current page. */
-const navLinkClass = (active: boolean) =>
-  `relative py-2 text-sm transition-colors after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:bg-molten after:transition-transform after:duration-300 ${
-    active
-      ? "font-semibold text-ink after:scale-x-100"
-      : "text-ink-soft hover:text-ink after:scale-x-0 hover:after:scale-x-100"
-  }`;
-
-/* "Services" dropdown: opens on hover or click, closes on Escape, on
-   clicking elsewhere, and when focus leaves it. */
-function ServicesMenu({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const active = SERVICE_MENU.some(
-    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`)
-  );
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onClick);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onClick);
-    };
-  }, [open]);
-
-  return (
-    <div
-      ref={ref}
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
-      }}
-    >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="services-menu"
-        onClick={() => setOpen((v) => !v)}
-        className={`${navLinkClass(active)} inline-flex items-center gap-1.5 cursor-pointer`}
-      >
-        <NavLabel>Services</NavLabel>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 12 12"
-          className={`h-2.5 w-2.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        >
-          <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
-      </button>
-      <div
-        id="services-menu"
-        inert={!open}
-        className={`absolute left-1/2 top-full -translate-x-1/2 pt-4 transition-[opacity,translate] duration-200 ${
-          open ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 -translate-y-1"
-        }`}
-      >
-        <ul className="grid w-[34rem] grid-cols-2 gap-px overflow-hidden rounded-card border border-ink bg-line shadow-[6px_6px_0_var(--color-ink)]">
-          {SERVICE_MENU.map((item) => (
-            <li key={item.href} className="bg-paper last:odd:col-span-2">
-              <Link
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="group block h-full px-5 py-4 transition-colors hover:bg-canvas"
-              >
-                <span className="flex items-center justify-between font-heading font-semibold text-ink">
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className="text-molten-deep opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0"
-                  >
-                    &rarr;
-                  </span>
-                </span>
-                <span className="mt-0.5 block text-xs text-muted">{item.note}</span>
-              </Link>
-            </li>
-          ))}
-          <li className="col-span-2 bg-ink">
-            <Link
-              href="/services"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between px-5 py-3 text-sm font-semibold text-white hover:text-molten"
-            >
-              See every service
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </li>
-        </ul>
-      </div>
-    </div>
-  );
-}
-
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname() ?? "";
   /* The announcement bar collapses once the visitor scrolls past the top. */
   const [scrolled, setScrolled] = useState(false);
@@ -157,8 +78,21 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
+  /* Close the menu on Escape (links close it on click); lock page scroll while open. */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [menuOpen]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
@@ -166,24 +100,23 @@ export default function Header() {
       <HideOnAdmin>
         <div
           className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled || mobileMenuOpen ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
+            scrolled || menuOpen ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
           }`}
         >
           <div className="overflow-hidden">
             <Link
               href="/packages/website/spark"
-              inert={scrolled || mobileMenuOpen}
+              inert={scrolled || menuOpen}
               data-track="Announcement bar: The Spark"
-              className="group flex items-center justify-center gap-3 bg-ink px-4 py-2 text-xs sm:text-sm text-white"
+              className="group flex items-center justify-center gap-3 bg-ink px-4 py-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.06em] text-white"
             >
               <span className="truncate sm:hidden">
-                <span className="font-semibold">The Spark:</span> custom website from {sparkPrice}
+                The Spark: custom website from {sparkPrice}
               </span>
               <span className="truncate hidden sm:inline">
-                <span className="font-semibold">The Spark:</span> a custom 5-page website from {sparkPrice},
-                or ${SPARK_MONTHLY.monthly}/mo with $0 down
+                The Spark: a custom 5-page website from {sparkPrice}, or ${SPARK_MONTHLY.monthly}/mo with $0 down
               </span>
-              <span className="hidden md:inline font-semibold text-molten underline-offset-4 group-hover:underline">
+              <span className="hidden md:inline text-molten group-hover:underline underline-offset-4">
                 See what&apos;s included &rarr;
               </span>
             </Link>
@@ -191,9 +124,14 @@ export default function Header() {
         </div>
       </HideOnAdmin>
 
+      {/* --- Top bar --- */}
       <div
-        className={`border-b bg-paper transition-colors duration-300 ${
-          scrolled ? "border-ink" : "border-line"
+        className={`border-b transition-colors duration-300 ${
+          menuOpen
+            ? "border-transparent bg-ink text-white"
+            : scrolled
+              ? "border-line bg-canvas text-ink"
+              : "border-transparent bg-canvas text-ink"
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
@@ -206,141 +144,160 @@ export default function Header() {
                 width={748}
                 height={200}
                 preload
-                className="h-9 w-auto"
+                className={`h-8 w-auto transition-[filter] duration-300 ${menuOpen ? "brightness-0 invert" : ""}`}
               />
             </Link>
 
-            {/* --- Desktop Nav --- */}
-            <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
-              <ServicesMenu pathname={pathname} />
+            {/* --- Small text links (desktop) --- */}
+            <nav
+              className={`hidden lg:flex items-center gap-7 transition-opacity ${menuOpen ? "opacity-0 pointer-events-none" : ""}`}
+              aria-label="Main navigation"
+            >
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className={navLinkClass(isActive(link.href))}
+                  className={`py-2 text-sm transition-colors ${
+                    isActive(link.href) ? "text-ink link-draw" : "text-ink-soft hover:text-ink"
+                  }`}
                 >
-                  <NavLabel>{link.label}</NavLabel>
+                  {link.label}
                 </Link>
               ))}
             </nav>
 
-            {/* --- Desktop CTA --- */}
-            <div className="hidden lg:flex items-center gap-6">
-              <Link
-                href="/contact"
-                aria-current={isActive("/contact") ? "page" : undefined}
-                className={navLinkClass(isActive("/contact"))}
-              >
-                <NavLabel>Contact</NavLabel>
-              </Link>
+            {/* --- Clock, CTA and menu toggle --- */}
+            <div className="flex items-center gap-2 sm:gap-3">
+              <LorainClock className={`hidden xl:inline mr-3 ${menuOpen ? "text-white/70" : "text-muted"}`} />
               <Link
                 href={BUILDER_HREF}
                 data-track="Header: Get a quote"
-                className="btn btn-primary min-h-10 px-5 text-sm"
+                className={`btn hidden sm:inline-flex min-h-10 px-4 text-sm ${menuOpen ? "btn-molten" : "btn-primary"}`}
               >
                 Start a project
                 <span aria-hidden="true">&rarr;</span>
               </Link>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-expanded={menuOpen}
+                aria-controls="site-menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                className={`btn min-h-10 px-4 text-sm ${menuOpen ? "btn-ghost-light" : "btn-glass"}`}
+              >
+                <span className="hidden sm:inline">{menuOpen ? "Close" : "Menu"}</span>
+                <span className="relative flex h-3 w-4 flex-col justify-between" aria-hidden="true">
+                  <span
+                    className={`block h-[1.5px] w-full bg-current transition-transform duration-300 ${
+                      menuOpen ? "translate-y-[5px] rotate-45" : ""
+                    }`}
+                  />
+                  <span
+                    className={`block h-[1.5px] w-full bg-current transition-transform duration-300 ${
+                      menuOpen ? "-translate-y-[5.5px] -rotate-45" : ""
+                    }`}
+                  />
+                </span>
+              </button>
             </div>
-
-            {/* --- Mobile Toggle --- */}
-            <button
-              type="button"
-              className="lg:hidden -mr-2 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-canvas transition-colors"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-menu"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              <div className="flex flex-col items-center justify-center gap-1.5">
-                <span
-                  className={`block w-5 h-0.5 rounded-full bg-ink transition-all duration-200 ${
-                    mobileMenuOpen ? "rotate-45 translate-y-1" : ""
-                  }`}
-                />
-                <span
-                  className={`block w-5 h-0.5 rounded-full bg-ink transition-all duration-200 ${
-                    mobileMenuOpen ? "-rotate-45 -translate-y-1" : ""
-                  }`}
-                />
-              </div>
-            </button>
           </div>
         </div>
+      </div>
 
-        {/* --- Mobile Menu --- */}
-        {/* Always rendered so it can transition; `inert` keeps the closed menu
-            out of the tab order and accessibility tree. */}
-        <div
-          id="mobile-menu"
-          inert={!mobileMenuOpen}
-          className={`lg:hidden grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            mobileMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-          }`}
-        >
-          <div className="overflow-hidden">
-            <nav
-              className="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pb-6 border-t border-line"
-              aria-label="Mobile navigation"
-            >
-              <ul>
-                {[...navLinks, { label: "Contact", href: "/contact" }].map((link, i) => (
-                  <li
-                    key={link.href}
-                    className={`border-b border-line transition-[opacity,translate] duration-250 ${
-                      mobileMenuOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-3"
-                    }`}
-                    style={{ transitionDelay: mobileMenuOpen ? `${i * 40}ms` : "0ms" }}
+      {/* --- Full-screen menu ---
+          Always rendered so it can transition and so its links stay in the
+          markup; `inert` keeps it out of the tab order while closed. */}
+      <div
+        id="site-menu"
+        inert={!menuOpen}
+        className={`fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-ink text-white transition-[clip-path] duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+          menuOpen ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]"
+        }`}
+      >
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10 pt-8 pb-28 lg:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <nav className="lg:col-span-7" aria-label="Site menu">
+            <ul className="border-t border-white/15">
+              {menuLinks.map((link, i) => (
+                <li
+                  key={link.href}
+                  className={`border-b border-white/15 transition-[opacity,translate] duration-500 ${
+                    menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                  }`}
+                  style={{ transitionDelay: menuOpen ? `${120 + i * 50}ms` : "0ms" }}
+                >
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-baseline gap-4 sm:gap-6 py-3 sm:py-4"
                   >
-                    <Link
-                      href={link.href}
-                      aria-current={isActive(link.href) ? "page" : undefined}
-                      className={`flex items-center justify-between py-4 font-heading text-2xl tracking-tight ${
-                        isActive(link.href) ? "text-molten-deep" : "text-ink"
+                    <span className="w-8 sm:w-10 shrink-0 font-mono text-xs text-white/50">{ROMAN[i]}</span>
+                    <span
+                      className={`font-display text-[3.25rem] sm:text-7xl lg:text-[5.5rem] transition-colors ${
+                        isActive(link.href) ? "text-molten" : "text-white group-hover:text-molten"
                       }`}
-                      onClick={() => setMobileMenuOpen(false)}
                     >
                       {link.label}
-                      <span aria-hidden="true" className="text-base">&rarr;</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-muted">Services</p>
-              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
-                {[...SERVICE_MENU, { label: "All Services", href: "/services", note: "" }].map((item) => (
+          <div
+            className={`lg:col-span-4 lg:col-start-9 flex flex-col gap-10 transition-opacity duration-500 ${
+              menuOpen ? "opacity-100 delay-300" : "opacity-0"
+            }`}
+          >
+            <div>
+              <p className="eyebrow">Services</p>
+              <ul className="mt-4 space-y-1">
+                {SERVICE_MENU.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="block py-1.5 text-[15px] text-ink-soft hover:text-ink"
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={() => setMenuOpen(false)}
+                      className="group flex items-baseline justify-between gap-4 py-1.5 text-white/85 hover:text-white"
                     >
-                      {item.label}
+                      <span className="text-lg">{item.label}</span>
+                      <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.06em] text-white/45 group-hover:text-molten">
+                        {item.note}
+                      </span>
                     </Link>
                   </li>
                 ))}
               </ul>
+            </div>
 
-              <div className="pt-6 grid gap-2">
-                <Link
-                  href={BUILDER_HREF}
-                  data-track="Mobile menu: Get a quote"
-                  className="btn btn-primary w-full"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Start a project &rarr;
-                </Link>
-                <Link
-                  href="/packages/website/spark"
-                  className="btn btn-glass w-full"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  The Spark &middot; from {sparkPrice}
-                </Link>
-              </div>
-            </nav>
+            <div className="grid gap-2">
+              <Link
+                href={BUILDER_HREF}
+                data-track="Mobile menu: Get a quote"
+                onClick={() => setMenuOpen(false)}
+                className="btn btn-molten w-full min-h-12"
+              >
+                Start a project <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <Link
+                href="/packages/website/spark"
+                onClick={() => setMenuOpen(false)}
+                className="btn btn-ghost-light w-full min-h-12"
+              >
+                The Spark &middot; from {sparkPrice}
+              </Link>
+            </div>
+
+            <div className="space-y-1 text-white/75">
+              <a href="tel:+12168897822" className="block py-1 text-white hover:text-molten">
+                (216) 889-7822
+              </a>
+              <a href="mailto:jlatten@foundryframe.com" className="block py-1 hover:text-molten">
+                jlatten@foundryframe.com
+              </a>
+              <LorainClock className="block pt-3 text-white/50" />
+            </div>
           </div>
         </div>
       </div>

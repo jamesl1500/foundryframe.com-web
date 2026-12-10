@@ -198,9 +198,9 @@ export default async function WebsitePackagePage({
             <div className="relative mr-3 sm:mr-4">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-panel bg-molten border-[1.5px] border-ink"
+                className="absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-4 sm:translate-y-4 rounded-panel bg-molten border border-line"
               />
-              <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-panel border-[1.5px] border-ink bg-ink">
+              <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-panel border border-line bg-ink">
                 <div className="absolute inset-0 animate-ken-burns">
                   <Photo name={heroPhoto} sizes="(min-width: 1024px) 38vw, 100vw" preload />
                 </div>
@@ -210,7 +210,7 @@ export default async function WebsitePackagePage({
               </div>
             </div>
             {/* Price card, overlapping the photo */}
-            <div className="absolute bottom-0 left-4 right-10 sm:left-auto sm:right-10 sm:w-80 rounded-card border-[1.5px] border-ink bg-paper p-6 shadow-[6px_6px_0_var(--color-ink)]">
+            <div className="absolute bottom-0 left-4 right-10 sm:left-auto sm:right-10 sm:w-80 rounded-card border border-line bg-paper p-6">
               {pkg.pricePrefix && (
                 <span className="text-xs uppercase tracking-widest text-muted block">
                   {pkg.pricePrefix}

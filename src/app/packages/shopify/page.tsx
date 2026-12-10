@@ -212,14 +212,14 @@ export default function ShopifyPage() {
             ))}
           </div>
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="rounded-card border-[1.5px] border-ink bg-paper p-6">
+            <div className="rounded-card border border-line bg-paper p-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-heading font-bold text-lg text-ink">Moving an existing store?</h3>
                 <p className="font-heading font-bold text-ink whitespace-nowrap">+{SHOPIFY_MIGRATION.priceLabel}</p>
               </div>
               <p className="mt-2 text-base text-body leading-relaxed">{SHOPIFY_MIGRATION.summary}</p>
             </div>
-            <div className="rounded-card border-[1.5px] border-ink bg-paper p-6">
+            <div className="rounded-card border border-line bg-paper p-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-heading font-bold text-lg text-ink">Packaging, cards, and inserts</h3>
                 <p className="font-heading font-bold text-ink whitespace-nowrap">+{PRINT_SHOP.priceLabel}</p>
