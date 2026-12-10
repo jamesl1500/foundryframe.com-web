@@ -71,7 +71,7 @@ export default async function AdLandingPage({
     <>
       {/* Minimal top bar: brand and phone only, no menu */}
       <div className="px-3 sm:px-6 pt-3">
-        <div className="glass-nav max-w-[1200px] mx-auto rounded-full h-14 pl-5 pr-2 flex items-center justify-between">
+        <div className="glass-nav max-w-[1400px] mx-auto rounded-full h-14 pl-5 pr-2 flex items-center justify-between">
           <span className="text-ink font-heading font-bold text-lg tracking-tight">Foundry Frame</span>
           <a href={PHONE_HREF} className="btn btn-glass min-h-10 px-4 text-sm" data-track="Ad page phone">
             {PHONE_DISPLAY}
@@ -81,7 +81,7 @@ export default async function AdLandingPage({
 
       {/* HERO + FORM */}
       <section className="py-14 lg:py-20">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-6">
             <p className="eyebrow mb-6">{funnel.eyebrow}</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-ink leading-[0.95] tracking-tight mb-6">
@@ -112,7 +112,7 @@ export default async function AdLandingPage({
 
       {/* PRICE: three choices, the package builder for everything else */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-6">Pick how you want to start</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {(funnel.plans ?? AD_PLANS).map((plan) => (
@@ -146,7 +146,7 @@ export default async function AdLandingPage({
 
       {/* THE PROBLEM */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {funnel.problems.map((problem) => (
               <div key={problem.title} className="glass rounded-card p-8">
@@ -160,7 +160,7 @@ export default async function AdLandingPage({
 
       {/* HOW IT WORKS */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-2xl">
             <p className="eyebrow mb-6">How it works</p>
             <ol className="border-t border-ink/10">
@@ -180,7 +180,7 @@ export default async function AdLandingPage({
 
       {/* FAQ + LAST CALL */}
       <section className="py-16 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-6">Questions</p>
           <dl className="border-t border-ink/10 mb-14">
             {funnel.faqs.map((faq) => (
@@ -201,7 +201,7 @@ export default async function AdLandingPage({
 
       {/* Minimal footer: legal only */}
       <footer>
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-8 flex flex-col sm:flex-row gap-3 justify-between text-xs text-muted">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-8 flex flex-col sm:flex-row gap-3 justify-between text-xs text-muted">
           <span>© {new Date().getFullYear()} Foundry Frame · Lorain, Ohio</span>
           <span className="flex gap-6">
             <Link href="/privacy" className="py-2 hover:text-ink">

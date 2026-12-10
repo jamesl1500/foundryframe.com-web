@@ -143,7 +143,7 @@ export default function LandingPage({
           FEATURES
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">{featuresEyebrow}</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-16 max-w-4xl">
             {featuresHeading}
@@ -166,7 +166,7 @@ export default function LandingPage({
           CHECKLIST
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <h2 className="lg:col-span-5 text-3xl sm:text-4xl font-heading font-bold text-ink">
             {checklistHeading}
           </h2>
@@ -200,7 +200,7 @@ export default function LandingPage({
           ============================================= */}
       {work.length > 0 ? (
         <section className="py-24 lg:py-28">
-          <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
               <div>
                 <p className="eyebrow mb-4">Recent Work</p>
@@ -232,7 +232,7 @@ export default function LandingPage({
                   ) : null}
                   <div className="p-6">
                     {matchedWorkLabel && matchedWorkIds.includes(study.id) ? (
-                      <span className="inline-block mb-3 text-xs uppercase tracking-widest border border-accent/40 text-accent-ink px-2 py-1 rounded-full">
+                      <span className="inline-block mb-3 text-xs uppercase tracking-widest border border-accent/40 text-accent-ink px-2 py-1 rounded-md">
                         {matchedWorkLabel}
                       </span>
                     ) : null}
@@ -269,7 +269,7 @@ export default function LandingPage({
           AUDIT LEAD CAPTURE
           ============================================= */}
       <section id="audit" className="py-24 lg:py-28 scroll-mt-16">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-10">
             <p className="eyebrow mb-4">Free Website Audit</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">{auditHeading}</h2>
@@ -286,21 +286,27 @@ export default function LandingPage({
           FAQ
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">Questions</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">{faqHeading}</h2>
-          <div className="border-t border-ink/10">
-            {faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">Questions</p>
+              <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">{faqHeading}</h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -309,7 +315,7 @@ export default function LandingPage({
           RELATED
           ============================================= */}
       <section className="py-16">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-12">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-12">
           {related.map((group) => (
             <nav key={group.heading} aria-label={group.heading}>
               <p className="eyebrow mb-6">{group.heading}</p>
@@ -318,7 +324,7 @@ export default function LandingPage({
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
+                    className="glass rounded-md inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
                   >
                     {link.label} &rarr;
                   </Link>
@@ -333,7 +339,7 @@ export default function LandingPage({
           CTA
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7">
             <p className="eyebrow mb-6">Next Step</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">

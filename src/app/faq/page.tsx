@@ -209,15 +209,15 @@ export default function FAQPage() {
           FAQ CONTENT
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <div className="space-y-16">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+          <div className="space-y-16 lg:space-y-24">
             {faqCategories.map((cat) => (
-              <div key={cat.category}>
-                <p className="eyebrow mb-6">
+              <div key={cat.category} className="lg:grid lg:grid-cols-12 lg:gap-x-10">
+                <p className="eyebrow mb-6 lg:col-span-5 lg:self-start lg:sticky lg:top-28">
                   {cat.category}
                 </p>
 
-                <div className="border-t border-ink/10">
+                <div className="border-t border-ink/10 lg:col-span-7">
                   {cat.questions.map((faq) => (
                     <details
                       key={faq.q}
@@ -245,7 +245,7 @@ export default function FAQPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">
               Next Step

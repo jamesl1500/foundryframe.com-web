@@ -275,7 +275,7 @@ export default function WordPressRescuePage() {
           PROBLEMS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">What We Fix</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-16">
             Problems we get called in for
@@ -298,7 +298,7 @@ export default function WordPressRescuePage() {
           TWO PATHS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">Your Options</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-4">
             Keep WordPress, or move on
@@ -336,7 +336,7 @@ export default function WordPressRescuePage() {
           PROCESS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">How We Work</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-16">
             From first look to launch
@@ -366,23 +366,29 @@ export default function WordPressRescuePage() {
           FAQ
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">Questions</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
-            WordPress rescue FAQ
-          </h2>
-          <div className="border-t border-ink/10">
-            {faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">Questions</p>
+              <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
+                WordPress rescue FAQ
+              </h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -391,30 +397,30 @@ export default function WordPressRescuePage() {
           RELATED SERVICES
           ============================================= */}
       <section className="py-16">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-6">Pairs Well With</p>
           <div className="flex flex-wrap gap-4">
             <Link
               href="/services/web-design"
-              className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
+              className="glass rounded-md inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
             >
               Web Design & Development &rarr;
             </Link>
             <Link
               href="/packages/website/wordpress-essentials"
-              className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
+              className="glass rounded-md inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
             >
               New WordPress Website from $1,000 &rarr;
             </Link>
             <Link
               href="/packages/maintenance"
-              className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
+              className="glass rounded-md inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
             >
               Maintenance Plans &rarr;
             </Link>
             <Link
               href="/services/strategy"
-              className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
+              className="glass rounded-md inline-flex items-center min-h-11 px-5 text-ink-soft text-sm hover:bg-paper hover:text-ink transition-colors"
             >
               Digital Strategy &rarr;
             </Link>
@@ -426,7 +432,7 @@ export default function WordPressRescuePage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">Next Step</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-4">

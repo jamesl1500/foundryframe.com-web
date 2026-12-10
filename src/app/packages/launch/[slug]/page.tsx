@@ -139,7 +139,7 @@ export default async function LaunchBundlePage({
           <div className="flex flex-wrap items-center gap-4 mb-6">
             <p className="eyebrow">Launch Bundle &middot; {bundle.number}</p>
             {bundle.badge && (
-              <span className="glass-accent text-xs font-semibold uppercase tracking-widest text-accent-deep px-3 py-1.5 rounded-full">
+              <span className="glass-accent text-xs font-semibold uppercase tracking-widest text-accent-deep px-3 py-1.5 rounded-md">
                 {bundle.badge}
               </span>
             )}
@@ -234,7 +234,7 @@ export default async function LaunchBundlePage({
             {bundle.bestFor.map((audience) => (
               <li
                 key={audience}
-                className="glass rounded-full inline-flex items-center min-h-11 px-5 text-ink-soft text-sm"
+                className="glass rounded-md inline-flex items-center min-h-11 px-5 text-ink-soft text-sm"
               >
                 {audience}
               </li>
@@ -464,21 +464,27 @@ export default async function LaunchBundlePage({
           FAQ
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">Questions</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">{bundle.name} FAQ</h2>
-          <div className="border-t border-ink/10">
-            {bundle.faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-body text-sm leading-relaxed">{faq.a}</div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">Questions</p>
+              <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">{bundle.name} FAQ</h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {bundle.faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-sm font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-body text-sm leading-relaxed">{faq.a}</div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>

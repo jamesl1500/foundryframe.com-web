@@ -60,7 +60,7 @@ export default function PackageHighlights({
 }) {
   return (
     <section className="py-24 lg:py-32">
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12">
           <div>
             <p className="eyebrow mb-4">
@@ -117,7 +117,7 @@ export default function PackageHighlights({
                 {item.tiers.map((tier) => (
                   <span
                     key={tier}
-                    className="text-xs uppercase tracking-widest border border-ink/10 text-muted px-2 py-1 rounded-full"
+                    className="text-xs uppercase tracking-widest border border-ink/10 text-muted px-2 py-1 rounded-md"
                   >
                     {tier}
                   </span>

@@ -39,7 +39,7 @@ export default function TermsPage() {
     <>
       <JsonLd data={breadcrumbList([{ name: "Terms of Service", path: "/terms" }])} />
     <section className="pt-36 pb-20 lg:pt-44 lg:pb-28">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10">
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-10 [&>*]:max-w-4xl">
         <p className="eyebrow mb-4">
           Legal
         </p>

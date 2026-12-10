@@ -91,7 +91,7 @@ export default function HoverRevealList({ items }: { items: RevealItem[] }) {
             </span>
             <span
               aria-hidden="true"
-              className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border-[1.5px] border-current text-xl transition-[rotate,background-color,color] duration-300 group-hover:-rotate-45 group-hover:bg-molten-fill group-hover:text-white group-hover:border-molten"
+              className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-current text-xl transition-[rotate,background-color,color] duration-300 group-hover:-rotate-45 group-hover:bg-molten-fill group-hover:text-white group-hover:border-molten"
             >
               &rarr;
             </span>

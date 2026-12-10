@@ -174,7 +174,7 @@ export default async function CaseStudyDetailPage({
               Case Study
             </p>
             {inHouse ? (
-              <span className="text-xs uppercase tracking-widest border border-accent/40 text-accent-ink px-2 py-1 rounded-full">
+              <span className="text-xs uppercase tracking-widest border border-accent/40 text-accent-ink px-2 py-1 rounded-md">
                 In-house product
               </span>
             ) : null}

@@ -172,7 +172,7 @@ export default function ShopifyPage() {
           TIERS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="eyebrow mb-4">Shopify Packages</p>
           <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6 max-w-4xl">
             Three ways to open your store
@@ -241,7 +241,7 @@ export default function ShopifyPage() {
           HOW IT WORKS
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <p className="eyebrow mb-4">How It Works</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-6">From idea to first order</h2>
@@ -263,7 +263,7 @@ export default function ShopifyPage() {
         </div>
       </section>
 
-      <p className="max-w-[1200px] mx-auto px-6 lg:px-10 pb-16 text-base leading-relaxed text-body">
+      <p className="max-w-[1400px] mx-auto px-6 lg:px-10 pb-16 text-base leading-relaxed text-body">
         Shopify hosts your store, so there&apos;s no hosting fee from us. Keep it updated with a{" "}
         <Link href="/packages/maintenance" className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
           Maintenance Plan
@@ -275,21 +275,27 @@ export default function ShopifyPage() {
           FAQ
           ============================================= */}
       <section className="py-24 lg:py-28">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">Questions</p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">Shopify FAQ</h2>
-          <div className="border-t border-ink/10">
-            {SHOPIFY_FAQS.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">Questions</p>
+              <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">Shopify FAQ</h2>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {SHOPIFY_FAQS.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-body text-base leading-relaxed">{faq.a}</div>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -300,7 +306,7 @@ export default function ShopifyPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">Next Step</p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">

@@ -460,7 +460,7 @@ export default function PackageBuilder() {
             ["#pb-marketing", "04 Marketing"],
             ["#pb-quote", "05 Quote"],
           ].map(([href, label]) => (
-            <a key={href} href={href} className="rounded-full border border-ink/15 px-3.5 py-2.5 text-muted hover:text-ink hover:border-ink transition-colors">
+            <a key={href} href={href} className="rounded-md border border-ink/15 px-3.5 py-2.5 text-muted hover:text-ink hover:border-ink transition-colors">
               {label}
             </a>
           ))}
@@ -480,7 +480,7 @@ export default function PackageBuilder() {
                 role="tab"
                 aria-selected={category === item.id}
                 onClick={() => chooseCategory(item.id)}
-                className={`rounded-full border-[1.5px] px-4 py-2.5 text-sm font-semibold transition-colors ${
+                className={`rounded-md border px-4 py-2.5 text-sm font-semibold transition-colors ${
                   category === item.id ? "border-ink bg-ink text-white" : "border-ink/20 text-ink-soft hover:border-ink hover:text-ink"
                 }`}
               >

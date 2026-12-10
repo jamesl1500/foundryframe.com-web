@@ -226,7 +226,7 @@ export default function MaintenancePlansPage() {
           PLAN CARDS — 3 columns
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
             {/* ---- Steady (dark) ---- */}
@@ -261,7 +261,7 @@ export default function MaintenancePlansPage() {
             <div className="glass rounded-card ring-2 ring-accent/40 p-8 lg:p-10 flex flex-col">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs uppercase tracking-[0.3em] text-body">Plan 02</span>
-                <span className="text-xs uppercase tracking-widest bg-ink text-white px-3 py-1 font-bold rounded-full">
+                <span className="text-xs uppercase tracking-widest bg-ink text-white px-3 py-1 font-bold rounded-md">
                   Recommended
                 </span>
               </div>
@@ -292,7 +292,7 @@ export default function MaintenancePlansPage() {
             <div className="glass-card rounded-card p-8 lg:p-10 flex flex-col border-t-2 border-ink/20">
               <div className="flex items-center justify-between mb-8">
                 <span className="text-xs uppercase tracking-[0.3em] text-muted">Plan 03</span>
-                <span className="text-xs uppercase tracking-widest border border-ink/20 text-body px-3 py-1 rounded-full">
+                <span className="text-xs uppercase tracking-widest border border-ink/20 text-body px-3 py-1 rounded-md">
                   White Glove
                 </span>
               </div>
@@ -327,38 +327,44 @@ export default function MaintenancePlansPage() {
           FAQ
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="eyebrow mb-4">
-            Questions
-          </p>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
-            Website maintenance FAQ
-          </h2>
-          <div className="border-t border-ink/10">
-            {faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-ink/10">
-                <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
-                  <span className="pr-6">{faq.q}</span>
-                  <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <div className="pb-5 text-body text-base leading-relaxed">
-                  {faq.a}
-                </div>
-              </details>
-            ))}
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid gap-y-2 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow mb-4">
+                Questions
+              </p>
+              <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink mb-12">
+                Website maintenance FAQ
+              </h2>
+            </div>
           </div>
-          <p className="text-muted text-sm mt-10">
-            Launching a new site?{" "}
-            <Link
-              href="/packages/launch"
-              className="text-ink border-b border-ink/20 pb-0.5 hover:border-ink transition-colors"
-            >
-              Launch Bundles
-            </Link>{" "}
-            include months of maintenance from day one.
-          </p>
+          <div className="lg:col-span-7">
+            <div className="border-t border-ink/10">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group border-b border-ink/10">
+                  <summary className="flex items-center justify-between cursor-pointer py-5 text-ink text-base font-medium hover:text-ink-soft transition-colors list-none">
+                    <span className="pr-6">{faq.q}</span>
+                    <span className="text-muted text-lg flex-shrink-0 transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div className="pb-5 text-body text-base leading-relaxed">
+                    {faq.a}
+                  </div>
+                </details>
+              ))}
+            </div>
+            <p className="text-muted text-sm mt-10">
+              Launching a new site?{" "}
+              <Link
+                href="/packages/launch"
+                className="text-ink border-b border-ink/20 pb-0.5 hover:border-ink transition-colors"
+              >
+                Launch Bundles
+              </Link>{" "}
+              include months of maintenance from day one.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -366,7 +372,7 @@ export default function MaintenancePlansPage() {
           CTA
           ============================================= */}
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-6">
               Already a client?

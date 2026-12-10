@@ -103,7 +103,7 @@ export default async function CaseStudiesPage() {
       />
 
       <section className="pb-20 lg:pb-28">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
 
           {studies.length === 0 ? (
             <div className="glass rounded-card p-8 text-sm text-body">
@@ -122,7 +122,7 @@ export default async function CaseStudiesPage() {
       </section>
 
       <section className="py-24 lg:py-32">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <div className="max-w-3xl">
             <p className="eyebrow mb-6">
               Your Project

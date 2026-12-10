@@ -141,7 +141,7 @@ export default function Footer() {
                   <li key={s.label}>
                     <a
                       href={s.href}
-                      className="inline-block px-1 py-2 text-sm text-white/80 hover:text-molten transition-colors"
+                      className="inline-block px-2 py-2 text-sm text-white/80 hover:text-molten transition-colors"
                     >
                       {s.label}
                     </a>

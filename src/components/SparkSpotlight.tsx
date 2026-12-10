@@ -32,11 +32,11 @@ export default function SparkSpotlight({
 
   return (
     <section className="py-16 lg:py-24">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="relative overflow-hidden rounded-panel border border-line bg-molten-fill grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center rounded-full bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white ">
+              <span className="inline-flex items-center rounded-md bg-ink px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white ">
                 {spark.badge ?? "Start Here"}
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white">
@@ -69,7 +69,7 @@ export default function SparkSpotlight({
               ].map((point) => (
                 <li
                   key={point}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-molten-fill px-4 py-2 text-sm font-medium text-white"
+                  className="inline-flex items-center gap-2 rounded-md border border-line bg-molten-fill px-4 py-2 text-sm font-medium text-white"
                 >
                   <span aria-hidden="true" className="h-1.5 w-1.5 bg-ink" />
                   {point}
@@ -82,7 +82,7 @@ export default function SparkSpotlight({
               data-track="Spark spotlight: Print Shop"
               className="group mt-7 flex max-w-xl flex-col sm:flex-row items-start gap-3 sm:gap-4 rounded-card border border-line bg-paper p-4 sm:p-5 transition-shadow"
             >
-              <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
+              <span className="shrink-0 rounded-md bg-ink px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
                 {PRINT_SHOP.badge}
               </span>
               <span className="text-sm text-ink leading-relaxed">
@@ -149,7 +149,7 @@ export default function SparkSpotlight({
               {pages.map((page, i) => (
                 <li
                   key={page}
-                  className="rounded-full bg-paper px-3 py-1.5 text-xs font-semibold text-ink border border-line"
+                  className="rounded-md bg-paper px-3 py-1.5 text-xs font-semibold text-ink border border-line"
                 >
                   <span className="mr-1 font-mono text-[10px] text-molten-deep">0{i + 1}</span>
                   {page}

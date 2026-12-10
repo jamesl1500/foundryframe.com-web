@@ -69,7 +69,7 @@ export default async function LeadPreviewPage({
   return (
     <main className="min-h-screen text-ink">
       <section className="pt-32 pb-14 lg:pt-40">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="text-xs uppercase tracking-[0.3em] text-muted mb-4">Proposed Website Direction</p>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold leading-[0.95] mb-5">
             {heroHeadline}
@@ -86,7 +86,7 @@ export default async function LeadPreviewPage({
       </section>
 
       <section className="pb-6">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
           <article className="glass rounded-card p-6">
             <p className="text-xs uppercase tracking-widest text-muted mb-4">What We Found</p>
             <ul className="space-y-2 text-sm text-ink-soft">
@@ -108,7 +108,7 @@ export default async function LeadPreviewPage({
       </section>
 
       <section className="pb-6">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
           <p className="text-xs uppercase tracking-widest text-muted mb-5">Recommended Packages</p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 gap-6 border border-ink/10">
             {packageRecommendations.map((pkg) => {
@@ -137,7 +137,7 @@ export default async function LeadPreviewPage({
       </section>
 
       <section className="pb-6">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-4">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 space-y-4">
           {sections.map((section, index) => {
             const sectionRecord = asRecord(section);
             const sectionTitle = asString(sectionRecord.title, `Section ${index + 1}`);
@@ -160,7 +160,7 @@ export default async function LeadPreviewPage({
       </section>
 
       <section className="pb-6">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 glass rounded-panel p-8">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 glass rounded-panel p-8">
           <p className="text-xs uppercase tracking-[0.3em] text-muted mb-3">Next Step</p>
           <h2 className="text-4xl font-heading font-bold text-ink mb-4">{closingHeadline}</h2>
           <p className="text-ink-soft text-sm max-w-3xl mb-6">{closingCopy}</p>

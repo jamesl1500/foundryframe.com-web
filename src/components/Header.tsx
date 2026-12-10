@@ -99,7 +99,7 @@ export default function Header() {
       {/* --- Announcement bar: The Spark (left off the admin area) --- */}
       <HideOnAdmin>
         <div
-          className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled || menuOpen ? "grid-rows-[0fr]" : "grid-rows-[1fr]"
           }`}
         >
@@ -110,7 +110,7 @@ export default function Header() {
               data-track="Announcement bar: The Spark"
               className="group flex items-center justify-center gap-3 bg-ink px-4 py-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.06em] text-white"
             >
-              <span className="truncate sm:hidden">
+              <span className="min-w-0 truncate sm:hidden">
                 The Spark: custom website from {sparkPrice}
               </span>
               <span className="truncate hidden sm:inline">
