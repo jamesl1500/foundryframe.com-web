@@ -111,7 +111,7 @@ Every plan includes hosting: on Vercel for Next.js sites, on AWS for WordPress s
 ## Founding Client offer (/founding)
 Foundry Frame is new (founded 2026) and is taking its first clients: ${FOUNDING_SPOTS_OPEN} Founding Client spots this quarter.
 - The offer: ${FOUNDING_OFFER_TEXT}. Bundle examples: Ignite $2,500 becomes $2,000, Velocity $3,500 becomes $2,800, Ascend $4,750 becomes $3,800; on Apex the discount comes off the scoped quote. The Blueprint, Architect, and Monument on their own are at regular prices.
-- Design-approval guarantee: if they don't love the homepage design after two revision rounds, they can walk away and owe nothing more than they've already paid.
+- Design-approval guarantee: if they don't love the homepage design after two revision rounds, they can walk away before approving it and get a full refund of everything paid. This applies to every client, founding or not.
 - Payment: the $${FOUNDING_SPARK_PRICE.toLocaleString("en-US")} can be paid in ${sparkSplitText(FOUNDING_SPARK_PRICE)}. Launch bundles can be split into 2 to 4 payments.
 - In return: a case study (permission to show the new site, their logo, and before-and-after numbers, plus a few written answers about the project).
 - Reviews are never part of the deal. After launch Foundry Frame asks every client, founding or not, for an honest Google review, with nothing offered in exchange.

@@ -46,6 +46,7 @@ import {
   OPTIONAL_CALL_MINUTES,
   SPARK_PRICE,
 } from "@/lib/site-facts";
+import RiskFreePromise from "@/components/RiskFreePromise";
 
 /* Case studies come from the CMS. Admin saves refresh the
    page right away (lib/cms/revalidate.ts); this is the fallback. */
@@ -393,6 +394,7 @@ export default async function Home() {
             </Link>
             .
           </p>
+          <RiskFreePromise className="mt-12" />
         </div>
       </section>
 

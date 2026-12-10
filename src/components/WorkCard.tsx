@@ -14,7 +14,6 @@ import Link from "next/link";
 import type { PublishedCaseStudy } from "@/lib/cms/public-data";
 import { isInHouseProduct, isClientProject } from "@/lib/site-facts";
 
-
 export default function WorkCard({
   study,
   index,

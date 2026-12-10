@@ -31,6 +31,7 @@ import {
   SPARK_PRICE,
   websiteMonthlyRate,
 } from "@/lib/site-facts";
+import RiskFreePromise from "@/components/RiskFreePromise";
 
 /* Build prices for the tiers that can be paid monthly at checkout. */
 const monthlyFrom: Record<string, number> = { blueprint: BLUEPRINT_PRICE, architect: ARCHITECT_PRICE };
@@ -249,6 +250,7 @@ export default function WebsitePackagesPage() {
               );
             })}
           </div>
+          <RiskFreePromise className="mt-10" />
         </div>
       </section>
 

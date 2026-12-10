@@ -77,7 +77,7 @@ const benefits = [
   },
   {
     title: "Design-approval guarantee",
-    body: "If you don't love your homepage design after two revision rounds, you walk away and owe nothing more than you've already paid.",
+    body: "If you don't love your homepage design after two revision rounds, you walk away and we refund everything you've paid. Every client gets this, founding or not.",
   },
   {
     title: "Split the payment",

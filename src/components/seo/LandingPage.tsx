@@ -240,7 +240,7 @@ export default function LandingPage({
                       {study.title}
                     </h3>
                     <p className="text-xs uppercase tracking-widest text-muted">
-                      {isInHouseProduct(study) ? "In-house product" : study.client_name}
+                      {isInHouseProduct(study) ? "In-house project" : study.client_name}
                       {study.industry ? ` · ${study.industry}` : ""}
                     </p>
                   </div>

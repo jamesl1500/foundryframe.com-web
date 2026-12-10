@@ -39,6 +39,7 @@ import {
 } from "@/lib/site-facts";
 import { checkoutEligibility } from "@/lib/checkout/plan";
 import { monthlyTermFor } from "@/lib/package-builder/catalog";
+import RiskFreePromise from "@/components/RiskFreePromise";
 
 /* Hero photo for each tier */
 const tierPhotos: Record<string, PhotoKey> = {
@@ -566,6 +567,12 @@ export default async function WebsitePackagePage({
       </section>
 
       <GoogleReviews />
+
+      {!isCustom && (
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 pt-16">
+          <RiskFreePromise />
+        </div>
+      )}
 
       {/* =============================================
           CTA

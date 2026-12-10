@@ -17,6 +17,7 @@ import { launchBundles as bundles } from "@/lib/packages/launch";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
+import RiskFreePromise from "@/components/RiskFreePromise";
 
 const siteUrl = "https://www.foundryframe.com";
 
@@ -208,6 +209,7 @@ export default function LaunchBundlesPage() {
               );
             })}
           </div>
+          <RiskFreePromise className="mt-10" />
         </div>
       </section>
 
