@@ -12,7 +12,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { PublishedCaseStudy } from "@/lib/cms/public-data";
-import { isInHouseProduct } from "@/lib/site-facts";
+import { isInHouseProduct, isClientProject } from "@/lib/site-facts";
+
 
 export default function WorkCard({
   study,
@@ -45,7 +46,12 @@ export default function WorkCard({
         )}
         {isInHouseProduct(study) && (
           <span className="sticker absolute left-4 top-4">
-            In-house product
+            In-house project
+          </span>
+        )}
+        {isClientProject(study) && (
+          <span className="sticker absolute left-4 top-4">
+            Client project
           </span>
         )}
         <span

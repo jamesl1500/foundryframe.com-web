@@ -255,7 +255,7 @@ export const FOUNDING_OFFER_TEXT = `The Spark for ${usd(FOUNDING_SPARK_PRICE)} i
 /* --- In-house products ---
    Case studies for products Foundry Frame built and runs itself (not client
    work). Matched against a case study's slug, title, or client name. */
-const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot", "scriverly"];
+const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot", "scriverly", "binxportal", "swathbook", "lattenlawncare", "cleanlabdetailing"];
 
 export function isInHouseProduct(study: {
   slug?: string | null;
@@ -268,4 +268,20 @@ export function isInHouseProduct(study: {
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
   return IN_HOUSE_PRODUCTS.some((name) => haystack.includes(name));
+}
+
+/**--- Client Projects --- */
+const CLIENT_PROJECTS = ["cocoscouturecandyco"];
+
+export function isClientProject(study: {
+  slug?: string | null;
+  title?: string | null;
+  client_name?: string | null;
+}) {
+  const haystack = [study.slug, study.title, study.client_name]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  return CLIENT_PROJECTS.some((name) => haystack.includes(name));
 }
