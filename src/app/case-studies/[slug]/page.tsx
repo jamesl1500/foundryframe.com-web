@@ -176,7 +176,7 @@ export default async function CaseStudyDetailPage({
             </p>
             {inHouse ? (
               <span className="text-xs uppercase tracking-widest border border-accent/40 text-accent-ink px-2 py-1 rounded-md">
-                In-house product
+                In-house project
               </span>
             ) : null}
           </div>
@@ -190,15 +190,16 @@ export default async function CaseStudyDetailPage({
 
           {inHouse ? (
             <p className="text-sm text-body leading-relaxed border-l-2 border-accent/40 pl-4 mb-8 max-w-3xl">
-              {study.client_name || study.title} is Foundry Frame&apos;s own
-              product. We designed, built, and run it ourselves, so this is a
+              {study.client_name || study.title} is one of Foundry Frame&apos;s own
+              projects. We designed, built, and run it ourselves, so this is a
               look at our work rather than a client engagement.
             </p>
           ) : null}
 
           {clientProject ? (
             <p className="text-sm text-body leading-relaxed border-l-2 border-accent/40 pl-4 mb-8 max-w-3xl">
-              {study.client_name || study.title} is a client project. We worked with the client to deliver this project.
+              {study.client_name || study.title} is a client project: we
+              designed and built it for the business owner.
             </p>
           ) : null}
 

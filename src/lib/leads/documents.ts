@@ -130,7 +130,7 @@ function agreementBlocks(proposal: LeadProposalRecord): DocumentBlock[] {
     { style: "heading", text: "2. Fees & Payment Terms" },
     {
       style: "body",
-      text: `The total fee for the Services is ${money.format(proposal.total)}. A deposit of ${money.format(deposit)} (${formatPercent(proposal.deposit_percent)}%) is due upon execution of this Agreement and reserves Client's project slot; work begins upon receipt. The remaining balance of ${money.format(balance)} is due prior to launch and transfer of final deliverables. Invoices are payable within seven (7) days of receipt; amounts unpaid after that period accrue a late fee of 1.5% per month or the maximum permitted by Ohio law, whichever is lower. Deposits are non-refundable once Foundry Frame has begun work.`,
+      text: `The total fee for the Services is ${money.format(proposal.total)}. A deposit of ${money.format(deposit)} (${formatPercent(proposal.deposit_percent)}%) is due upon execution of this Agreement and reserves Client's project slot; work begins upon receipt. The remaining balance of ${money.format(balance)} is due prior to launch and transfer of final deliverables. Invoices are payable within seven (7) days of receipt; amounts unpaid after that period accrue a late fee of 1.5% per month or the maximum permitted by Ohio law, whichever is lower. Design-approval guarantee: if Client does not approve the homepage design after two (2) revision rounds, Client may end this Agreement before approving it and Foundry Frame will refund the deposit in full. Once Client approves the homepage design, the deposit and payments for work already performed are non-refundable.`,
     },
     { style: "heading", text: "3. Timeline" },
     {
@@ -170,7 +170,7 @@ function agreementBlocks(proposal: LeadProposalRecord): DocumentBlock[] {
     { style: "heading", text: "10. Termination" },
     {
       style: "body",
-      text: "Either Party may terminate this Agreement upon fourteen (14) days' written notice. Upon termination, Client will pay Foundry Frame for all Services performed through the effective date of termination. Deposits paid are non-refundable once work has begun.",
+      text: "Either Party may terminate this Agreement upon fourteen (14) days' written notice. Upon termination, Client will pay Foundry Frame for all Services performed through the effective date of termination. Except under the design-approval guarantee in Section 2, deposits paid are non-refundable once work has begun.",
     },
     { style: "heading", text: "11. Independent Contractor" },
     {

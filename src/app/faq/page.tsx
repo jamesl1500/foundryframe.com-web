@@ -13,7 +13,7 @@ import { breadcrumbList, faqPage } from "@/lib/seo/schema";
 import AuditCallout from "@/components/AuditCallout";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { PROPOSAL_CTA_LABEL, PROPOSAL_HREF, WEBSITE_PAYMENT_TEXT } from "@/lib/site-facts";
+import { RISK_FREE_TEXT, PROPOSAL_CTA_LABEL, PROPOSAL_HREF, WEBSITE_PAYMENT_TEXT } from "@/lib/site-facts";
 
 
 export const metadata: Metadata = {
@@ -115,6 +115,10 @@ const faqCategories = [
       {
         q: "Can I buy a website online?",
         a: "Yes. The Spark, The Blueprint, The Architect, and the Ignite, Velocity, and Ascend launch bundles can be bought online in about 10 minutes: build your package, send your logo and business details in one form, and pay securely through Stripe, in full or monthly. If you change your mind before you approve your homepage design, we refund everything you've paid. The Monument and other custom work start with a written proposal.",
+      },
+      {
+        q: "What if I don't like the design?",
+        a: `${RISK_FREE_TEXT} Most changes are handled in those two revision rounds. Once you approve the homepage design, payments for work already done are no longer refundable.`,
       },
       {
         q: "Do you offer payment plans?",
