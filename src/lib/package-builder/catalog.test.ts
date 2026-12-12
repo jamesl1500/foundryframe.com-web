@@ -54,7 +54,7 @@ describe("priceQuote", () => {
       })
     );
     expect(quote.oneTimeTotal).toBe(2500 + 150 + 1500 + 800);
-    expect(quote.monthlyTotal).toBe(249 + 1200);
+    expect(quote.monthlyTotal).toBe(249 + 275);
     expect(quote.lines.map((line) => line.label)).toContain("Additional pages × 3");
   });
 

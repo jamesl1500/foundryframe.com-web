@@ -99,7 +99,7 @@ const fallbackCategories = [
     tagline: "Traffic. Leads. Growth.",
     description:
       "A great website only works when people can find it. Our marketing packages turn your digital presence into a consistent, measurable lead generation engine.",
-    priceRange: "From $500/mo",
+    priceRange: "From $125/mo",
     tiers: ["Presence", "Momentum", "Dominate"],
   },
 ];
@@ -206,7 +206,7 @@ export default async function PackagesPage() {
       href: "/packages/marketing",
       summary: "SEO, social and ads that bring in leads.",
       bestFor: "Getting found online",
-      price: priceFor("/packages/marketing", "From $500/mo"),
+      price: priceFor("/packages/marketing", "From $125/mo"),
     },
     {
       name: "Print Shop",

@@ -394,9 +394,9 @@ export const MAINTENANCE_PLANS: MonthlyOption[] = [
 ];
 
 export const MARKETING_PLANS: MonthlyOption[] = [
-  { id: "presence", name: "Presence", price: 500, summary: "Local SEO, Google Business Profile, 2 social platforms." },
-  { id: "momentum", name: "Momentum", price: 1200, summary: "Ongoing SEO, 2 blog posts, email campaign, 3 social platforms." },
-  { id: "dominate", name: "Dominate", price: 2500, summary: "Full-funnel SEO, Google and Meta ads, weekly email, 4 platforms." },
+  { id: "presence", name: "Presence", price: 125, summary: "Local SEO, Google Business Profile, 2 social platforms." },
+  { id: "momentum", name: "Momentum", price: 275, summary: "Ongoing SEO, 2 blog posts, email campaign, 3 social platforms." },
+  { id: "dominate", name: "Dominate", price: 500, summary: "Full-funnel SEO, Google and Meta ads, weekly email, 4 platforms." },
 ];
 
 export const ADDONS: AddonOption[] = [
