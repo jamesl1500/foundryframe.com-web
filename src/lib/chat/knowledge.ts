@@ -88,9 +88,9 @@ Every plan includes hosting: on Vercel for Next.js sites, on AWS for WordPress s
 3. Elite, from $499/mo. Weekly updates and security patches, enterprise-grade security and intrusion detection, daily backups with one-click restore, 3 developer hours per month, up to 6 content updates per month, weekly and monthly reports, emergency site recovery included, priority phone and email support with a 4-hour response.
 
 ## Marketing Packages (/packages/marketing)
-1. Presence, from $500/mo. Local SEO and Google Business Profile management, social media on 2 platforms (8 posts/month), branded post templates, citation building on 20+ directories, monthly plain-English analytics recap.
-2. Momentum, from $1,200/mo (recommended). Ongoing SEO with keyword tracking and link building, social media on 3 platforms (12 posts/month), 2 SEO blog posts per month, a monthly email campaign, GA4 dashboard, monthly strategy review with James, competitor keyword updates.
-3. Dominate, from $2,500/mo. Full SEO strategy and execution, Google Ads and Meta Ads management (ad spend billed separately), social media on 4 platforms (20 posts/month), 4 long-form blog posts per month, weekly email plus 3 automation sequences, landing page A/B testing, custom growth dashboard, bi-weekly strategy reviews with James.
+1. Presence, from $125/mo. Local SEO and Google Business Profile management, social media on 2 platforms (8 posts/month), branded post templates, citation building on 20+ directories, monthly plain-English analytics recap.
+2. Momentum, from $275/mo (recommended). Ongoing SEO with keyword tracking and link building, social media on 3 platforms (12 posts/month), 2 SEO blog posts per month, a monthly email campaign, GA4 dashboard, monthly strategy review with James, competitor keyword updates.
+3. Dominate, from $500/mo. Full SEO strategy and execution, Google Ads and Meta Ads management (ad spend billed separately), social media on 4 platforms (20 posts/month), 4 long-form blog posts per month, weekly email plus 3 automation sequences, landing page A/B testing, custom growth dashboard, bi-weekly strategy reviews with James.
 
 ## FAQ
 - Platforms: Next.js and React by default; WordPress when it's the right fit. Maintenance Plans cover both, including WordPress core, plugin and theme updates and Next.js updates.

@@ -17,14 +17,14 @@ import { breadcrumbList } from "@/lib/seo/schema";
 const siteUrl = "https://www.foundryframe.com";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Packages from $500/mo",
+  title: "Digital Marketing Packages from $125/mo",
   description:
     "Digital marketing packages from Foundry Frame — SEO, social media, paid ads, and content that turn your website into a consistent lead generation engine.",
   alternates: {
     canonical: "/packages/marketing",
   },
   openGraph: {
-    title: "Digital Marketing Packages from $500/mo",
+    title: "Digital Marketing Packages from $125/mo",
     description:
       "SEO, content, social, and paid ads packages that turn traffic into qualified leads.",
     url: "/packages/marketing",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Marketing Packages from $500/mo",
+    title: "Digital Marketing Packages from $125/mo",
     description:
       "SEO, content, social, and paid ads packages that turn traffic into qualified leads.",
     images: ["/twitter-image"],
@@ -55,7 +55,7 @@ const packages = [
     number: "01",
     name: "Presence",
     pricePrefix: "From",
-    price: "$500/mo",
+    price: "$125/mo",
     tagline: "Get found. Get remembered.",
     description:
       "Presence is built for businesses just entering the digital marketing arena. We focus on building your local visibility, cleaning up and optimizing your online profiles, and creating a consistent organic footprint that makes your brand show up when people search for what you do. No paid ads, no complex funnels — just smart, foundational visibility work that compounds over time.",
@@ -74,7 +74,7 @@ const packages = [
     number: "02",
     name: "Momentum",
     pricePrefix: "From",
-    price: "$1,200/mo",
+    price: "$275/mo",
     tagline: "More visibility. More leads. More growth.",
     description:
       "Momentum is the full marketing engine for businesses that are ready to grow — and mean it. Organic SEO that improves rankings month over month, consistent social content that builds your audience, regular email campaigns that keep customers coming back, and blog content that positions you as the expert in your field. All managed in one place. All pointing toward the same goals.",
@@ -95,7 +95,7 @@ const packages = [
     number: "03",
     name: "Dominate",
     pricePrefix: "From",
-    price: "$2,500/mo",
+    price: "$500/mo",
     tagline: "Lead the search results. Lead the conversation.",
     description:
       "Dominate is for brands that want to be the clear leader in their market. Full-funnel marketing at scale: technical SEO, paid search, paid social, long-form content, weekly email, all planned and managed by James. Instead of marketing that runs in disconnected pieces, yours is coordinated, optimized, and growing — every single week.",
