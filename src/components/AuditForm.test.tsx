@@ -96,6 +96,7 @@ describe("AuditForm", () => {
       email: "owner@acme.example",
       name: "Jane",
       conversionId: "conv-123",
+      turnstileToken: null,
     });
     expect(trackConversion).toHaveBeenCalledWith("audit", { eventId: "conv-123" });
     expect(screen.getByRole("status")).toHaveTextContent("Crawling your website");
