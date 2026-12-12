@@ -14,6 +14,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import TurnstileWidget, { turnstileEnabled } from "@/components/TurnstileWidget";
 import { useRouter } from "next/navigation";
 import type { AuditRead } from "@/lib/audit/types";
 import { newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
@@ -40,6 +41,8 @@ export default function AuditForm() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [stageIndex, setStageIndex] = useState(0);
   // The first step renders without an entrance animation so it's visible in
   // the server HTML; later step changes animate in.
@@ -119,6 +122,7 @@ export default function AuditForm() {
   async function handleContactSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
+    setTurnstileToken(null); // single-use: the form remounts its widget for a retry
     setStep("scanning");
     setStageIndex(0);
 
@@ -132,7 +136,7 @@ export default function AuditForm() {
       const res = await fetch("/api/audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, email, name: name || undefined, company: company || undefined, conversionId }),
+        body: JSON.stringify({ url, email, name: name || undefined, company: company || undefined, conversionId, turnstileToken }),
       });
 
       const data = await res.json();
@@ -151,6 +155,7 @@ export default function AuditForm() {
       trackEvent("form_error", { form: "audit" });
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setStep("error");
+      setTurnstileReset((n) => n + 1);
     }
   }
 
@@ -234,10 +239,15 @@ export default function AuditForm() {
               className="w-full bg-paper border border-ink/15 text-ink text-sm px-4 py-3 placeholder:text-muted focus:outline-none focus:border-accent transition-colors mb-4 rounded-2xl"
             />
 
+            <div className="mb-4">
+              <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
+            </div>
+
             <div className="flex items-center gap-3">
               <button
                 type="submit"
-                className="btn btn-primary flex-1 whitespace-nowrap"
+                disabled={turnstileEnabled && !turnstileToken}
+                className="btn btn-primary flex-1 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Send Me My Free Audit
               </button>

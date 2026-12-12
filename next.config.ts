@@ -22,12 +22,12 @@ import type { NextConfig } from "next";
    posts to the bare google.com host (/ccm/form-data). */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://embed.tawk.to https://res.public.onecdn.static.microsoft`,
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://embed.tawk.to https://res.public.onecdn.static.microsoft https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.doubleclick.net https://*.googletagmanager.com https://google.com https://www.google.com https://www.googleadservices.com https://www.facebook.com https://connect.facebook.net https://*.supabase.co https://embed.tawk.to wss://*.tawk.to https://res.public.onecdn.static.microsoft",
-  "frame-src 'self' https://tawk.to https://td.doubleclick.net https://www.googletagmanager.com",
+  "frame-src 'self' https://challenges.cloudflare.com https://tawk.to https://td.doubleclick.net https://www.googletagmanager.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -12,6 +12,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BOOKING_URL, trackEvent } from "@/lib/analytics";
@@ -145,6 +146,8 @@ export default function SiteChat() {
   const [messages, setMessages] = useState<ChatMessage[]>(loadHistory);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   /* On phones the floating button sits on top of whatever is being read.
      Slide it out of the way while scrolling down, bring it back on scroll up. */
@@ -200,11 +203,12 @@ export default function SiteChat() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.filter((m) => m.content) }),
+        body: JSON.stringify({ messages: history.filter((m) => m.content), turnstileToken }),
       });
 
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => null);
+        if (data?.code === "turnstile") setTurnstileReset((n) => n + 1);
         answer =
           data?.error ??
           "Sorry, the chat isn't available right now. Call (216) 889-7822 or email jlatten@foundryframe.com.";
@@ -307,6 +311,10 @@ export default function SiteChat() {
                 </div>
               )
             )}
+          </div>
+
+          <div className="px-3 empty:hidden">
+            <TurnstileWidget compact onToken={setTurnstileToken} resetKey={turnstileReset} />
           </div>
 
           <form

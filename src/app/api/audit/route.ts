@@ -23,6 +23,7 @@ import { assertFetchableUrl, UnsafeUrlError } from "@/lib/audit/safe-fetch";
 import { sendMetaLead } from "@/lib/server/meta-capi";
 import { leadSourceEmailHtml, leadSourceFromRequest } from "@/lib/server/lead-source";
 import { ipBucket, isSameSiteRequest, throttleHit } from "@/lib/server/request-guard";
+import { TURNSTILE_FAILED, verifyTurnstile } from "@/lib/server/turnstile";
 import type { LeadSource } from "@/lib/lead-source";
 
 /* The audit runs inside this invocation (via after()), so it needs the
@@ -95,6 +96,9 @@ export async function POST(request: Request) {
     const body = (await request.json()) as Record<string, unknown> | null;
     if (!body || typeof body !== "object") {
       return Response.json({ error: "Invalid request." }, { status: 400 });
+    }
+    if (!(await verifyTurnstile(body.turnstileToken, request))) {
+      return Response.json({ error: TURNSTILE_FAILED }, { status: 400 });
     }
 
     const rawUrl = text(body.url, 500);

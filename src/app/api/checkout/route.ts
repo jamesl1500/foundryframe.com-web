@@ -22,6 +22,7 @@ import { insertOrder, updateOrder, uploadLogo } from "@/lib/checkout/repository"
 import { parseSelection } from "@/lib/package-builder/catalog";
 import { leadSourceFromRequest } from "@/lib/server/lead-source";
 import { ipBucket, isSameSiteRequest, throttleHit } from "@/lib/server/request-guard";
+import { TURNSTILE_FAILED, verifyTurnstile } from "@/lib/server/turnstile";
 import { createCheckoutSession, stripeConfigured } from "@/lib/server/stripe";
 import { metaBrowserData } from "@/lib/server/meta-capi";
 import { META_PIXEL_ID } from "@/lib/analytics";
@@ -56,6 +57,10 @@ export async function POST(request: Request) {
   // Honeypot: real visitors never see or fill this field.
   if (typeof body.fax === "string" && body.fax.trim()) {
     return Response.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  if (!(await verifyTurnstile(body.turnstileToken, request))) {
+    return Response.json({ error: TURNSTILE_FAILED }, { status: 400 });
   }
 
   const selection = parseSelection(body.selection);
