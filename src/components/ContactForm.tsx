@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
+import TurnstileWidget, { turnstileEnabled } from "@/components/TurnstileWidget";
 import { BOOKING_URL, newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
 import { OPTIONAL_CALL_MINUTES } from "@/lib/site-facts";
 
@@ -9,6 +10,8 @@ type Status = "idle" | "sending" | "success" | "error";
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,7 +26,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, conversionId }),
+        body: JSON.stringify({ ...data, conversionId, turnstileToken }),
       });
 
       if (!res.ok) {
@@ -33,11 +36,13 @@ export default function ContactForm() {
 
       trackConversion("contact", { eventId: conversionId });
       setStatus("success");
+      setTurnstileToken(null);
       form.reset();
     } catch (err) {
       trackEvent("form_error", { form: "contact" });
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
+      setTurnstileReset((n) => n + 1);
     }
   }
 
@@ -131,13 +136,15 @@ export default function ContactForm() {
         />
       </div>
 
+      <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
+
       {status === "error" && (
         <p className="text-red-400 text-sm">{errorMsg}</p>
       )}
 
       <button
         type="submit"
-        disabled={status === "sending"}
+        disabled={status === "sending" || (turnstileEnabled && !turnstileToken)}
         className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {status === "sending" ? "Sending..." : "Send Message"}

@@ -16,6 +16,7 @@
 import Link from "next/link";
 import { trackBeginCheckout, trackEvent } from "@/lib/analytics";
 import { useEffect, useMemo, useRef, useState, type ReactNode, type SubmitEvent } from "react";
+import TurnstileWidget, { turnstileEnabled } from "@/components/TurnstileWidget";
 import {
   DOMAIN_STATUSES,
   DOMAIN_STATUS_LABELS,
@@ -118,6 +119,8 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const restored = useRef(false);
 
   const plan = useMemo(() => buildCheckoutPlan(selection), [selection]);
@@ -217,6 +220,7 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
         selection,
         intake: { ...draft, pageCount: Number(draft.pageCount), acceptTerms },
         fax: typeof honeypot === "string" ? honeypot : "",
+        turnstileToken,
       })
     );
     if (logo && !draft.noLogo) body.set("logo", logo);
@@ -229,6 +233,7 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
         setErrors(json?.fields ?? {});
         setFormError(json?.error || "Something went wrong. Please try again.");
         setSending(false);
+        setTurnstileReset((n) => n + 1);
         const firstField = json?.fields ? Object.keys(json.fields)[0] : null;
         if (firstField) document.getElementById(`co-${firstField}`)?.focus();
         return;
@@ -239,6 +244,7 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
       trackEvent("form_error", { form: "checkout", status: "network" });
       setFormError("We couldn't reach the server. Check your connection and try again.");
       setSending(false);
+      setTurnstileReset((n) => n + 1);
     }
   }
 
@@ -409,13 +415,15 @@ export default function CheckoutForm({ initialSelection }: { initialSelection: P
             {errors.acceptTerms && <p className="mt-2 text-sm text-red-600">{errors.acceptTerms}</p>}
           </div>
 
+          <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
+
           {formError && (
             <p role="alert" className="text-sm text-red-600">
               {formError}
             </p>
           )}
 
-          <button type="submit" disabled={sending} className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed">
+          <button type="submit" disabled={sending || (turnstileEnabled && !turnstileToken)} className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed">
             {sending ? "Saving your details..." : `Continue to secure payment · ${formatUsd(plan.dueToday)} today`}
           </button>
           <p className="text-xs text-muted text-center">

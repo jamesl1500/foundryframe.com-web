@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { CHAT_SYSTEM_PROMPT } from "@/lib/chat/knowledge";
 import { refusalFallbacks } from "@/lib/claude-fallbacks";
+import { TURNSTILE_FAILED, verifyTurnstileSession } from "@/lib/server/turnstile";
 
 export const maxDuration = 60;
 
@@ -71,14 +72,21 @@ export async function POST(request: Request) {
     );
   }
 
+  let body: unknown = null;
   let messages: Anthropic.MessageParam[] | null = null;
   try {
-    messages = parseMessages(await request.json());
+    body = await request.json();
+    messages = parseMessages(body);
   } catch {
     messages = null;
   }
   if (!messages) {
     return Response.json({ error: "Invalid chat request." }, { status: 400 });
+  }
+
+  const pass = await verifyTurnstileSession((body as { turnstileToken?: unknown }).turnstileToken, request);
+  if (!pass.ok) {
+    return Response.json({ error: TURNSTILE_FAILED, code: "turnstile" }, { status: 403 });
   }
 
   const anthropic = new Anthropic({ apiKey });
@@ -118,10 +126,11 @@ export async function POST(request: Request) {
     },
   });
 
-  return new Response(stream, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store",
-    },
+  const headers = new Headers({
+    "Content-Type": "text/plain; charset=utf-8",
+    "Cache-Control": "no-store",
   });
+  if (pass.setCookie) headers.append("Set-Cookie", pass.setCookie);
+
+  return new Response(stream, { headers });
 }

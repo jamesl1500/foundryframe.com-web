@@ -31,6 +31,7 @@ import { BUSINESS_EMAIL } from "@/lib/site-facts";
 import { sendMetaLead } from "@/lib/server/meta-capi";
 import { leadSourceEmailHtml, leadSourceFromRequest } from "@/lib/server/lead-source";
 import { ipBucket, isSameSiteRequest, throttleHit } from "@/lib/server/request-guard";
+import { TURNSTILE_FAILED, verifyTurnstile } from "@/lib/server/turnstile";
 import type { LeadSource } from "@/lib/lead-source";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
@@ -156,6 +157,9 @@ export async function POST(request: Request) {
     const body = (await request.json()) as Record<string, unknown> | null;
     if (!body || typeof body !== "object") {
       return Response.json({ error: "Invalid request." }, { status: 400 });
+    }
+    if (!(await verifyTurnstile(body.turnstileToken, request))) {
+      return Response.json({ error: TURNSTILE_FAILED }, { status: 400 });
     }
 
     // Honeypot: real visitors never see or fill this field.

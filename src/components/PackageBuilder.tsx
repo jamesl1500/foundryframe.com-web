@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type SubmitEvent, type ReactNode } from "react";
+import TurnstileWidget, { turnstileEnabled } from "@/components/TurnstileWidget";
 import { BOOKING_URL, newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
 import {
   ADDONS,
@@ -312,6 +313,8 @@ export default function PackageBuilder() {
   });
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [submittedQuote, setSubmittedQuote] = useState<PricedQuote | null>(null);
   const [sheet, setSheet] = useState<QuoteSheet | null>(null);
   const [submittedEmail, setSubmittedEmail] = useState("");
@@ -383,7 +386,7 @@ export default function PackageBuilder() {
       const res = await fetch("/api/package-quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, selection, conversionId }),
+        body: JSON.stringify({ ...form, selection, conversionId, turnstileToken }),
       });
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.error || "Something went wrong.");
@@ -394,11 +397,13 @@ export default function PackageBuilder() {
       setEmailed(Boolean(json?.customerEmailSent));
       setSubmittedEmail(typeof form.email === "string" ? form.email : "");
       setStatus("success");
+      setTurnstileToken(null);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       trackEvent("form_error", { form: "package_builder" });
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
+      setTurnstileReset((n) => n + 1);
     }
   }
 
@@ -687,11 +692,13 @@ export default function PackageBuilder() {
               <input id="pb-fax" name="fax" tabIndex={-1} autoComplete="off" />
             </div>
 
+            <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
+
             {status === "error" && <p className="text-red-400 text-sm">{errorMsg}</p>}
 
             <button
               type="submit"
-              disabled={status === "sending" || quote.lines.length === 0}
+              disabled={status === "sending" || quote.lines.length === 0 || (turnstileEnabled && !turnstileToken)}
               className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {status === "sending" ? "Preparing your quote sheet..." : "Get my quote sheet"}

@@ -12,6 +12,7 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
+import TurnstileWidget, { turnstileEnabled } from "@/components/TurnstileWidget";
 import { BOOKING_URL, newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
 import type { Funnel } from "@/lib/funnels";
 
@@ -24,6 +25,8 @@ const labelClass = "block text-xs uppercase tracking-wider text-muted mb-2";
 export default function AdPageForm({ funnel }: { funnel: Funnel }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,18 +41,20 @@ export default function AdPageForm({ funnel }: { funnel: Funnel }) {
       const res = await fetch("/api/ad-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, funnel: funnel.slug, conversionId }),
+        body: JSON.stringify({ ...data, funnel: funnel.slug, conversionId, turnstileToken }),
       });
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.error || "Something went wrong.");
 
       trackConversion("ad_page", { eventId: conversionId, params: { funnel: funnel.slug } });
       setStatus("success");
+      setTurnstileToken(null);
       form.reset();
     } catch (err) {
       trackEvent("form_error", { form: "ad_page" });
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
       setStatus("error");
+      setTurnstileReset((n) => n + 1);
     }
   }
 
@@ -140,11 +145,13 @@ export default function AdPageForm({ funnel }: { funnel: Funnel }) {
         <input id="ad-fax" name="fax" tabIndex={-1} autoComplete="off" />
       </div>
 
+      <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
+
       {status === "error" && <p className="text-red-400 text-sm">{errorMsg}</p>}
 
       <button
         type="submit"
-        disabled={status === "sending"}
+        disabled={status === "sending" || (turnstileEnabled && !turnstileToken)}
         className="btn btn-primary w-full sm:w-auto disabled:opacity-60"
       >
         {status === "sending" ? "Sending..." : funnel.form.submitLabel}
