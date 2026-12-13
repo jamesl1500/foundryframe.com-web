@@ -22,7 +22,7 @@ const LANDING_CONTENT_UPDATED = new Date("2026-12-08");
 /* Same idea for the hand-built pages (home, services, packages, blog posts,
    etc.): bump after a meaningful content or design change. Case studies use
    their real updated_at from the CMS. */
-const SITE_CONTENT_UPDATED = new Date("2026-12-08");
+const SITE_CONTENT_UPDATED = new Date("2026-12-13");
 
 const staticRoutes = [
   "",
@@ -39,6 +39,7 @@ const staticRoutes = [
   "/founding",
   "/locations",
   "/industries",
+  "/pricing",
   "/packages",
   "/packages/builder",
   "/packages/website",
