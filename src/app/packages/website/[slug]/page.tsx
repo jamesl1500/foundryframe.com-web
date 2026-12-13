@@ -21,6 +21,7 @@ import { BOOKING_URL } from "@/lib/analytics";
 import { allWebsitePackages, getWebsitePackage, websitePackages } from "@/lib/packages/website";
 import JsonLd from "@/components/seo/JsonLd";
 import { parsePriceSpecification } from "@/lib/schema-price";
+import { packageProductData } from "@/lib/seo/pricing";
 import {
   AREA_SERVED,
   ORGANIZATION_ID,
@@ -137,7 +138,9 @@ export default async function WebsitePackagePage({
       : []),
   ];
 
+  const product = packageProductData(pkg.slug);
   const structuredData = [
+    ...(product ? [product] : []),
     {
       "@context": "https://schema.org",
       "@type": "Service",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildCheckoutPlan } from "@/lib/checkout/plan";
-import { PRICE_SECTIONS, pricingStructuredData } from "@/lib/seo/pricing";
+import { PRICE_SECTIONS, packageProductData, pricingStructuredData } from "@/lib/seo/pricing";
 
 const items = PRICE_SECTIONS.flatMap((section) => section.items);
 const graph = pricingStructuredData()["@graph"];
@@ -22,6 +22,18 @@ describe("pricing page", () => {
     for (const item of items.filter((entry) => entry.buyHref)) {
       const plan = buildCheckoutPlan({ foundationId: item.id, maintenanceId: null, marketingId: null, addons: {} });
       expect(item.price, item.id).toBe(plan?.dueToday);
+    }
+  });
+
+  it("puts the same Product on each package page that sells online", () => {
+    for (const item of items) {
+      const product = packageProductData(item.id);
+      if (!item.buyHref) {
+        expect(product, item.id).toBeNull();
+        continue;
+      }
+      const url = `https://www.foundryframe.com${item.href}`;
+      expect(product).toMatchObject({ "@id": `${url}#product`, sku: item.id, offers: { url, price: item.price } });
     }
   });
 

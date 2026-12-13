@@ -19,6 +19,7 @@ import { BOOKING_URL } from "@/lib/analytics";
 import { getLaunchBundle, launchBundles } from "@/lib/packages/launch";
 import { getWebsitePackage } from "@/lib/packages/website";
 import { parsePriceSpecification } from "@/lib/schema-price";
+import { packageProductData } from "@/lib/seo/pricing";
 import { AREA_SERVED, ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
 import {
   ANY_BUDGET_TEXT,
@@ -99,7 +100,9 @@ export default async function LaunchBundlePage({
     .map((group) => ({ group, items: bundle.items.filter((item) => item.group === group) }))
     .filter(({ items }) => items.length > 0);
 
+  const product = packageProductData(bundle.slug);
   const structuredData = [
+    ...(product ? [product] : []),
     {
       "@context": "https://schema.org",
       "@type": "Service",

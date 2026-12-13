@@ -169,11 +169,10 @@ const productImage = (item: PriceItem) => {
   return absoluteUrl(detail ? `${item.href}/opengraph-image` : "/opengraph-image");
 };
 
-function productData(item: PriceItem) {
-  const url = `${absoluteUrl(PRICING_PATH)}#${item.id}`;
+function productData(item: PriceItem, url: string, id = url) {
   return {
     "@type": "Product",
-    "@id": url,
+    "@id": id,
     name: item.name,
     description: item.summary,
     sku: item.id,
@@ -216,12 +215,20 @@ function serviceData(item: PriceItem) {
   };
 }
 
+/** The same Product for a package's own page, or null when it can't be bought online. */
+export function packageProductData(id: string) {
+  const item = PRICE_SECTIONS.flatMap((section) => section.items).find((entry) => entry.id === id);
+  if (!item?.buyHref) return null;
+  const url = absoluteUrl(item.href);
+  return { "@context": "https://schema.org", ...productData(item, url, `${url}#product`) };
+}
+
 /** One @graph covering every item on the page. */
 export function pricingStructuredData() {
   return {
     "@context": "https://schema.org",
     "@graph": PRICE_SECTIONS.flatMap((section) => section.items).map((item) =>
-      item.buyHref ? productData(item) : serviceData(item)
+      item.buyHref ? productData(item, `${absoluteUrl(PRICING_PATH)}#${item.id}`) : serviceData(item)
     ),
   };
 }
