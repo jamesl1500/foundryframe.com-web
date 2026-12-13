@@ -44,9 +44,9 @@ export const SHOPIFY = {
   tagline: "Sell online, on the platform built for it.",
   metaTitle: "Shopify Store Design & Setup from $1,500",
   metaDescription:
-    "Shopify stores designed and set up by Foundry Frame: Shopify Launch from $1,500, Shopify Growth from $3,500, custom themes, migrations, and monthly store care.",
+    "Shopify stores designed and set up by Foundry Frame: Shopify Launch from $1,500, Shopify Growth from $2,250, custom themes, migrations, and monthly store care.",
   summary:
-    "We design, set up, and launch Shopify stores for small businesses and product brands: Shopify Launch from $1,500, Shopify Growth from $3,500, and custom themes from $6,000, plus migrations and monthly care.",
+    "We design, set up, and launch Shopify stores for small businesses and product brands: Shopify Launch from $1,500, Shopify Growth from $2,250, and custom themes from $3,500, plus migrations and monthly care.",
 } as const;
 
 export const SHOPIFY_TIERS: ShopifyTier[] = [
@@ -117,9 +117,9 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
     badge: "Most popular",
     slug: "growth",
     headline: "A bigger, faster Shopify store for brands that are growing",
-    metaTitle: "Shopify Growth: Custom Store from $3,500",
+    metaTitle: "Shopify Growth: Custom Store from $2,250",
     metaDescription:
-      "Shopify Growth from $3,500: custom-designed theme sections, up to 100 products with filters, abandoned-cart emails, SEO and a speed pass. Live in 5–7 weeks.",
+      "Shopify Growth from $2,250: custom-designed theme sections, up to 100 products with filters, abandoned-cart emails, SEO and a speed pass. Live in 5–7 weeks.",
     intro: [
       "Shopify Growth is for brands with a bigger catalog, or a store that has outgrown its theme. It includes everything in Shopify Launch, plus custom-designed sections, up to 100 products with filters, and the email flows that bring shoppers back.",
       "We also set up subscriptions, bundles or wholesale if you need them, and finish with on-page SEO and a speed pass, so the store is ready to scale.",
@@ -127,7 +127,7 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
     faqs: [
       {
         q: "How much does Shopify Growth cost?",
-        a: "Shopify Growth starts at $3,500. Shopify's own monthly plan and app fees are separate and paid directly to Shopify. You get a firm price in writing before any work starts.",
+        a: "Shopify Growth starts at $2,250. Shopify's own monthly plan and app fees are separate and paid directly to Shopify. You get a firm price in writing before any work starts.",
       },
       {
         q: "How is Growth different from Launch?",
@@ -162,9 +162,9 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
     badge: null,
     slug: "custom-theme",
     headline: "A one-of-a-kind Shopify theme, designed and coded from scratch",
-    metaTitle: "Custom Shopify Theme Design from $6,000",
+    metaTitle: "Custom Shopify Theme Design from $3,500",
     metaDescription:
-      "Custom Shopify theme design and development from $6,000: unique product and cart layouts, POS and inventory integrations, large catalogs and B2B pricing.",
+      "Custom Shopify theme design and development from $3,500: unique product and cart layouts, POS and inventory integrations, large catalogs and B2B pricing.",
     intro: [
       "A Custom Theme is a Shopify store designed and coded from scratch for your brand. Product pages, collections and the cart are laid out around how your customers shop, not around a template's limits.",
       "It's built for established brands that need integrations with POS, inventory or fulfillment tools, large catalogs, or B2B and wholesale pricing. Every custom theme is scoped in a written proposal.",
@@ -172,7 +172,7 @@ export const SHOPIFY_TIERS: ShopifyTier[] = [
     faqs: [
       {
         q: "How much does a custom Shopify theme cost?",
-        a: "Custom Shopify themes start at $6,000. The final price depends on the pages, integrations and catalog size, and you get it in a written proposal before any work starts.",
+        a: "Custom Shopify themes start at $3,500. The final price depends on the pages, integrations and catalog size, and you get it in a written proposal before any work starts.",
       },
       {
         q: "Why choose a custom theme over a premium one?",
