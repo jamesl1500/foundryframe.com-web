@@ -263,7 +263,7 @@ export const FOUNDING_OFFER_TEXT = `The Spark for ${usd(FOUNDING_SPARK_PRICE)} i
 /* --- In-house products ---
    Case studies for products Foundry Frame built and runs itself (not client
    work). Matched against a case study's slug, title, or client name. */
-const IN_HOUSE_PRODUCTS = ["syllaplan", "prereqpilot", "scriverly", "binxportal", "swathbook", "lattenlawncare", "cleanlabdetailing"];
+const IN_HOUSE_PRODUCTS = ["wexley", "syllaplan", "prereqpilot", "scriverly", "binxportal", "swathbook", "lattenlawncare", "cleanlabdetailing"];
 
 export function isInHouseProduct(study: {
   slug?: string | null;
