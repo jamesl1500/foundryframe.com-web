@@ -57,7 +57,7 @@ export function BrowserDemo({ preload = false }: { preload?: boolean }) {
       {/* Hero */}
       <div className="relative flex-1 overflow-hidden">
         <div className="absolute inset-0 animate-ken-burns">
-          <Photo name="contractor" alt="" sizes="(min-width: 1024px) 28vw, 76vw" preload={preload} />
+          <Photo name="contractor" sizes="(min-width: 1024px) 28vw, 76vw" preload={preload} />
         </div>
         <div className="absolute inset-0 bg-linear-to-r from-[#1f2a24]/90 via-[#1f2a24]/55 to-transparent" />
         {/* Top-aligned so the hero's Spark ticket, which overlaps this
@@ -117,7 +117,7 @@ export function PhoneDemo() {
 
         {/* Hero photo */}
         <div className="relative mx-2 h-[38%] overflow-hidden rounded-xl">
-          <Photo name="fitness" alt="" sizes="(min-width: 1024px) 12vw, 36vw" />
+          <Photo name="fitness" sizes="(min-width: 1024px) 12vw, 36vw" />
           <div className="absolute inset-0 bg-linear-to-t from-[#203a5c]/85 to-transparent" />
           <span className="absolute inset-x-2 bottom-2 font-heading text-[11px] font-bold leading-tight text-white">
             Stronger starts here.

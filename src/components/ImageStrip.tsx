@@ -3,8 +3,8 @@
  * ============================
  * A full-bleed, slowly looping band of large photos in mixed shapes
  * (portrait, landscape, square), the "asset strip" studios use to show
- * the texture of their work. Decorative: the photos carry empty alt text
- * and the duplicate loop is hidden from screen readers by <Marquee>.
+ * the texture of their work. Each photo uses its alt text from the photo
+ * catalog; <Marquee> hides the duplicate loop from screen readers.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
@@ -34,7 +34,7 @@ export default function ImageStrip({ items, duration = 70 }: { items: readonly S
             i % 2 ? "mt-10 sm:mt-16" : ""
           }`}
         >
-          <Photo name={item.photo} alt="" sizes="(min-width: 640px) 30rem, 22rem" />
+          <Photo name={item.photo} sizes="(min-width: 640px) 30rem, 22rem" />
           {item.label && (
             <figcaption className="absolute left-3 bottom-3 rounded-md bg-paper/90 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink">
               {item.label}

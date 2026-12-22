@@ -309,7 +309,7 @@ const HOME_SERVICES: Funnel = {
   slug: "trades",
   freeHomepage: true,
   title: "Free Homepage Design for Home-Service Businesses",
-  description: `See your new homepage before you pay. Custom websites for Northeast Ohio contractors, landscapers, cleaners and trades: ${formatUsd(SPARK_MONTHLY.monthly)}/mo or ${formatUsd(SPARK_PRICE)} if you love it, nothing if you don't.`,
+  description: `See your new homepage before you pay. Websites for Northeast Ohio contractors and trades: ${formatUsd(SPARK_MONTHLY.monthly)}/mo or ${formatUsd(SPARK_PRICE)}, or nothing if you don't love it.`,
   eyebrow: "For home-service businesses in Northeast Ohio",
   headline: FREE_HOMEPAGE_HEADLINE,
   subhead: `Custom websites for contractors, landscapers, cleaners and trades. James designs your homepage first. Love it, and it's ${formatUsd(SPARK_MONTHLY.monthly)}/mo or ${formatUsd(SPARK_PRICE)}. Don't, and you owe nothing.`,
