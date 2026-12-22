@@ -142,7 +142,7 @@ function MessageBody({ text }: { text: string }) {
 export default function SiteChat() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [tucked, setTucked] = useState(false);
+  const [tucked, setTucked] = useState(true);
   const [messages, setMessages] = useState<ChatMessage[]>(loadHistory);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
@@ -156,7 +156,8 @@ export default function SiteChat() {
     const onScroll = () => {
       const y = window.scrollY;
       if (Math.abs(y - last) < 8) return;
-      setTucked(y > last && y > 160);
+      /* Also tucked at the top of the page, where it would cover the main button. */
+      setTucked(y > last || y < 160);
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -340,7 +341,7 @@ export default function SiteChat() {
               }}
               rows={1}
               maxLength={1500}
-              placeholder="Type your question"
+              placeholder="Ask here"
               className="flex-1 resize-none bg-paper border border-ink/15 px-4 py-2.5 text-base sm:text-sm text-ink placeholder:text-muted focus:outline-none focus:border-accent rounded-2xl"
             />
             <button

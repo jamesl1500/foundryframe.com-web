@@ -150,7 +150,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 /* Grey trailing text, for "Bold statement. lighter continuation." lines */
 .text-trail {
-  color: color-mix(in srgb, currentColor 42%, transparent);
+  color: color-mix(in srgb, currentColor 50%, transparent);
 }
 
 /* Mono labels and numbers */
