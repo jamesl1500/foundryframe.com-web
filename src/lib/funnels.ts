@@ -15,6 +15,12 @@
 
 import {
   FOUNDING_OFFER_TEXT,
+  FOUNDING_SPOTS_OPEN,
+  FREE_HOMEPAGE_CTA,
+  FREE_HOMEPAGE_HEADLINE,
+  FREE_HOMEPAGE_RULES,
+  FREE_HOMEPAGE_SPOTS,
+  FREE_HOMEPAGE_STEPS,
   SPARK_MONTHLY,
   SPARK_PRICE,
   sparkSplitText,
@@ -41,8 +47,9 @@ export type Funnel = {
   offer?: string;
   /** Price options for this page. Defaults to AD_PLANS (website packages). */
   plans?: readonly AdPlan[];
-  /** Line under "We work with any budget". Defaults to a new website. */
-  budgetBody?: string;
+  /** Set on the free-homepage offer: adds the trade, town and timing questions,
+      and swaps the "plan and price" wording for the homepage offer. */
+  freeHomepage?: boolean;
   /** Package builder button text, where online checkout doesn't apply (Shopify is proposal-only). */
   builderLabel?: string;
   steps: ReadonlyArray<{ title: string; body: string }>;
@@ -66,14 +73,14 @@ export type AdPlan = { name: string; amount: string; detail: string };
 
 export const AD_PLANS: readonly AdPlan[] = [
   {
-    name: "The Spark",
-    amount: formatUsd(SPARK_PRICE),
-    detail: `Up to 5 custom pages, paid up front: the lowest total. Pay in ${sparkSplitText()}.`,
-  },
-  {
     name: SPARK_MONTHLY.name,
     amount: `$0 down, ${formatUsd(SPARK_MONTHLY.monthly)}/mo`,
-    detail: `The Spark over ${SPARK_MONTHLY.months} months (about ${formatUsd(SPARK_MONTHLY.total)} total), with hosting and Steady care included. Then ${formatUsd(SPARK_MONTHLY.after)}/mo.`,
+    detail: `A custom site of up to 5 pages over ${SPARK_MONTHLY.months} months (about ${formatUsd(SPARK_MONTHLY.total)} total), with hosting and Steady care included. Then ${formatUsd(SPARK_MONTHLY.after)}/mo.`,
+  },
+  {
+    name: "The Spark, owned outright",
+    amount: formatUsd(SPARK_PRICE),
+    detail: `The same site, paid off by launch. Hosting and care are separate, from ${formatUsd(SPARK_MONTHLY.after)}/mo. Pay in ${sparkSplitText()}.`,
   },
   {
     name: "The Blueprint",
@@ -84,7 +91,7 @@ export const AD_PLANS: readonly AdPlan[] = [
 
 const FOUNDING_OFFER = `Founding Client offer: ${FOUNDING_OFFER_TEXT}.`;
 
-const COST_ANSWER = `The Spark is ${formatUsd(SPARK_PRICE)} up front, or ${SPARK_MONTHLY.name} is $0 down and ${formatUsd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months with hosting and care included. The Blueprint starts at $2,500. Ready now? Build your package and check out online in about 10 minutes, in full or monthly. And we work with any budget: tell us what you can spend and we'll work with you to get your business a new website. You get a firm price before any work starts.`;
+const COST_ANSWER = `The Spark is ${formatUsd(SPARK_PRICE)} up front, or ${SPARK_MONTHLY.name} is $0 down and ${formatUsd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months with hosting and care included. The Blueprint starts at $2,500. Ready now? Build your package and check out online in about 10 minutes, in full or monthly.`;
 
 const EDIT_ANSWER =
   "On The Blueprint, yes: it includes a CMS and a recorded walkthrough, so changing hours, prices or photos takes a few minutes. On The Spark, send us the change and we make it for you.";
@@ -123,7 +130,6 @@ function cityFunnel(input: CityFunnelInput): Funnel {
       "Contact or quote form, click-to-call and links to your social pages",
       "Designed and coded by James, the founder, start to finish",
     ],
-    offer: FOUNDING_OFFER,
     steps: [
       { title: "Send your link", body: "Your current website, Facebook or Instagram page. It takes about 30 seconds." },
       { title: "Get a plan", body: "James looks at what you have now and emails you a short plan and a firm price." },
@@ -220,7 +226,6 @@ function shopifyTierFunnel(input: ShopifyTierFunnelInput): Funnel {
       SHOPIFY_PLANS[SHOPIFY_PLANS.length - 1],
     ],
     builderLabel: "Pick your store package online",
-    budgetBody: "Tell us what you can spend, and we'll work with you to get your store open at a price that fits.",
     steps: [
       { title: "Send your link", body: "Your current store, Etsy shop, Instagram or website. It takes about 30 seconds." },
       {
@@ -285,7 +290,7 @@ const PRODUCT_BRAND_PLANS: readonly AdPlan[] = [
   ),
 ];
 
-const BUNDLE_COST_ANSWER = `Ignite starts at ${IGNITE.price}, Velocity at ${VELOCITY.price} and Ascend at ${ASCEND.price}. Each one includes the brand, the website or Shopify store, hosting, a print kit and launch support, so there's nothing extra to buy to open your doors. You get a firm price in a written proposal before any work starts, and we work with any budget.`;
+const BUNDLE_COST_ANSWER = `Ignite starts at ${IGNITE.price}, Velocity at ${VELOCITY.price} and Ascend at ${ASCEND.price}. Each one includes the brand, the website or Shopify store, hosting, a print kit and launch support, so there's nothing extra to buy to open your doors. You get a firm price in a written proposal before any work starts.`;
 
 const SHOPIFY_COST_ANSWER = `${SHOPIFY_LAUNCH.name} starts at ${SHOPIFY_LAUNCH.priceLabel}, ${SHOPIFY_GROWTH.name} at ${SHOPIFY_GROWTH.priceLabel}, and a fully custom theme at ${SHOPIFY_CUSTOM.priceLabel}. Moving an existing store is ${SHOPIFY_MIGRATION.priceLabel} for up to 250 products. Shopify's own monthly plan is separate and paid to Shopify. You get a firm price in writing before any work starts.`;
 
@@ -297,6 +302,73 @@ const BRAND_STEPS: Funnel["steps"] = [
   { title: "Get a proposal", body: "James emails you a written proposal with the bundle, scope, price and timeline. No call needed." },
   { title: "Launch as one brand", body: "Logo first, then the website or store, social profiles and print, all launched together." },
 ];
+
+/* --- Home services: the lead offer ---
+   Used by /go/trades (ads and outreach) and the public /free-homepage page. */
+const HOME_SERVICES: Funnel = {
+  slug: "trades",
+  freeHomepage: true,
+  title: "Free Homepage Design for Home-Service Businesses",
+  description: `See your new homepage before you pay. Custom websites for Northeast Ohio contractors, landscapers, cleaners and trades: ${formatUsd(SPARK_MONTHLY.monthly)}/mo or ${formatUsd(SPARK_PRICE)} if you love it, nothing if you don't.`,
+  eyebrow: "For home-service businesses in Northeast Ohio",
+  headline: FREE_HOMEPAGE_HEADLINE,
+  subhead: `Custom websites for contractors, landscapers, cleaners and trades. James designs your homepage first. Love it, and it's ${formatUsd(SPARK_MONTHLY.monthly)}/mo or ${formatUsd(SPARK_PRICE)}. Don't, and you owe nothing.`,
+  problems: [
+    {
+      title: "Lead sites sell your leads to everyone",
+      body: "Lead services often charge you per lead and send the same homeowner to your competitors. Requests from your own site come only to you.",
+    },
+    {
+      title: "No easy way to ask for a quote",
+      body: "If a homeowner can't see what you do and request a quote in a minute, they move on to the next result.",
+    },
+    {
+      title: "Your best work is hidden",
+      body: "Photos of finished jobs sell better than any description. Yours should be the first thing people see.",
+    },
+  ],
+  includes: [
+    "Your homepage designed first, before you pay anything",
+    "Up to 5 custom pages, built for phones first",
+    "Your services and the towns you cover, spelled out for Google",
+    "Finished jobs and your reviews shown up front",
+    "Quote form and click-to-call on every screen",
+    "Designed and coded by James, start to finish",
+  ],
+  offer: FOUNDING_SPOTS_OPEN > 0 ? FOUNDING_OFFER : undefined,
+  builderLabel: "Already sure? Check out online",
+  steps: FREE_HOMEPAGE_STEPS,
+  faqs: [
+    {
+      question: "What's the catch?",
+      answer: `There isn't one. We'd rather show you good work than ask you to trust a sales pitch. It's limited to ${FREE_HOMEPAGE_SPOTS} businesses a month because James designs every one himself.`,
+    },
+    { question: "What exactly do I get for free?", answer: FREE_HOMEPAGE_RULES },
+    {
+      question: "What does it cost if I say yes?",
+      answer: `${SPARK_MONTHLY.name} is ${formatUsd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months with hosting and care included, then ${formatUsd(SPARK_MONTHLY.after)}/mo. Or own it for ${formatUsd(SPARK_PRICE)}: 50% when you approve the homepage and 50% at launch, with hosting and care from ${formatUsd(SPARK_MONTHLY.after)}/mo.`,
+    },
+    {
+      question: "Can I cancel the monthly plan?",
+      answer: `Yes, any time. To keep the site you'd pay off what's left of the build, which is ${formatUsd(SPARK_MONTHLY.monthly - SPARK_MONTHLY.after)} for each month remaining.`,
+    },
+    {
+      question: "I don't have good photos of my work. Is that a problem?",
+      answer: "No. Phone photos are fine and we'll help you pick the best ones.",
+    },
+    {
+      question: "I'm not a home-service business. Can I still apply?",
+      answer: "Yes. Home services come first, but if there's an open spot that month we're happy to take a look.",
+    },
+  ],
+  form: {
+    heading: FREE_HOMEPAGE_CTA,
+    body: "It takes about two minutes. James replies within one business day to say whether there's a spot this month.",
+    linkLabel: "Your website, Facebook page or Google listing *",
+    linkPlaceholder: "yourbusiness.com or facebook.com/yourbusiness",
+    submitLabel: "Request my free homepage",
+  },
+};
 
 /* --- Industry ad pages ---
    Same website packages as the city pages, written for one kind of business.
@@ -333,7 +405,6 @@ export const funnels: readonly Funnel[] = [
       "Search basics set up: titles, descriptions and Google Analytics",
       "Designed and coded by James, the founder, start to finish",
     ],
-    offer: FOUNDING_OFFER,
     steps: [
       { title: "Send your link", body: "Tell us where your business lives online now. It takes about 30 seconds." },
       { title: "Get a plan", body: "James looks at your page and emails you a short plan and a price for your site." },
@@ -519,7 +590,6 @@ export const funnels: readonly Funnel[] = [
     ],
     plans: SHOPIFY_PLANS,
     builderLabel: "Pick your store package online",
-    budgetBody: "Tell us what you can spend, and we'll work with you to get your store open at a price that fits.",
     steps: [
       { title: "Send your link", body: "Your Etsy shop, current store, Instagram or website. It takes about 30 seconds." },
       { title: "Get a plan", body: "James looks at what you sell and emails you a short plan and a firm price. No call needed." },
@@ -657,9 +727,7 @@ export const funnels: readonly Funnel[] = [
       "Social profiles set up with custom cover photos",
       "Designed by James, the founder, start to finish",
     ],
-    offer: FOUNDING_OFFER,
     plans: BRAND_PLANS,
-    budgetBody: "Tell us what you can spend, and we'll shape a bundle that gets your business launched within it.",
     steps: BRAND_STEPS,
     faqs: [
       { question: "How much does it cost?", answer: BUNDLE_COST_ANSWER },
@@ -718,10 +786,8 @@ export const funnels: readonly Funnel[] = [
       "Reviews, email sign-up, Google Analytics and the Meta pixel installed",
       "Designed by James, the founder, start to finish",
     ],
-    offer: FOUNDING_OFFER,
     plans: PRODUCT_BRAND_PLANS,
     builderLabel: "Build your package online",
-    budgetBody: "Tell us what you can spend, and we'll work with you to get your brand and store launched within it.",
     steps: BRAND_STEPS,
     faqs: [
       {
@@ -775,7 +841,6 @@ export const funnels: readonly Funnel[] = [
       "Local search setup so nearby diners find you on Google and Maps",
       "Designed and coded by James, the founder, start to finish",
     ],
-    offer: FOUNDING_OFFER,
     steps: [
       { title: "Send your link", body: "Your current website, Instagram or Facebook page. It takes about 30 seconds." },
       { title: "Get a plan", body: "James looks at what you have now and emails you a short plan and a firm price." },
@@ -804,64 +869,9 @@ export const funnels: readonly Funnel[] = [
       submitLabel: "Send me a plan",
     },
   },
-  {
-    slug: "trades",
-    title: "Websites for Contractors and Home Service Businesses",
-    description: `Contractor websites from ${formatUsd(SPARK_PRICE)}: services, service areas, job photos, reviews and a quote form on every screen. Designed by Foundry Frame's founder.`,
-    eyebrow: "For contractors, landscapers, cleaners and home services",
-    headline: "More quote requests from people who've never heard of you.",
-    subhead:
-      "Referrals only reach people who already know you. We build trades websites with your services, the towns you cover, photos of real jobs, reviews, and a call or quote button on every screen.",
-    problems: [
-      {
-        title: "Lead sites sell your leads to everyone",
-        body: "Angi, Thumbtack and HomeAdvisor charge per lead and send the same homeowner to three of your competitors. Your own site doesn't.",
-      },
-      {
-        title: "No way to ask for a quote",
-        body: "If a homeowner can't see what you do and request a quote in a minute, they move on to the next result.",
-      },
-      {
-        title: "Your best work is hidden",
-        body: "Photos of finished jobs sell better than any description, and most trades sites hide them or don't have them at all.",
-      },
-    ],
-    includes: [
-      "Up to 5 custom-designed pages, built for phones first",
-      "Your services and the towns you cover, spelled out for Google",
-      "A gallery of finished jobs and your reviews shown up front",
-      "Quote form and click-to-call on every screen",
-      "Designed and coded by James, the founder, start to finish",
-    ],
-    offer: FOUNDING_OFFER,
-    steps: [
-      { title: "Send your link", body: "Your current website, Facebook page or Google listing. It takes about 30 seconds." },
-      { title: "Get a plan", body: "James looks at what you have now and emails you a short plan and a firm price." },
-      { title: "Launch", body: "If it's a fit, we design, build and launch your site, usually in about 6 weeks." },
-    ],
-    faqs: [
-      { question: "How much does it cost?", answer: COST_ANSWER },
-      {
-        question: "I don't have good photos of my work. Is that a problem?",
-        answer: "No. Phone photos are fine and we'll help you pick the best ones. If you're in Northeast Ohio, we can come out and photograph a few jobs.",
-      },
-      {
-        question: "Can I update the site myself?",
-        answer: EDIT_ANSWER,
-      },
-      {
-        question: "Need a logo and truck-ready brand too?",
-        answer: `Our Ignite bundle (from ${IGNITE.price}) designs your logo and brand from scratch, builds the website and prints business cards, envelopes and brochures.`,
-      },
-    ],
-    form: {
-      heading: "Get your contractor website plan",
-      body: "No call needed to start. Send your link and James will email you a plan and a price.",
-      linkLabel: "Your current website, Facebook or Google listing *",
-      linkPlaceholder: "yourbusiness.com or facebook.com/yourbusiness",
-      submitLabel: "Send me a plan",
-    },
-  },
+  HOME_SERVICES,
+  /* The same offer behind the public /free-homepage page, under its own slug so leads show where they came from. */
+  { ...HOME_SERVICES, slug: "free-homepage" },
   cityFunnel({
     slug: "cleveland",
     city: "Cleveland",

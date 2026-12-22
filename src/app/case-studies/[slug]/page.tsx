@@ -319,7 +319,7 @@ export default async function CaseStudyDetailPage({
           <p className="text-body text-sm leading-relaxed mb-8 max-w-md">
             We build custom websites and brand experiences for small businesses
             across Ohio and beyond. Tell us about your goals and get a written
-            proposal. No meetings required.
+            proposal.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link

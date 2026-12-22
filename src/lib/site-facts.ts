@@ -12,6 +12,9 @@
    Keep these identical everywhere (site, schema, Google Business Profile,
    directory listings): Google matches citations on exact NAP details. */
 export const BUSINESS_PHONE = "+1-216-889-7822";
+export const PHONE_HREF = "tel:+12168897822";
+/** How we invite people to phone. Change to "Call" if the line can't receive texts. */
+export const PHONE_PROMPT = "Call or text (216) 889-7822";
 export const BUSINESS_EMAIL = "jlatten@foundryframe.com";
 export const POSTAL_ADDRESS = {
   "@type": "PostalAddress",
@@ -91,7 +94,7 @@ export const GOOGLE_REVIEWS = [
    homepage strip, package pages, builder, FAQ, and chat all read from here. */
 export const EASY_START = {
   /** Short promise for headlines and meta descriptions. */
-  promise: "Start your website in about 10 minutes. No meetings.",
+  promise: "Call, text, or do it all online.",
   /** One sentence on how it works. */
   how: "Pick a package, send your logo and business details in one form, and check out online. Pay in full or monthly.",
   /** The longer pitch for busy owners. */
@@ -157,17 +160,31 @@ export const HOSTING_TEXT = `Every site we build is hosted on ${HOSTING_PROVIDER
 export const WORDPRESS_HOSTING_PROVIDER = "AWS";
 export const WORDPRESS_HOSTING_TEXT = `WordPress sites are hosted on ${WORDPRESS_HOSTING_PROVIDER}, and hosting is included in the Maintenance Plan every WordPress build requires, from $99/mo.`;
 
-/* --- Any budget ---
-   Listed prices are starting points, not a gate. Shown on the ad pages,
-   packages hub, Spark spotlight, bundle pages, Founding page, FAQ, and chat. */
-export const ANY_BUDGET_HEADLINE = "We work with any budget";
-export const ANY_BUDGET_TEXT =
-  "We work with any budget. Tell us what you can spend, and we'll work with you to get your business a new website that fits it.";
+/* --- See your homepage first ---
+   The lead offer, aimed at home-service businesses in Northeast Ohio: James
+   designs their homepage before they pay anything. If they approve it, they
+   pay for The Spark monthly or outright; if not, they owe nothing. Requests
+   come in through the form on /free-homepage (and /go/trades for ads and
+   outreach), and James sends the checkout link or invoice after approval.
+   FREE_HOMEPAGE_SPOTS is the monthly cap on this unpaid design work. */
+export const FREE_HOMEPAGE_HREF = "/free-homepage";
+export const FREE_HOMEPAGE_CTA = "See your homepage free";
+export const FREE_HOMEPAGE_SPOTS = 5;
+export const FREE_HOMEPAGE_HEADLINE = "See your new homepage before you pay a dollar.";
+export const FREE_HOMEPAGE_TEXT = `James designs your homepage first, free. Love it, and your site is $149/mo or $1,500. Don't, and you owe nothing. Open to ${FREE_HOMEPAGE_SPOTS} home-service businesses a month.`;
+export const FREE_HOMEPAGE_RULES =
+  "You get one homepage design with up to two rounds of changes. The design files and the finished site are yours once the site is paid for. If you pass, you owe nothing and we don't launch or hand over the design.";
+export const FREE_HOMEPAGE_STEPS = [
+  { title: "Tell us about your business", body: "One short form: what you do, the towns you cover, and where you're online now. No card needed." },
+  { title: "See your homepage", body: "James designs it and sends a short video walkthrough. Ask for up to two rounds of changes." },
+  { title: "Love it or leave it", body: "Approve it, choose how to pay, and we build the rest. If it's not for you, you owe nothing." },
+] as const;
 
 /* --- The Spark: ways to pay ---
-   Paying up front is the lowest total. Spark Monthly spreads the cost over
-   a year with nothing down and bundles hosting and Steady care, then
-   continues at the Steady rate. The package page, spotlight, ad pages,
+   Spark Monthly runs 24 months with nothing down before the first payment,
+   bundles hosting and Steady care, then continues at the Steady rate. Of the
+   $149, $50 pays for the build ($1,200 over the term). Don't call paying up
+   front "the lowest total": hosting and care are extra on that route. The package page, spotlight, ad pages,
    Founding page, FAQ, and chat assistant all read from here. */
 const usd = (value: number) => `$${value.toLocaleString("en-US")}`;
 
@@ -176,13 +193,13 @@ export const SPARK_INSTALLMENTS = 3;
 export const SPARK_MONTHLY = {
   name: "Spark Monthly",
   monthly: 149,
-  months: 12,
-  total: 149 * 12,
-  /** Hosting and Steady care after the first 12 months. */
+  months: 24,
+  total: 149 * 24,
+  /** Hosting and Steady care after the 24-month term. */
   after: 99,
 } as const;
 
-/** e.g. "$0 down, $149/mo for 12 months (about $1,788 total)". */
+/** e.g. "$0 down, $149/mo for 24 months (about $3,576 total)". */
 export const SPARK_MONTHLY_PRICE_TEXT = `$0 down, ${usd(SPARK_MONTHLY.monthly)}/mo for ${SPARK_MONTHLY.months} months (about ${usd(SPARK_MONTHLY.total)} total)`;
 export const SPARK_MONTHLY_TEXT = `${SPARK_MONTHLY_PRICE_TEXT}, with hosting and Steady care included. After ${SPARK_MONTHLY.months} months it drops to ${usd(SPARK_MONTHLY.after)}/mo, and the site is yours once the ${SPARK_MONTHLY.months}th payment is made.`;
 
@@ -235,12 +252,13 @@ export const CHECKOUT_FOLLOW_UP = "one business day";
 
 /* --- Risk-free start ---
    The design-approval money-back promise, said up front so a deposit
-   doesn't feel like a gamble. Matches CHECKOUT_REFUND_TEXT and the
+   doesn't feel like a gamble. Covers packages bought online; the free
+   homepage offer above needs no payment at all. Matches CHECKOUT_REFUND_TEXT and the
    deposit clause in generated agreements (lib/leads/documents.ts). */
 export const RISK_FREE_TITLE = "Love the design, or get your money back";
 export const RISK_FREE_TEXT =
-  "Pay your deposit, see your homepage design and ask for two rounds of changes. If you don't love it, tell us before you approve it and we refund everything you've paid. Just reply to say so.";
-export const CHECKOUT_TEXT = `The Spark, The Blueprint, The Architect, and the Ignite, Velocity, and Ascend launch bundles can be bought online: build the package, fill in your business details, logo, and domain, and pay securely. James reaches out within ${CHECKOUT_FOLLOW_UP}. ${CHECKOUT_REFUND_TEXT}`;
+  "Buy online, see your homepage design and ask for two rounds of changes. If you don't love it, tell us before you approve it and we refund everything you've paid. Just reply to say so.";
+export const CHECKOUT_TEXT = `The Spark, The Blueprint, The Architect, and the Ignite and Velocity launch bundles can be bought online: build the package, fill in your business details, logo, and domain, and pay securely. James reaches out within ${CHECKOUT_FOLLOW_UP}. ${CHECKOUT_REFUND_TEXT}`;
 
 /** Split-payment options when paying for a Spark site outright. */
 export function sparkSplitText(price: number = SPARK_PRICE) {
@@ -248,17 +266,19 @@ export function sparkSplitText(price: number = SPARK_PRICE) {
 }
 
 /* --- Founding Client offer ---
-   20% off The Spark and every launch bundle for a small number of first
-   clients, in exchange for a case study. Reviews are never part of the
-   deal (Google forbids incentives for reviews). */
+   20% off The Spark for a few home-service businesses, in exchange for a
+   case study. Launch bundles are excluded. Reviews are never part of the
+   deal (Google forbids incentives for reviews). Lower FOUNDING_SPOTS_OPEN as
+   spots fill; 0 hides the offer. The Stripe coupon (lib/checkout/products.ts)
+   stops working after the same end date. */
 export const FOUNDING_SPOTS_OPEN = 3;
+export const FOUNDING_ENDS = "March 31, 2027";
 export const FOUNDING_DISCOUNT_PERCENT = 20;
 export const foundingPrice = (price: number) => Math.round(price * (1 - FOUNDING_DISCOUNT_PERCENT / 100));
 export const FOUNDING_SPARK_PRICE = foundingPrice(SPARK_PRICE);
-/* Ignite's starting price, kept here rather than imported from
-   lib/packages/launch.ts to avoid an import cycle. Update both together. */
-const IGNITE_PRICE = 2500;
-export const FOUNDING_OFFER_TEXT = `The Spark for ${usd(FOUNDING_SPARK_PRICE)} instead of ${usd(SPARK_PRICE)}, or ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle (Ignite from ${usd(foundingPrice(IGNITE_PRICE))}), for our first ${FOUNDING_SPOTS_OPEN} clients this quarter, in exchange for a case study`;
+/** Spark Monthly with the discount on the build part only; care stays full price. */
+export const FOUNDING_SPARK_MONTHLY = foundingPrice(SPARK_MONTHLY.monthly - SPARK_MONTHLY.after) + SPARK_MONTHLY.after;
+export const FOUNDING_OFFER_TEXT = `The Spark for ${usd(FOUNDING_SPARK_PRICE)} instead of ${usd(SPARK_PRICE)} (or ${usd(FOUNDING_SPARK_MONTHLY)}/mo with ${SPARK_MONTHLY.name}) for ${FOUNDING_SPOTS_OPEN} home-service businesses through ${FOUNDING_ENDS}, in exchange for a case study`;
 
 /* --- In-house products ---
    Case studies for products Foundry Frame built and runs itself (not client

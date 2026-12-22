@@ -98,14 +98,18 @@ How a purchase flows:
 3. Stripe calls `/api/stripe/webhook`. On payment it marks the order `paid` and emails the client and jlatten@/leads@ (with a 7-day logo link). For monthly plans it also puts the subscription on a schedule that drops the build installment after the last payment, leaving only the care plan. That's the point the site becomes the client's.
 4. Orders are listed at `/admin/orders` (with logo downloads and a status picker). Refunds and subscription changes happen in the Stripe Dashboard.
 
-Payment plans: **Pay in full** (build and extras today; a chosen maintenance plan starts at launch from the saved card, as a manual step in Stripe), **Spark Monthly** ($149/mo × 12), and **12 or 24 monthly payments** for The Blueprint and The Architect (`ceil(price / months)` plus $99 Steady care, set in `site-facts.ts`, where `MONTHLY_PREMIUM_PERCENT` can add a financing margin). One-time extras such as Print Shop are charged with the first payment. The Founding Client discount is the `FOUNDING` promotion code, which takes 20% off The Spark and the launch bundles only.
+Payment plans: **Pay in full** (build and extras today; a chosen maintenance plan starts at launch from the saved card, as a manual step in Stripe), **Spark Monthly** ($149/mo × 24), and **12 or 24 monthly payments** for The Blueprint and The Architect (`ceil(price / months)` plus $99 Steady care, set in `site-facts.ts`, where `MONTHLY_PREMIUM_PERCENT` can add a financing margin). One-time extras such as Print Shop are charged with the first payment. The Founding Client discount is the `FOUNDINGSPARK` promotion code: 20% off The Spark only, 3 uses, ending March 31, 2027. Ascend, Apex and The Monument are proposal-only.
 
 Setup, per Stripe account (test first, then live):
 
 1. Apply `supabase/migrations/20261204000000_website_orders.sql` (it also creates the `checkout-logos` bucket).
-2. `STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mts` creates the products (fixed IDs from `src/lib/checkout/products.ts`), the Founding coupon, and the `FOUNDING` code. Prices aren't stored in Stripe; checkout sends them from the catalog.
+2. `STRIPE_SECRET_KEY=sk_test_... node scripts/stripe-setup.mts` creates the products (fixed IDs from `src/lib/checkout/products.ts`), the Founding coupon, and the `FOUNDINGSPARK` code, and turns off the old `FOUNDING` code. Prices aren't stored in Stripe; checkout sends them from the catalog.
 3. In Stripe, add a webhook endpoint at `https://www.foundryframe.com/api/stripe/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, and `invoice.payment_failed`. Set its signing secret as `STRIPE_WEBHOOK_SECRET`. Locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
 4. Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in Vercel. Without the secret key, checkout returns a friendly "email us" message.
+
+## Free Homepage Offer
+
+`/free-homepage` is the lead offer: home-service businesses see their homepage design before paying. The copy, monthly cap (`FREE_HOMEPAGE_SPOTS`) and rules live in `src/lib/site-facts.ts`; the form is the `free-homepage` funnel in `src/lib/funnels.ts`, with `/go/trades` as the ad and outreach version. Requests post to `/api/ad-lead` and appear in `/admin/leads`. Nothing enforces the cap automatically. After approval, send the client a `/checkout?package=spark` link, or a 50% invoice. Set `OUTREACH_POSTAL_ADDRESS` so generated outreach emails include a postal address. Outreach scripts are in `docs/outreach-playbook.md`.
 
 ## Founding Clients
 

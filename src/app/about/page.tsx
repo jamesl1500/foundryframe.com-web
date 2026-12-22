@@ -280,7 +280,7 @@ export default function AboutPage() {
             <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               James takes on a limited number of projects each quarter. If
               you&apos;re serious about growing your business, request a written
-              proposal before the next slot fills. No meetings required.
+              proposal before the next slot fills.
             </p>
             <div className="flex gap-4">
               <Link

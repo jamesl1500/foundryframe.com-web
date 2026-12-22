@@ -166,7 +166,7 @@ export const websitePackages: WebsitePackage[] = [
     headline: "Custom 5-page websites for small businesses",
     linkLabel: "5-page small business website from $1,500",
     metaTitle: "The Spark: 5-Page Website from $1,500",
-    metaDescription: `A custom, hand-coded 5-page website from $1,500 or $${SPARK_MONTHLY.monthly}/mo with $0 down. Buy online in about 10 minutes, no meetings. Mobile-first and SEO-ready.`,
+    metaDescription: `A custom, hand-coded 5-page website from $1,500 or $${SPARK_MONTHLY.monthly}/mo with $0 down. Buy online in about 10 minutes. Mobile-first and SEO-ready.`,
     intro:
       "Every Spark site is hand-coded with Next.js and React, the same stack we use on our largest builds. You get the speed, security, and clean code of a custom build at a price that makes sense for a business that's just getting started.",
     glance: [
@@ -178,7 +178,7 @@ export const websitePackages: WebsitePackage[] = [
     process: [
       {
         step: "Check out online",
-        description: `Send your business details, logo, and domain in one form and check out in about 10 minutes, paying up front or with ${SPARK_MONTHLY.name}. Want split payments or an honest second opinion first? Request a written proposal instead. No call needed.`,
+        description: `Send your business details, logo, and domain in one form and check out in about 10 minutes, paying up front or with ${SPARK_MONTHLY.name}. Home-service businesses can ask to see their homepage design first and pay after approving it. Want split payments? Request a written proposal.`,
       },
       {
         step: "Kickoff & questionnaire",
@@ -220,12 +220,12 @@ export const websitePackages: WebsitePackage[] = [
       },
       {
         title: SPARK_MONTHLY.name,
-        description: `Rather not pay up front? ${SPARK_MONTHLY_TEXT} Paying ${formatUsd(SPARK_PRICE)} up front is the lower total.`,
+        description: `Rather not pay up front? ${SPARK_MONTHLY_TEXT} Paying ${formatUsd(SPARK_PRICE)} outright covers the build only, so add hosting and care from ${formatUsd(SPARK_MONTHLY.after)}/mo when you compare the two.`,
       },
       ownership,
       {
         title: `Hosting on ${HOSTING_PROVIDER}`,
-        description: `Your Spark site is hosted on ${HOSTING_PROVIDER}, a fast, secure platform built for Next.js. Hosting comes with every Maintenance Plan (Steady is $99/mo, which also keeps your site updated, monitored, and backed up), and Spark Monthly includes it for the first year. You own the code, so the site can also move to your own hosting account.`,
+        description: `Your Spark site is hosted on ${HOSTING_PROVIDER}, a fast, secure platform built for Next.js. Hosting comes with every Maintenance Plan (Steady is $99/mo, which also keeps your site updated, monitored, and backed up), and Spark Monthly includes it. You own the code, so the site can also move to your own hosting account.`,
       },
       {
         title: "New: add Print Shop for $150",
@@ -250,7 +250,7 @@ export const websitePackages: WebsitePackage[] = [
       },
       {
         q: "How long does a Spark site take?",
-        a: "Most Spark projects launch in about 4–6 weeks from kickoff. The biggest variable is content: the sooner we have your text and photos, the sooner you go live. Your written proposal includes a specific timeline.",
+        a: "Plan on about 4–6 weeks from kickoff. The biggest variable is content: the sooner we have your text and photos, the sooner you go live. Your written proposal includes a specific timeline.",
       },
       {
         q: "Can I update the site myself?",
@@ -270,7 +270,7 @@ export const websitePackages: WebsitePackage[] = [
       },
       {
         q: "Where is my Spark site hosted?",
-        a: `On ${HOSTING_PROVIDER}. Hosting is included in every Maintenance Plan, from $99/mo for Steady, and in ${SPARK_MONTHLY.name} for the first year. You own the code, so you can also move it to your own hosting account.`,
+        a: `On ${HOSTING_PROVIDER}. Hosting is included in every Maintenance Plan, from $99/mo for Steady, and in ${SPARK_MONTHLY.name}. You own the code, so you can also move it to your own hosting account.`,
       },
       {
         q: "What happens after the 30-day support window?",
@@ -358,7 +358,7 @@ export const websitePackages: WebsitePackage[] = [
     headline: "Custom 10-page business websites with a CMS",
     linkLabel: "10-page business website with CMS from $2,500",
     metaTitle: "The Blueprint: Website with CMS from $2,500",
-    metaDescription: `Up to 10 custom pages with a CMS, blog, and GA4 tracking from $2,500, or $${websiteMonthlyRate(BLUEPRINT_PRICE, 24)}/mo with hosting included. Buy online, no meetings.`,
+    metaDescription: `Up to 10 custom pages with a CMS, blog, and GA4 tracking from $2,500, or $${websiteMonthlyRate(BLUEPRINT_PRICE, 24)}/mo with hosting included. Buy online.`,
     intro:
       "The Blueprint is where a website starts doing real business work. You get a design system built for your brand, a CMS so your team can update pages and publish articles without calling a developer, and the SEO and tracking work that turns the site into a measurable source of leads.",
     glance: [
@@ -422,7 +422,7 @@ export const websitePackages: WebsitePackage[] = [
     ],
     bundle: {
       name: "Velocity",
-      price: "From $3,500",
+      price: "From $5,500",
       pitch:
         "Need a brand to match? The Velocity launch bundle pairs The Blueprint with a full brand identity kit, an SEO audit and 90-day keyword strategy, competitor analysis, 3 months of maintenance, and Print Shop at no extra cost.",
     },
@@ -441,7 +441,7 @@ export const websitePackages: WebsitePackage[] = [
       },
       {
         q: "How long does a Blueprint site take?",
-        a: "Most Blueprint projects launch in 6–8 weeks from kickoff, depending on how many pages you need and how quickly content and feedback come in. Your written proposal includes a specific timeline.",
+        a: "Plan on 6–8 weeks from kickoff, depending on how many pages you need and how quickly content and feedback come in. Your written proposal includes a specific timeline.",
       },
       {
         q: "Do you write the blog posts?",
@@ -539,7 +539,7 @@ export const websitePackages: WebsitePackage[] = [
     headline: "Growth websites with e-commerce and integrations",
     linkLabel: "E-commerce & growth website from $3,500",
     metaTitle: "The Architect: Growth Website from $3,500",
-    metaDescription: `A 20-page growth website with e-commerce and CRM integrations from $3,500, or $${websiteMonthlyRate(ARCHITECT_PRICE, 24)}/mo with hosting included. Buy online, no meetings.`,
+    metaDescription: `A 20-page growth website with e-commerce and CRM integrations from $3,500, or $${websiteMonthlyRate(ARCHITECT_PRICE, 24)}/mo with hosting included. Buy online.`,
     intro:
       "At this level the website is tied into how you sell: your store, your CRM, your email list, and the search traffic you're trying to win. We plan all of it before we design any of it.",
     glance: [
@@ -607,7 +607,7 @@ export const websitePackages: WebsitePackage[] = [
     ],
     bundle: {
       name: "Ascend",
-      price: "From $4,750",
+      price: "From $8,500",
       pitch:
         "Ready to launch with demand behind it? The Ascend launch bundle adds full brand identity, a landing page and paid ad funnel, 3 months of social media management, 6 months of maintenance, and Print Shop at no extra cost.",
     },
@@ -631,7 +631,7 @@ export const websitePackages: WebsitePackage[] = [
       },
       {
         q: "How long does an Architect site take?",
-        a: "Most Architect projects launch in 8–12 weeks from kickoff. E-commerce catalogs and integrations are the biggest variables. Your written proposal includes a specific timeline.",
+        a: "Plan on 8–12 weeks from kickoff. E-commerce catalogs and integrations are the biggest variables. Your written proposal includes a specific timeline.",
       },
       {
         q: "How is The Architect different from The Monument?",

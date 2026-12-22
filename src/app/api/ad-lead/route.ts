@@ -13,6 +13,7 @@
  */
 
 import { Resend } from "resend";
+import { FREE_HOMEPAGE_TIMINGS } from "@/lib/ad-pages";
 import { getFunnel } from "@/lib/funnels";
 import { describeLeadSource } from "@/lib/lead-source";
 import { createLead } from "@/lib/leads/repository";
@@ -79,6 +80,13 @@ export async function POST(request: Request) {
     if (!name || !email || !business || !link) {
       return Response.json({ error: "Please fill in every required field." }, { status: 400 });
     }
+    /* The free-homepage form also asks what they do, where, and when. */
+    const trade = funnel.freeHomepage ? text(body.trade, 120) : "";
+    const towns = funnel.freeHomepage ? text(body.towns, 200) : "";
+    const timing = funnel.freeHomepage ? (FREE_HOMEPAGE_TIMINGS.find((option) => option === body.timing) ?? "") : "";
+    if (funnel.freeHomepage && (!trade || !towns || !timing)) {
+      return Response.json({ error: "Please fill in every required field." }, { status: 400 });
+    }
     if (!EMAIL_REGEX.test(email)) {
       return Response.json({ error: "Please enter a valid email." }, { status: 400 });
     }
@@ -97,7 +105,9 @@ export async function POST(request: Request) {
 
     const source = leadSourceFromRequest(request);
     const notes = [
-      `Inbound from the /go/${funnel.slug} ad page. Contact: ${name}.`,
+      funnel.freeHomepage
+        ? `FREE HOMEPAGE request (${funnel.slug} form). Contact: ${name}.\nTrade: ${trade}\nTowns: ${towns}\nTiming: ${timing}`
+        : `Inbound from the /go/${funnel.slug} ad page. Contact: ${name}.`,
       `Source: ${describeLeadSource(source)}`,
       note ? `Their note: ${note}` : "",
     ]
@@ -129,15 +139,16 @@ export async function POST(request: Request) {
         from: "Foundry Frame <noreply@foundryframe.com>",
         to: RECIPIENTS,
         replyTo: email,
-        subject: `Ad page lead: ${business} (${name})`,
+        subject: `${funnel.freeHomepage ? "Free homepage request" : "Ad page lead"}: ${business} (${name})`,
         html: `
-          <h2>New lead from /go/${esc(funnel.slug)}</h2>
-          <p>They asked for a short plan and a price by email.</p>
+          <h2>New lead from ${funnel.slug === "free-homepage" ? "/free-homepage" : `/go/${esc(funnel.slug)}`}</h2>
+          <p>${funnel.freeHomepage ? "They asked for a free homepage design. Reply within one business day to say whether there's a spot this month." : "They asked for a short plan and a price by email."}</p>
           <table style="border-collapse:collapse;width:100%;max-width:600px;">
             ${row("Name", name)}
             ${row("Email", email)}
             ${row("Business", business)}
             ${row("Online now", link)}
+            ${trade ? row("Trade", trade) + row("Towns", towns) + row("Timing", timing) : ""}
             ${phone ? row("Phone", phone) : ""}
             ${note ? row("Note", note) : ""}
           </table>

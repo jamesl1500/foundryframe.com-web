@@ -18,7 +18,7 @@ import SpinBadge from "@/components/motion/SpinBadge";
 import { PRINT_SHOP, PRINT_SHOP_INCLUDED_TEXT } from "@/lib/packages/print-shop";
 import { getWebsitePackage } from "@/lib/packages/website";
 import FoundingPriceTag from "@/components/FoundingPriceTag";
-import { ANY_BUDGET_TEXT, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
+import { FREE_HOMEPAGE_CTA, FREE_HOMEPAGE_HREF, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
 
 const pages = ["Home", "About", "Services", "Contact", "+1 your pick"];
 
@@ -56,7 +56,7 @@ export default function SparkSpotlight({
               included.
             </p>
             <FoundingPriceTag price={SPARK_PRICE} className="mt-4" />
-            <p className="mt-4 text-white/90">{ANY_BUDGET_TEXT}</p>
+            <p className="mt-4 text-white/90">Home-service business? See your homepage design before you pay anything.</p>
             <p className="mt-4 max-w-xl text-white/90 leading-relaxed">
               {spark.intro}
             </p>
@@ -114,11 +114,11 @@ export default function SparkSpotlight({
                 </Link>
               )}
               <Link
-                href="/contact"
-                data-track="Spark spotlight: get started"
+                href={FREE_HOMEPAGE_HREF}
+                data-track="Spark spotlight: free homepage"
                 className="btn btn-glass min-h-13 px-7 text-white border-white hover:bg-ink hover:text-white"
               >
-                {spark.cta}
+                {FREE_HOMEPAGE_CTA}
               </Link>
             </div>
           </div>

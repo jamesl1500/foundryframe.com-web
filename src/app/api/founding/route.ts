@@ -128,7 +128,7 @@ export async function POST(request: Request) {
             ${row("Business", business)}
             ${row("Current website", websiteUrl || "None")}
             ${row("Timeline", timeline)}
-            ${row("Budget", budgetRange)}
+            ${row("Payment", budgetRange)}
           </table>
           ${leadSourceEmailHtml(source)}
           ${applicationId ? `<p><a href="https://www.foundryframe.com/admin/founding">Open in the admin Founding Clients page</a></p>` : "<p><em>This application could not be saved to the admin page; this email is the only copy.</em></p>"}

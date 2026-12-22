@@ -120,7 +120,7 @@ describe("addonUnavailableReason", () => {
       else if (foundation.group === "website") expect(reason).toBeNull();
     }
     const quote = priceQuote(select({ foundationId: "velocity", addons: { print_shop: 1 } }));
-    expect(quote.oneTimeTotal).toBe(3500);
+    expect(quote.oneTimeTotal).toBe(5500);
     expect(quote.lines.map((line) => line.label)).not.toContain("Print Shop");
   });
 
@@ -175,7 +175,7 @@ describe("payment plans", () => {
     expect(quote.oneTimeTotal).toBe(0);
     expect(quote.monthlyTotal).toBe(149);
     expect(quote.hasFloorPrices).toBe(false);
-    expect(quote.committedTotal).toBe(1788);
+    expect(quote.committedTotal).toBe(3576);
   });
 
   it("doesn't charge Steady twice on Spark Monthly, and charges only the upgrade for Active", () => {
@@ -190,7 +190,7 @@ describe("payment plans", () => {
   it("keeps one-time add-ons one-time on Spark Monthly", () => {
     const quote = priceQuote(select({ paymentPlan: "spark_monthly", addons: { seo_audit: 1 } }));
     expect(quote.oneTimeTotal).toBe(800);
-    expect(quote.committedTotal).toBe(800 + 1788);
+    expect(quote.committedTotal).toBe(800 + 3576);
   });
 
   it("describes the split and after-design schedules", () => {

@@ -16,7 +16,8 @@ import {
   WEBSITE_PAYMENT_TEXT,
   BUSINESS_HOURS_LINES,
   CLIENT_PORTAL,
-  ANY_BUDGET_TEXT,
+  FREE_HOMEPAGE_RULES,
+  FREE_HOMEPAGE_TEXT,
   FOUNDING_OFFER_TEXT,
   FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
@@ -32,6 +33,12 @@ export const SITE_KNOWLEDGE = `
 # Foundry Frame
 
 Foundry Frame is a founder-led web design studio in Lorain, Ohio, founded in 2026 by James Latten (Founder & Lead Designer). Its main offer is custom, hand-coded websites for small businesses, with branding, print, maintenance, and marketing available alongside. James runs every project himself: there are no account managers or hand-offs. Nearly all work can be done remotely, so it serves clients across Ohio, the United States, and internationally.
+
+## Lead offer: see your homepage before you pay (/free-homepage)
+${FREE_HOMEPAGE_TEXT} ${FREE_HOMEPAGE_RULES} It's for home-service businesses (contractors, landscapers, cleaners, roofers, plumbers, detailers and other trades) in Northeast Ohio. Other local businesses can apply and are considered if a spot is open. Point home-service businesses here first. Never promise that a spot is available: James confirms within one business day.
+
+## Referral partners (/partners)
+Anyone who introduces a new client earns $150 within 30 days of that client's site launching. Full rules are on the page.
 
 ## Contact
 - Phone: (216) 889-7822 (link: tel:+12168897822)
@@ -52,10 +59,10 @@ Foundry Frame is a founder-led web design studio in Lorain, Ohio, founded in 202
 - Advertising (/services/advertising): campaign strategy, PPC and search, social ads, analytics.
 - Digital Strategy (/services/strategy): market research, content strategy, conversion optimization, quarterly reviews.
 
-Process (no meetings required): 1) Pick and check out: the client builds a package, sends their logo and business details in one form, and pays online in full or monthly, in about 10 minutes (custom projects like The Monument get a written proposal instead). 2) Kickoff: James reaches out in writing within one business day to confirm details and reserve the build slot. 3) Build with written updates: progress is tracked in the client's Binx portal (${CLIENT_PORTAL.url}), and design reviews come as short recorded screen walkthroughs instead of calls. 4) Approve and launch: the client signs off in the portal and the site goes live. Nothing moves forward without the client's sign-off. Anyone who prefers to talk can book an optional ${OPTIONAL_CALL_MINUTES}-minute call, but it's never required.
+Process (by phone or fully online, whichever the client prefers): 1) Pick and check out: the client builds a package, sends their logo and business details in one form, and pays online in full or monthly, in about 10 minutes (custom projects like The Monument get a written proposal instead). 2) Kickoff: James reaches out in writing within one business day to confirm details and reserve the build slot. 3) Build with written updates: progress is tracked in the client's Binx portal (${CLIENT_PORTAL.url}), and design reviews come as short recorded screen walkthroughs instead of calls. 4) Approve and launch: the client signs off in the portal and the site goes live. Nothing moves forward without the client's sign-off. Anyone who prefers to talk can book an optional ${OPTIONAL_CALL_MINUTES}-minute call, but it's never required.
 
 ## Website Packages (/packages/website)
-1. The Spark, starting at $1,500. For new businesses, freelancers, consultants, local service providers. Up to 5 custom pages, mobile-responsive, contact form with email notifications, Google Maps, on-page SEO foundations, basic Google Analytics, 2 revision rounds, 30-day post-launch support. Ways to pay: $1,500 up front is the lowest total, and can be split into ${sparkSplitText()}. Or ${SPARK_MONTHLY.name}: ${SPARK_MONTHLY_TEXT}
+1. The Spark, starting at $1,500. For new businesses, freelancers, consultants, local service providers. Up to 5 custom pages, mobile-responsive, contact form with email notifications, Google Maps, on-page SEO foundations, basic Google Analytics, 2 revision rounds, 30-day post-launch support. Ways to pay: $1,500 for the build, with hosting and care separate from $99/mo, split into ${sparkSplitText()}. Or ${SPARK_MONTHLY.name}: ${SPARK_MONTHLY_TEXT}
 2. The Blueprint, starting at $2,500 (recommended for most established businesses). For established small businesses and growing brands. Up to 10 custom pages, custom design system, CMS so you can edit your own content, blog or resources section, advanced on-page SEO and speed optimization, GA4 with conversion tracking, recorded CMS training, 3 revision rounds.
 3. The Architect, starting at $3,500. For growth-stage companies and e-commerce brands. Up to 20 pages plus a library of reusable custom page sections, e-commerce on the client's choice of platform (our custom e-commerce solution, which we recommend so the store, site, and integrations all stay together in one system, a Shopify store, or WordPress), CRM integration (HubSpot, Salesforce), email platform connection (Mailchimp, Klaviyo), custom animations, Core Web Vitals work targeting 90+ Lighthouse, technical SEO audit and content strategy brief, 4 revision rounds managed directly by James, 3-month post-launch check-in.
 4. The Monument, custom pricing. Enterprise engagement: no page limits, multi-language and multi-location, custom API integrations (ERP, CRM, POS, booking), WCAG 2.1 AA accessibility, one point of contact (James) for the whole engagement, unlimited revisions within scope, 6-month priority support retainer. Scoped in a discovery session.
@@ -77,8 +84,8 @@ Foundry Frame offers Print Shop services with every package. Every launch bundle
 ## Launch Bundles (/packages/launch)
 Brand launch bundles that start a brand from scratch: logo suite, colors, fonts, icons, social cover photos, and templates, then a website or Shopify store, hosting, a print kit, and maintenance, in one engagement, one team, one timeline. Every bundle can be built as a Shopify store instead of a website (Shopify's monthly plan is paid to Shopify). Each bundle has its own page: /packages/launch/ignite, /packages/launch/velocity, /packages/launch/ascend, /packages/launch/apex.
 1. Ignite, starting at $2,500. Logo suite (3 concepts, 2 revision rounds; primary, secondary, icon mark, favicon), brand starter kit (color palette, 2 brand fonts, 6 custom icons, tagline, email signature, one-page brand sheet), The Spark 5-page website or a Shopify Launch store, social profiles with custom cover photos on up to 3 platforms, the Print Starter kit, domain and hosting setup, 1 month of Steady maintenance.
-2. Velocity, starting at $3,500 (recommended). Full brand identity (logo suite from 4 concepts, colors, typography, 12 custom icons, brand guidelines PDF), positioning, tagline and brand voice, cover photos for 5 social platforms, 10 social post templates, letter and invoice templates, one signage design, The Blueprint 10-page website with CMS or a Shopify Growth store, the Print Pro kit, SEO audit plus 90-day keyword strategy, GA4 and Search Console setup, competitor analysis of the top 5 competitors, 3 months of Active maintenance.
-3. Ascend, starting at $4,750. Complete brand system (logo suite from 5 concepts, positioning and voice, 20 custom icons, style guide with photo direction), packaging or label design for up to 3 products, 3 signage designs, a pitch deck template, 20 social post templates, The Architect 20-page growth website or a Shopify Growth store with custom sections, the Print Complete kit, landing page plus paid ad funnel (Google or Meta), 3 months of social media management (3 platforms, 12 posts/month), ad campaign setup and first-month optimization, monthly reporting, 6 months of Active maintenance.
+2. Velocity, starting at $5,500 (recommended). Full brand identity (logo suite from 4 concepts, colors, typography, 12 custom icons, brand guidelines PDF), positioning, tagline and brand voice, cover photos for 5 social platforms, 10 social post templates, letter and invoice templates, one signage design, The Blueprint 10-page website with CMS or a Shopify Growth store, the Print Pro kit, SEO audit plus 90-day keyword strategy, GA4 and Search Console setup, competitor analysis of the top 5 competitors, 3 months of Active maintenance.
+3. Ascend, starting at $8,500, by written proposal only. Complete brand system (logo suite from 5 concepts, positioning and voice, 20 custom icons, style guide with photo direction), packaging or label design for up to 3 products, 3 signage designs, a pitch deck template, 20 social post templates, The Architect 20-page growth website or a Shopify Growth store with custom sections, the Print Complete kit, landing page plus paid ad funnel (Google or Meta), 3 months of social media management (3 platforms, 12 posts/month), ad campaign setup and first-month optimization, monthly reporting, 6 months of Active maintenance.
 4. Apex, custom pricing (scoped after a discovery workshop). The Monument enterprise website or a custom Shopify theme, the Print Complete kit plus custom runs, a custom web application feature or client portal, brand strategy workshop, 6 months of SEO, 3 months of paid ads management (Google and Meta), 12 months of Elite maintenance, quarterly strategy reviews with James.
 
 ## Maintenance Plans (/packages/maintenance)
@@ -100,7 +107,7 @@ Every plan includes hosting: on Vercel for Next.js sites, on AWS for WordPress s
 - Hosting: ${HOSTING_TEXT} ${WORDPRESS_HOSTING_TEXT} Spark Monthly also includes hosting. Clients own their code, so a site can move to their own hosting account.
 - Payments: The Spark has its own options (split payments or ${SPARK_MONTHLY.name}, see above). ${WEBSITE_PAYMENT_TEXT} Custom projects (The Monument, Apex) are typically 50% upfront and 50% on completion; larger projects can use milestone payments. Bank transfer, credit card, and check are accepted.
 - Online checkout: ${CHECKOUT_TEXT} Point people to the [package builder](/packages/builder) to build and check out, or to [checkout](/checkout) directly.
-- Budget: ${ANY_BUDGET_TEXT} Say this whenever someone worries about cost or says a price is too high.
+- Budget: when someone worries about cost, mention ${SPARK_MONTHLY.name} ($0 down) and, for home-service businesses, the free homepage offer. Don't offer discounts or say prices are negotiable.
 - Retainers: monthly retainers are available for ongoing social media, content, and marketing support, usually at better rates than project pricing.
 - Ownership: after full payment the client owns all final deliverables, including logos, designs, and code. Foundry Frame may show the work in its portfolio unless agreed otherwise.
 - Support after launch: every website package includes a post-launch support window (30 days on The Spark, up to a 6-month retainer on The Monument), then Maintenance Plans or as-needed work.
@@ -109,16 +116,16 @@ Every plan includes hosting: on Vercel for Next.js sites, on AWS for WordPress s
 - Industries: fitness, fashion, real estate, hospitality, healthcare, technology, automotive, construction, food and beverage, e-commerce, and more.
 
 ## Founding Client offer (/founding)
-Foundry Frame is new (founded 2026) and is taking its first clients: ${FOUNDING_SPOTS_OPEN} Founding Client spots this quarter.
-- The offer: ${FOUNDING_OFFER_TEXT}. Bundle examples: Ignite $2,500 becomes $2,000, Velocity $3,500 becomes $2,800, Ascend $4,750 becomes $3,800; on Apex the discount comes off the scoped quote. The Blueprint, Architect, and Monument on their own are at regular prices.
-- Design-approval guarantee: if they don't love the homepage design after two revision rounds, they can walk away before approving it and get a full refund of everything paid. This applies to every client, founding or not.
-- Payment: the $${FOUNDING_SPARK_PRICE.toLocaleString("en-US")} can be paid in ${sparkSplitText(FOUNDING_SPARK_PRICE)}. Launch bundles can be split into 2 to 4 payments.
+Foundry Frame is new (founded 2026) and has ${FOUNDING_SPOTS_OPEN} Founding Client spots for home-service businesses.
+- The offer: ${FOUNDING_OFFER_TEXT}. Everything else, including launch bundles, is at regular prices.
+- Design-approval guarantee: if they don't love the homepage design after two revision rounds, they can walk away before approving it and owe nothing (or get a full refund of anything paid). This applies to every client, founding or not.
+- Payment: the $${FOUNDING_SPARK_PRICE.toLocaleString("en-US")} can be paid in ${sparkSplitText(FOUNDING_SPARK_PRICE)}.
 - In return: a case study (permission to show the new site, their logo, and before-and-after numbers, plus a few written answers about the project).
 - Reviews are never part of the deal. After launch Foundry Frame asks every client, founding or not, for an honest Google review, with nothing offered in exchange.
 Apply with the short form at /founding.
 
 ## Past work
-The case studies on /case-studies (Syllaplan and PrereqPilot) are Foundry Frame's own in-house products, not client projects. Be upfront about that if asked about past clients.
+The case studies on /case-studies are labeled. Coco's Couture Candy Co. is a client project. The rest (including Wexley, Binx Portal, Swathbook, Latten Lawncare, Clean Lab Detailing, Syllaplan, PrereqPilot and Scriverly) are Foundry Frame's own in-house projects, not client work. Be upfront about that if asked about past clients.
 
 ## Other pages
 - All packages overview: /packages

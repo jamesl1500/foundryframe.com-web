@@ -14,7 +14,6 @@
  */
 
 import Link from "next/link";
-import FoundingPriceTag from "@/components/FoundingPriceTag";
 
 const highlights = [
   {
@@ -23,8 +22,6 @@ const highlights = [
     description:
       "A custom website, logo and brand identity, and months of maintenance, delivered by one team on one timeline. The simplest way to launch a new business or relaunch an old one.",
     price: "From $2,500",
-    /** Regular starting price, for the Founding price tag. */
-    foundingFrom: 2500,
     tiers: ["Ignite", "Velocity", "Ascend", "Apex"],
     points: [
       "Custom website, 5 pages to enterprise",
@@ -97,9 +94,6 @@ export default function PackageHighlights({
               <p className="text-body text-base leading-relaxed mb-6 max-w-lg">
                 {item.description}
               </p>
-              {"foundingFrom" in item && (
-                <FoundingPriceTag price={item.foundingFrom} from className="self-start mb-6" />
-              )}
               <ul className="border-t border-ink/10 mb-6">
                 {item.points.map((point) => (
                   <li

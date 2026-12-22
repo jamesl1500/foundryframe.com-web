@@ -375,20 +375,22 @@ Return strict JSON with this exact shape:
 }
 
 Rules:
-- Plain text body, 120-180 words, short paragraphs separated by blank lines. No markdown, no bullet symbols other than "-".
+- Plain text body, 90-140 words before the signature, short paragraphs separated by blank lines. No markdown, no bullet symbols other than "-".
 - Greet the contact by first name if one is given, otherwise the company.
 - Open with one genuine strength of their current site, then name 2-3 specific issues from the audit in plain language a business owner understands, and why each costs them customers.
 ${
   args.page
     ? "- Mention we put together a free concept page showing how their site could look and perform, and include the preview link on its own line exactly as given.\n"
     : ""
-}- End with a low-pressure next step that needs no meeting: reply to this email and we'll send a written proposal. Mention that a 15-minute call is available only if they'd rather talk.
+}- End with this offer, in your own words: James will design their new homepage before they pay anything; if they don't love it, they owe nothing. The next step is to reply to this email, or call or text if they'd rather talk. Do not promise a spot or a delivery date.
+- After the signature, on its own line, write exactly: ${process.env.OUTREACH_POSTAL_ADDRESS || "[ADD POSTAL ADDRESS BEFORE SENDING]"}
+- After that, on its own line, write exactly: Not interested? Reply "no thanks" and I won't email again.
 - Sign off as:
 James Latten
 Foundry Frame
 (216) 889-7822 | jlatten@foundryframe.com
 - Subject under 60 characters, specific to their business, no clickbait or all caps.
-- Do not invent metrics, prices, guarantees, or facts not in the supplied data. Do not mention the numeric audit score.`;
+- Apart from the homepage offer above, do not invent metrics, prices, guarantees, or facts not in the supplied data. Do not mention the numeric audit score.`;
 
   const message = await anthropic.messages.create({
     model: DEFAULT_MODEL,
