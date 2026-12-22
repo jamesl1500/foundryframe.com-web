@@ -11,3 +11,6 @@
 
 /** Every ad landing page lives under this path. */
 export const AD_PAGE_PREFIX = "/go/";
+
+/** Launch-timing choices on the free-homepage form, shared with /api/ad-lead. */
+export const FREE_HOMEPAGE_TIMINGS = ["As soon as possible", "Before spring", "In the next 3 to 6 months", "Just looking for now"] as const;

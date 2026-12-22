@@ -21,7 +21,7 @@ import {
 } from "@/lib/package-builder/catalog";
 import type { QuoteSheet } from "@/lib/package-builder/quote-sheet";
 import { checkoutEligibility, encodeSelection } from "@/lib/checkout/plan";
-import { ANY_BUDGET_TEXT, CHECKOUT_CTA_LABEL, CHECKOUT_HREF, CHECKOUT_REFUND_TEXT, OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
+import { CHECKOUT_CTA_LABEL, CHECKOUT_HREF, CHECKOUT_REFUND_TEXT, FREE_HOMEPAGE_CTA, FREE_HOMEPAGE_HREF, OPTIONAL_CALL_LABEL } from "@/lib/site-facts";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -511,7 +511,7 @@ export default function PackageBuilder() {
               <p className="text-xs uppercase tracking-[0.3em] text-ink mb-1">
                 How do you want to pay for {foundation?.name}?
               </p>
-              <p className="text-sm text-body mb-4">{ANY_BUDGET_TEXT}</p>
+              <p className="text-sm text-body mb-4">Pick what suits your cash flow. The site is the same either way.</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {payOptions.map((plan) => (
                   <OptionCard
@@ -728,6 +728,13 @@ export default function PackageBuilder() {
               >
                 Not ready? Get a free quote sheet instead
               </a>
+            </>
+          ) : quote.paymentPlan === "after_design" ? (
+            <>
+              <a href={FREE_HOMEPAGE_HREF} data-track="Builder: free homepage" className="btn btn-primary mt-6 flex text-center">
+                {FREE_HOMEPAGE_CTA}
+              </a>
+              {!eligibility.ok && <p className="mt-3 text-xs text-muted text-center">{eligibility.reason}</p>}
             </>
           ) : (
             <>

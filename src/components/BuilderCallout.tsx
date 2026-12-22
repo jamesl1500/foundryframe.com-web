@@ -28,7 +28,7 @@ export default function BuilderCallout({ trackLabel }: Readonly<{ trackLabel: st
             </h2>
             <p className="mt-5 text-body leading-relaxed max-w-md">
               Built for busy owners: pick what your business needs, send your details once, and check out online,
-              paying in full or monthly. Not ready to buy? Get an itemized quote sheet instead. No meetings either way.
+              paying in full or monthly. Not ready to buy? Get an itemized quote sheet instead.
             </p>
             <Link
               href={BUILDER_HREF}

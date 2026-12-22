@@ -1,35 +1,50 @@
 import { describe, expect, it } from "vitest";
 import { buildCheckoutPlan, checkoutEligibility, decodeSelection, encodeSelection } from "@/lib/checkout/plan";
-import { STRIPE_PRODUCTS } from "@/lib/checkout/products";
+import { FOUNDING_COUPON, STRIPE_PRODUCTS } from "@/lib/checkout/products";
 import {
   findFoundation,
+  formatUsd,
   monthlyTermFor,
   parseSelection,
   paymentPlansFor,
   priceQuote,
   type PackageSelection,
 } from "@/lib/package-builder/catalog";
-import { ARCHITECT_PRICE, BLUEPRINT_PRICE, SPARK_MONTHLY, STEADY_CARE_MONTHLY } from "@/lib/site-facts";
+import { FOUNDING_BUDGETS } from "@/lib/founding/options";
+import {
+  ARCHITECT_PRICE,
+  BLUEPRINT_PRICE,
+  FOUNDING_DISCOUNT_PERCENT,
+  FOUNDING_ENDS,
+  FOUNDING_SPARK_MONTHLY,
+  FOUNDING_SPARK_PRICE,
+  FOUNDING_SPOTS_OPEN,
+  SPARK_MONTHLY,
+  STEADY_CARE_MONTHLY,
+} from "@/lib/site-facts";
 
 const base: PackageSelection = { foundationId: "blueprint", maintenanceId: null, marketingId: null, addons: {}, paymentPlan: "standard" };
 const pick = (patch: Partial<PackageSelection>): PackageSelection => ({ ...base, ...patch });
 
 describe("checkout eligibility", () => {
   it("allows fixed-price websites and bundles", () => {
-    for (const foundationId of ["spark", "blueprint", "architect", "ignite", "velocity", "ascend"]) {
+    for (const foundationId of ["spark", "blueprint", "architect", "ignite", "velocity"]) {
       expect(checkoutEligibility(pick({ foundationId })).ok, foundationId).toBe(true);
     }
   });
 
   it("sends custom and proposal-only packages to a proposal", () => {
-    for (const foundationId of ["monument", "apex", "none"]) {
+    for (const foundationId of ["monument", "ascend", "apex", "none"]) {
       expect(checkoutEligibility(pick({ foundationId })).ok, foundationId).toBe(false);
     }
     expect(checkoutEligibility(pick({ marketingId: "presence" })).ok).toBe(false);
     expect(checkoutEligibility(pick({ addons: { ecommerce: 1 } })).ok).toBe(false);
     expect(checkoutEligibility(pick({ addons: { social_media: 1 } })).ok).toBe(false);
     expect(checkoutEligibility(pick({ foundationId: "spark", paymentPlan: "split" })).ok).toBe(false);
-    expect(checkoutEligibility(pick({ foundationId: "spark", paymentPlan: "after_design" })).ok).toBe(false);
+    expect(checkoutEligibility(pick({ foundationId: "spark", paymentPlan: "after_design" }))).toMatchObject({
+      ok: false,
+      reason: expect.stringMatching(/free homepage/),
+    });
   });
 
   it("ignores add-ons that the package already includes", () => {
@@ -63,7 +78,7 @@ describe("monthly plans", () => {
   });
 
   it("keeps Spark Monthly at its published numbers", () => {
-    expect(monthlyTermFor("spark_monthly", "spark")).toMatchObject({ months: 12, rate: SPARK_MONTHLY.monthly, care: SPARK_MONTHLY.after, installment: 50 });
+    expect(monthlyTermFor("spark_monthly", "spark")).toMatchObject({ months: 24, rate: SPARK_MONTHLY.monthly, care: SPARK_MONTHLY.after, installment: 50 });
   });
 
   it("only offers monthly terms where they apply", () => {
@@ -79,6 +94,19 @@ describe("monthly plans", () => {
     const plan = buildCheckoutPlan(pick({ paymentPlan: "monthly_24", maintenanceId: "active" }))!;
     expect(quote.monthlyTotal).toBe(plan.monthly);
     expect(quote.committedTotal).toBe(204 * 24);
+  });
+});
+
+describe("founding coupon", () => {
+  it("discounts The Spark only, on the terms the site states", () => {
+    const discounted = Object.entries(STRIPE_PRODUCTS).filter(([, product]) => product.founding).map(([key]) => key);
+    expect(discounted).toEqual(["spark"]);
+    expect(FOUNDING_COUPON.percentOff).toBe(FOUNDING_DISCOUNT_PERCENT);
+    expect(FOUNDING_SPOTS_OPEN).toBeLessThanOrEqual(FOUNDING_COUPON.maxRedemptions);
+    const ends = new Date(FOUNDING_COUPON.redeemBy).toLocaleDateString("en-US", { timeZone: "America/New_York", dateStyle: "long" });
+    expect(ends).toBe(FOUNDING_ENDS);
+    expect(FOUNDING_BUDGETS[0]).toContain(formatUsd(FOUNDING_SPARK_PRICE));
+    expect(FOUNDING_BUDGETS[1]).toContain(`${formatUsd(FOUNDING_SPARK_MONTHLY)}/mo`);
   });
 });
 

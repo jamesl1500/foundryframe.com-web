@@ -11,11 +11,15 @@
  *   3. The studio: one statement, what we build / who we build for
  *   4. Selected work: case studies from the CMS (demo sites until then)
  *   5. Services: stacked panels (lib/home-content.ts)
- *   6. Website packages as a simple price list
+ *   6. Three ways to buy (components/OfferChoices)
  *   7. Meet James
  *   8. How we work
  *   9. Kind words: Google reviews
- *  10. A contact form to start a project
+ *  10. Free website audit
+ *  11. A contact form to start a project
+ *
+ * The lead offer (see your homepage before you pay, /free-homepage) sits in
+ * the hero and in its own band under the image strip.
  *
  * Prices come from lib/packages and site-facts.
  *
@@ -25,6 +29,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import AuditCallout from "@/components/AuditCallout";
 import ContactForm from "@/components/ContactForm";
 import { BrowserDemo, PhoneDemo } from "@/components/DemoSiteMockups";
 import HowWeWork from "@/components/HowWeWork";
@@ -32,6 +37,7 @@ import FadeIn from "@/components/motion/FadeIn";
 import Image from "next/image";
 import ImageStrip from "@/components/ImageStrip";
 import Marquee from "@/components/motion/Marquee";
+import OfferChoices from "@/components/OfferChoices";
 import WorkCard from "@/components/WorkCard";
 import { BOOKING_URL } from "@/lib/analytics";
 import { getPublishedCaseStudies } from "@/lib/cms/public-data";
@@ -39,6 +45,12 @@ import { CAPABILITIES, HERO_PRIMARY_CTA, IMAGE_STRIP, TICKER_ITEMS } from "@/lib
 import { getWebsitePackage, websitePackages } from "@/lib/packages/website";
 import {
   BUILDER_HREF,
+  FREE_HOMEPAGE_CTA,
+  FREE_HOMEPAGE_HREF,
+  FREE_HOMEPAGE_SPOTS,
+  FREE_HOMEPAGE_STEPS,
+  PHONE_HREF,
+  PHONE_PROMPT,
   SPARK_MONTHLY,
   GOOGLE_REVIEWS,
   HOSTING_PROVIDER,
@@ -60,11 +72,11 @@ const timelineWeeks = websitePackages.flatMap((pkg) =>
 );
 /** Fastest to slowest priced tier, e.g. "4–12". */
 const launchWeeksRange = `${Math.min(...timelineWeeks)}–${Math.max(...timelineWeeks)}`;
-const shareDescription = `Custom websites from $${SPARK_PRICE.toLocaleString("en-US")} or $${SPARK_MONTHLY.monthly}/mo, bought online in about 10 minutes. The Spark goes live in ${sparkTimeline}. No meetings required.`;
+const shareDescription = `Custom websites from $${SPARK_PRICE.toLocaleString("en-US")} or $${SPARK_MONTHLY.monthly}/mo. Home-service businesses can see their homepage design before paying. The Spark goes live in ${sparkTimeline}.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Foundry Frame | Ohio Web Design & Branding Agency" },
-  description: `Ohio web design for busy small business owners. Custom websites from $${SPARK_PRICE.toLocaleString("en-US")} or $${SPARK_MONTHLY.monthly}/mo: pick a package, send one form, and check out online. No meetings.`,
+  description: `Ohio web design for contractors, trades and local businesses. Custom websites from $${SPARK_PRICE.toLocaleString("en-US")} or $${SPARK_MONTHLY.monthly}/mo. See your homepage before you pay.`,
   alternates: {
     canonical: "/",
   },
@@ -146,20 +158,21 @@ export default async function Home() {
 
           <div className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <p className="lg:col-span-5 text-lg sm:text-xl leading-relaxed text-body">
-              Custom websites, logos and print for small businesses, made by a
-              real person you can talk to. Pick a package, fill out one form,
-              and check out online.
+              Custom websites for contractors, landscapers, cleaners and other
+              local businesses. See your new homepage before you pay a dollar.
+              Love it, and it&apos;s ${SPARK_MONTHLY.monthly}/mo or {spark.price}. Don&apos;t, and
+              you owe nothing.
             </p>
             <div className="lg:col-span-6 lg:col-start-7 flex flex-col gap-2 sm:flex-row lg:justify-end [&>*]:whitespace-nowrap">
               <Link href={HERO_PRIMARY_CTA.href} data-track="Home hero: start a project" className="btn btn-primary min-h-14 px-7 text-base">
                 {HERO_PRIMARY_CTA.label} <span aria-hidden="true">&rarr;</span>
               </Link>
               <Link
-                href={`/packages/website/${spark.slug}`}
-                data-track="Home hero: The Spark"
+                href="/pricing"
+                data-track="Home hero: pricing"
                 className="btn btn-glass min-h-14 px-7 text-base"
               >
-                Websites from {spark.price}
+                See pricing
               </Link>
             </div>
           </div>
@@ -185,6 +198,39 @@ export default async function Home() {
             separator={<span className="mx-6 sm:mx-10 text-molten text-3xl sm:text-5xl">/</span>}
             items={TICKER_ITEMS.map((item) => <span key={item}>{item}</span>)}
           />
+        </div>
+      </section>
+
+      {/* =============================================
+          THE LEAD OFFER — see your homepage first
+          ============================================= */}
+      <section aria-labelledby="free-homepage-heading" className="pt-24 lg:pt-32">
+        <div className={WRAP}>
+          <div className="rounded-panel border border-line bg-molten-soft p-7 sm:p-12 lg:p-16">
+            <span className="eyebrow">For home-service businesses</span>
+            <h2 id="free-homepage-heading" className="mt-5 max-w-4xl font-heading font-bold text-ink text-4xl sm:text-6xl leading-[1] tracking-[-0.035em]">
+              See it first. <em className="serif-accent text-molten-deep">Then decide.</em>
+            </h2>
+            <ol className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-ink/15 pt-8">
+              {FREE_HOMEPAGE_STEPS.map((step, i) => (
+                <li key={step.title}>
+                  <h3 className="font-heading text-xl font-bold text-ink">
+                    {i + 1}. {step.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-body">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href={FREE_HOMEPAGE_HREF} data-track="Home offer: free homepage" className="btn btn-primary min-h-14 px-7 text-base">
+                {FREE_HOMEPAGE_CTA} <span aria-hidden="true">&rarr;</span>
+              </Link>
+              <a href={PHONE_HREF} data-track="Home offer: phone" className={TEXT_LINK}>
+                {PHONE_PROMPT}
+              </a>
+              <span className="text-base text-body">{FREE_HOMEPAGE_SPOTS} businesses a month. No card needed.</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -216,8 +262,8 @@ export default async function Home() {
             <div>
               <p className="eyebrow">Who we build for</p>
               <p className="mt-4 text-base leading-relaxed text-body">
-                Busy owners across Ohio and beyond: contractors, cafés, salons,
-                makers and the people who keep their towns running.
+                Home-service businesses first: contractors, landscapers,
+                cleaners and trades. Shops, cafés and salons are welcome too.
               </p>
             </div>
             <div className="lg:col-span-2 flex lg:justify-end items-start">
@@ -337,56 +383,20 @@ export default async function Home() {
             </div>
             <div className="lg:col-span-4">
               <p className="text-body text-lg leading-relaxed">
-                Every site is designed from scratch and hand-coded. Start small
-                with The Spark and grow from there.
+                Every site is designed from scratch and hand-coded. Three
+                choices, with the full price list one click away.
               </p>
-              <Link href="/packages/website" className={`mt-4 inline-block ${TEXT_LINK}`}>
-                Compare all packages &rarr;
+              <Link href="/pricing" className={`mt-4 inline-block ${TEXT_LINK}`}>
+                See every price &rarr;
               </Link>
             </div>
           </FadeIn>
 
-          <ul className="border-t border-ink">
-            {websitePackages.map((pkg, i) => {
-              const featured = pkg.slug === "spark";
-              return (
-                <li key={pkg.slug}>
-                  <Link
-                    href={`/packages/website/${pkg.slug}`}
-                    data-track={`Home packages: ${pkg.name}`}
-                    className={`group grid grid-cols-12 items-baseline gap-x-4 gap-y-2 border-b border-line px-1 py-7 sm:py-9 transition-colors sm:px-4 ${
-                      featured ? "bg-molten-soft" : "hover:bg-paper"
-                    }`}
-                  >
-                    <span className="col-span-2 sm:col-span-1 font-mono text-xs text-muted">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="col-span-10 sm:col-span-6">
-                      <span className="block font-heading text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-ink transition-transform duration-500 group-hover:translate-x-2">
-                        {pkg.name}
-                        {pkg.badge && (
-                          <span className="ml-3 align-middle font-mono text-[11px] font-normal uppercase tracking-[0.06em] text-molten-deep">
-                            {pkg.badge}
-                          </span>
-                        )}
-                      </span>
-                      <span className="mt-1 block text-base text-body">{pkg.headline}</span>
-                    </span>
-                    <span className="col-span-6 col-start-3 sm:col-start-auto sm:col-span-3 font-mono text-xs uppercase tracking-[0.06em] text-muted">
-                      Live in {pkg.timeline}
-                    </span>
-                    <span className="col-span-4 sm:col-span-2 text-right font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
-                      {pkg.price}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <OfferChoices trackLabel="Home packages" />
           <p className="mt-10 max-w-3xl text-base leading-relaxed text-body">
-            Hosted on {HOSTING_PROVIDER}. Need a logo and print too? See{" "}
-            <Link href="/packages/launch" className="font-medium text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
-              Launch Bundles
+            Hosted on {HOSTING_PROVIDER}. Starting a brand-new business? See{" "}
+            <Link href="/packages/launch/ignite" className="font-medium text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
+              Ignite, with a logo and print included
             </Link>
             , or{" "}
             <Link href={BUILDER_HREF} className="font-medium text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
@@ -477,6 +487,11 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <AuditCallout
+        heading="Already have a website? See how it scores."
+        body="Enter your address and get your speed, search and design score in about a minute. It's free, with a list of what to fix first."
+      />
 
       {/* =============================================
           START A PROJECT (CONTACT FORM)

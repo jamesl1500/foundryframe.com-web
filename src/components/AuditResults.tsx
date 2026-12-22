@@ -12,6 +12,7 @@
 "use client";
 
 import Link from "next/link";
+import { FREE_HOMEPAGE_CTA, FREE_HOMEPAGE_HREF } from "@/lib/site-facts";
 import { motion } from "framer-motion";
 import type { AuditRead } from "@/lib/audit/types";
 import {
@@ -207,16 +208,17 @@ export default function AuditResults({ audit }: { audit: AuditRead }) {
 
       <div className="glass rounded-card p-8 text-center">
         <p className="text-ink font-heading font-bold text-2xl mb-2">
-          Ready to fix what&apos;s holding your site back?
+          Want to see your homepage fixed?
         </p>
         <p className="text-body text-sm mb-6">
-          Tell us what you need and get a written plan for the fastest path to a better-performing website. No call needed.
+          James can design you a new homepage before you pay anything. Love it, and we build the rest. Don&apos;t, and you owe nothing.
         </p>
         <Link
-          href="/contact#start"
+          href={FREE_HOMEPAGE_HREF}
+          data-track="Audit results: free homepage"
           className="btn btn-primary"
         >
-          Request a proposal
+          {FREE_HOMEPAGE_CTA}
         </Link>
       </div>
     </div>

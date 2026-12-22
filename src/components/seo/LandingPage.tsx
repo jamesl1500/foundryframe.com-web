@@ -26,6 +26,8 @@ import {
   BUILDER_HREF,
   PROPOSAL_CTA_LABEL,
   PROPOSAL_HREF,
+  FREE_HOMEPAGE_CTA,
+  FREE_HOMEPAGE_HREF,
   START_ONLINE_LABEL,
 } from "@/lib/site-facts";
 import JsonLd from "@/components/seo/JsonLd";
@@ -110,18 +112,18 @@ export default function LandingPage({
         actions={
           <>
             <Link
-              href="#audit"
-              data-track="Landing hero: free audit"
+              href={FREE_HOMEPAGE_HREF}
+              data-track="Landing hero: free homepage"
               className="btn btn-primary min-h-13 px-7"
             >
-              Get a Free Website Audit
+              {FREE_HOMEPAGE_CTA}
             </Link>
             <Link
-              href={BUILDER_HREF}
-              data-track="Landing hero: start online"
+              href="#audit"
+              data-track="Landing hero: free audit"
               className="btn btn-glass min-h-13 px-7"
             >
-              {START_ONLINE_LABEL}
+              Get a Free Website Audit
             </Link>
           </>
         }
@@ -348,7 +350,7 @@ export default function LandingPage({
             <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Know what you need? Pick a package, send your details once, and check out online in about
               ten minutes. Not sure yet? Tell James, the founder, about your business and get a written
-              proposal with honest advice, even if you don&apos;t hire us. No meetings required.
+              proposal with honest advice, even if you don&apos;t hire us.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link

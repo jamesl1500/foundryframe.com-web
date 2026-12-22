@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Custom Website Packages from $1,500",
     description:
-      "Custom websites from $1,500 or $149/mo. Buy online in about 10 minutes: one form, secure checkout, no meetings.",
+      "Custom websites from $1,500 or $149/mo. Buy online in about 10 minutes: one form, secure checkout.",
     url: "/packages/website",
     type: "website",
     images: [
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Custom Website Packages from $1,500",
     description:
-      "Custom websites from $1,500 or $149/mo. Buy online in about 10 minutes: one form, secure checkout, no meetings.",
+      "Custom websites from $1,500 or $149/mo. Buy online in about 10 minutes: one form, secure checkout.",
     images: ["/twitter-image"],
   },
 };

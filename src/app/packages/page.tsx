@@ -19,8 +19,7 @@ import {
   type PublishedPackage,
 } from "@/lib/cms/public-data";
 import {
-  ANY_BUDGET_TEXT,
-  FOUNDING_DISCOUNT_PERCENT,
+  FOUNDING_ENDS,
   FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
   PROPOSAL_CTA_LABEL,
@@ -34,14 +33,14 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Web Design Packages & Pricing",
   description:
-    "Buy your website online from $1,500 or $149/mo with $0 down. Shopify stores, brand launch bundles from $2,500, and maintenance from $99/mo. No meetings.",
+    "Buy your website online from $1,500 or $149/mo with $0 down. Shopify stores, brand launch bundles from $2,500, and maintenance from $99/mo.",
   alternates: {
     canonical: "/packages",
   },
   openGraph: {
     title: "Web Design Packages & Pricing",
     description:
-      "Website packages you can buy online, in full or monthly, plus launch bundles, maintenance, marketing, and the $150 Print Shop add-on. No meetings.",
+      "Website packages you can buy online, in full or monthly, plus launch bundles, maintenance, marketing, and the $150 Print Shop add-on.",
     url: "/packages",
     type: "website",
     images: [
@@ -57,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Web Design Packages & Pricing",
     description:
-      "Website packages you can buy online, in full or monthly, plus launch bundles, maintenance, marketing, and the $150 Print Shop add-on. No meetings.",
+      "Website packages you can buy online, in full or monthly, plus launch bundles, maintenance, marketing, and the $150 Print Shop add-on.",
     images: ["/twitter-image"],
   },
 };
@@ -255,8 +254,7 @@ export default async function PackagesPage() {
         intro={
           <p>
             Choose what you need below. Every price is a starting point, and
-            you get the exact number in a written proposal with no obligation.{" "}
-            <strong className="text-ink">{ANY_BUDGET_TEXT}</strong>
+            you get the exact number in a written proposal with no obligation.
           </p>
         }
         actions={
@@ -313,8 +311,8 @@ export default async function PackagesPage() {
             <Link href="/founding" data-track="Packages: Founding" className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
               Founding offer
             </Link>
-            : The Spark for ${FOUNDING_SPARK_PRICE.toLocaleString("en-US")} or {FOUNDING_DISCOUNT_PERCENT}% off launch bundles
-            ({FOUNDING_SPOTS_OPEN} spots). Print Shop is free with launch bundles and $150 with any other package.
+            : The Spark for ${FOUNDING_SPARK_PRICE.toLocaleString("en-US")} for {FOUNDING_SPOTS_OPEN} home-service businesses
+            through {FOUNDING_ENDS}. Print Shop is free with launch bundles and $150 with any other package.
           </p>
         </div>
       </section>

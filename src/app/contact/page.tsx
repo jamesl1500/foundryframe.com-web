@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Our Ohio Web Design Team",
     description:
-      "Tell us about your website, branding, or growth goals and get a written proposal. No meetings required.",
+      "Tell us about your website, branding, or growth goals and get a written proposal. By phone or fully online.",
     url: "/contact",
     type: "website",
     images: [
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Our Ohio Web Design Team",
     description:
-      "Tell us about your website, branding, or growth goals and get a written proposal. No meetings required.",
+      "Tell us about your website, branding, or growth goals and get a written proposal. By phone or fully online.",
     images: ["/twitter-image"],
   },
 };
@@ -119,10 +119,9 @@ export default function ContactPage() {
               hours, and there&apos;s never any pressure to commit.
             </p>
             <p>
-              Everything runs in writing: a written proposal, progress in your
-              client portal, and short recorded walkthroughs instead of status
-              meetings. Rather talk first? James takes optional 15-minute calls{" "}
-              {BUSINESS_HOURS_PHRASE}.
+              Call, text, or do it all online. James answers the phone{" "}
+              {BUSINESS_HOURS_PHRASE}, and if you&apos;d rather keep it in writing,
+              everything from the proposal to final approval can be.
             </p>
             <p>
               Already know what you need?{" "}
@@ -202,7 +201,7 @@ export default function ContactPage() {
                   {[
                     {
                       q: "How much does a custom website cost?",
-                      a: "Website packages start at $1,500 for a focused site. Most small business websites land between $2,500 and $3,500 depending on scope. The Spark, The Blueprint, and The Architect can be bought online at the listed price, in full or monthly. Custom work gets an exact figure in a written proposal, with no obligation.",
+                      a: "Website packages start at $1,500 for a focused site. The Blueprint is $2,500 and The Architect is $3,500. The Spark, The Blueprint, and The Architect can be bought online at the listed price, in full or monthly. Custom work gets an exact figure in a written proposal, with no obligation.",
                     },
                     {
                       q: "How quickly can we get started?",

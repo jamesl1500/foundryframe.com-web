@@ -18,7 +18,7 @@ import { BUILDER_STEPS } from "@/lib/site-facts";
 
 const pageTitle = "Build Your Website Package & Buy Online";
 const pageDescription =
-  "Build your website package, send your details in one form, and check out online, paying in full or monthly. Or get an instant quote sheet. No meetings.";
+  "Build your website package, send your details in one form, and check out online, paying in full or monthly. Or get an instant quote sheet.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -61,7 +61,7 @@ export default function PackageBuilderPage() {
           <p className="text-body text-base mt-6 max-w-2xl">
             Pick exactly what your business needs and watch the total update as you go. Ready? Check out online,
             pay in full or monthly, and James reaches out within one business day. Still deciding? Get an itemized
-            quote sheet on the spot instead, with a written proposal to follow. No meetings either way.
+            quote sheet on the spot instead, with a written proposal to follow.
           </p>
           <ol className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-3 max-w-5xl">
             {BUILDER_STEPS.map((step, index) => (
