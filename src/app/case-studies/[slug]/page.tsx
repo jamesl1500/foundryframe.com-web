@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CaseStudyImages from "@/components/CaseStudyImages";
 import FormattedText from "@/components/FormattedText";
+import WorkCard from "@/components/WorkCard";
 import { seoTitle, summarize } from "@/lib/seo/meta";
 import JsonLd from "@/components/seo/JsonLd";
 import {
@@ -86,9 +87,10 @@ export async function generateMetadata({
       type: "article",
       images: [
         {
-          url: study.cover_image_url || "/opengraph-image",
-          width: 1200,
-          height: 630,
+          /* Uploaded covers come in many sizes, so only state the size of our own image. */
+          ...(study.cover_image_url
+            ? { url: study.cover_image_url }
+            : { url: "/opengraph-image", width: 1200, height: 630 }),
           alt: study.title,
         },
       ],
@@ -113,6 +115,12 @@ export default async function CaseStudyDetailPage({
   if (!study) {
     notFound();
   }
+
+  /* The next two studies in the list, wrapping around, so every case study
+     is linked from others and not only from the index page. */
+  const studies = await getPublishedCaseStudies();
+  const position = studies.findIndex((entry) => entry.slug === study.slug);
+  const moreStudies = [...studies.slice(position + 1), ...studies.slice(0, Math.max(position, 0))].slice(0, 2);
 
   const inHouse = isInHouseProduct(study);
   const clientProject = isClientProject(study);
@@ -302,6 +310,21 @@ export default async function CaseStudyDetailPage({
           />
         </div>
       </section>
+
+      {moreStudies.length > 0 ? (
+        <section aria-labelledby="more-work-heading" className="pb-4">
+          <div className="max-w-[1400px] mx-auto px-6 lg:px-10">
+            <h2 id="more-work-heading" className="text-3xl sm:text-4xl font-heading font-bold text-ink leading-tight mb-8">
+              More work
+            </h2>
+            <div className="grid gap-10 md:grid-cols-2 md:gap-6">
+              {moreStudies.map((entry) => (
+                <WorkCard key={entry.slug} study={entry} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* =============================================
         CASE STUDY CTA

@@ -33,7 +33,7 @@ export default function WorkCard({
         {study.cover_image_url ? (
           <Image
             src={study.cover_image_url}
-            alt=""
+            alt={`${study.title} project cover`}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -60,7 +60,7 @@ export default function WorkCard({
           View project &rarr;
         </span>
       </div>
-      <div className="mt-5 flex items-start justify-between gap-6">
+      <div className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div>
           {index !== undefined && (
             <p className="mb-2 font-mono text-xs text-molten-deep">{String(index + 1).padStart(2, "0")}</p>
@@ -76,7 +76,7 @@ export default function WorkCard({
           )}
         </div>
         {study.industry && (
-          <span className="shrink-0 mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">
+          <span className="mt-2 sm:shrink-0 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-soft">
             {study.industry}
           </span>
         )}

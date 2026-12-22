@@ -151,7 +151,7 @@ export default function SparkSpotlight({
                   key={page}
                   className="rounded-md bg-paper px-3 py-1.5 text-xs font-semibold text-ink border border-line"
                 >
-                  <span className="mr-1 font-mono text-[10px] text-molten-deep">0{i + 1}</span>
+                  <span className="mr-1 font-mono text-[11px] text-molten-deep">0{i + 1}</span>
                   {page}
                 </li>
               ))}

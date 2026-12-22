@@ -297,7 +297,6 @@ export default async function ServicesPage() {
                 >
                   <Photo
                     name={photoForService(service.href, service.title)}
-                    alt=""
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                   />

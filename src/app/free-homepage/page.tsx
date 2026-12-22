@@ -20,7 +20,7 @@ import { breadcrumbList, faqPage, webPage } from "@/lib/seo/schema";
 import { FREE_HOMEPAGE_HREF, FREE_HOMEPAGE_SPOTS, PHONE_HREF, PHONE_PROMPT } from "@/lib/site-facts";
 
 const offer = getFunnel("free-homepage")!;
-const title = "Free Homepage Design for Ohio Contractors & Trades";
+const title = "Free Homepage Design for Ohio Contractors";
 
 export const metadata: Metadata = {
   title,
@@ -41,8 +41,8 @@ const H2 = "font-heading font-bold text-ink text-4xl sm:text-5xl tracking-[-0.03
 
 /* In-house builds in the same trades, labelled as ours, not client work. */
 const examples = [
-  { name: "Latten Lawncare", note: "Lawn care. An in-house project.", href: "/case-studies" },
-  { name: "Clean Lab Detailing", note: "Mobile detailing. An in-house project.", href: "/case-studies" },
+  { name: "Latten Lawncare", note: "Lawn care. An in-house project.", href: "/case-studies/latten-lawncare" },
+  { name: "Clean Lab Detailing", note: "Mobile detailing. An in-house project.", href: "/case-studies/clean-lab-detailing" },
 ];
 
 export default function FreeHomepagePage() {
