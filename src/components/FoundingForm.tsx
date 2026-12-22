@@ -138,7 +138,7 @@ export default function FoundingForm() {
         </div>
         <div>
           <label htmlFor="fd-budget" className={labelClass}>
-            Budget range *
+            How would you like to pay? *
           </label>
           <select id="fd-budget" name="budget" required defaultValue="" className={inputClass}>
             <option value="" disabled>

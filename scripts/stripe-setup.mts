@@ -10,14 +10,15 @@
  *
  * Run it against test mode first, then once with the live key. The coupon
  * only discounts products marked `founding` in src/lib/checkout/products.ts
- * (The Spark and the launch bundles), never care plans or extras.
+ * (The Spark only), never bundles, care plans or extras. Existing discounts on
+ * past orders are left alone; only the old FOUNDING code is turned off.
  *
  * @author James Latten
  * @copyright 2026 Foundry Frame. All rights reserved.
  */
 
 import Stripe from "stripe";
-import { FOUNDING_COUPON, STRIPE_PRODUCTS } from "../src/lib/checkout/products.ts";
+import { FOUNDING_COUPON, RETIRED_FOUNDING_CODE, STRIPE_PRODUCTS } from "../src/lib/checkout/products.ts";
 
 const key = process.env.STRIPE_SECRET_KEY;
 if (!key) {
@@ -26,7 +27,7 @@ if (!key) {
 }
 
 const stripe = new Stripe(key);
-const mode = key.startsWith("rk_live_") ? "LIVE" : "test";
+const mode = /^(sk|rk)_live_/.test(key) ? "LIVE" : "test";
 console.log(`Setting up Stripe products in ${mode} mode.\n`);
 
 function isMissing(error: unknown) {
@@ -59,6 +60,8 @@ try {
     percent_off: FOUNDING_COUPON.percentOff,
     duration: "forever",
     applies_to: { products: foundingProducts },
+    max_redemptions: FOUNDING_COUPON.maxRedemptions,
+    redeem_by: Math.floor(Date.parse(FOUNDING_COUPON.redeemBy) / 1000),
   });
   console.log(`\n  created  coupon ${FOUNDING_COUPON.id} for ${foundingProducts.join(", ")}`);
 }
@@ -72,6 +75,12 @@ if (codes.data.length) {
     code: FOUNDING_COUPON.promotionCode,
   });
   console.log(`  created  promotion code ${FOUNDING_COUPON.promotionCode}`);
+}
+
+const retired = await stripe.promotionCodes.list({ code: RETIRED_FOUNDING_CODE, active: true, limit: 10 });
+for (const code of retired.data) {
+  await stripe.promotionCodes.update(code.id, { active: false });
+  console.log(`  retired  promotion code ${RETIRED_FOUNDING_CODE}`);
 }
 
 console.log("\nDone. Next: add a webhook endpoint for /api/stripe/webhook (see README).");

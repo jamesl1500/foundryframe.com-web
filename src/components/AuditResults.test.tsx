@@ -103,7 +103,7 @@ describe("AuditResults", () => {
     );
     expect(screen.getByText("0")).toBeInTheDocument();
     expect(screen.queryByText("Category Breakdown")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Request a proposal" })).toHaveAttribute("href", "/contact#start");
+    expect(screen.getByRole("link", { name: "See your homepage free" })).toHaveAttribute("href", "/free-homepage");
   });
 
   it("renders scanned-site text as plain text, never HTML", () => {

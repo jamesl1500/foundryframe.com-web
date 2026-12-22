@@ -309,3 +309,23 @@ describe("route specifics", () => {
     expect(mocks.createLead.mock.calls[1][0].website_url).toBe("@acme");
   });
 });
+
+describe("free homepage requests", () => {
+  const route = ROUTES.find(({ name }) => name === "ad-lead")!;
+  const valid = { ...route.valid, funnel: "free-homepage", trade: "Roofing", towns: "Lorain, Elyria", timing: "Before spring" };
+
+  it("saves the trade, towns and timing with the lead and emails them", async () => {
+    expect((await post(route, valid)).status).toBe(200);
+    const { notes } = mocks.createLead.mock.calls[0][0];
+    for (const detail of ["FREE HOMEPAGE", "Roofing", "Lorain, Elyria", "Before spring"]) expect(notes).toContain(detail);
+    expect(teamEmail().subject).toMatch(/^Free homepage request/);
+    expect(teamEmail().html).toContain("Lorain, Elyria");
+  });
+
+  it("needs all three answers, with a timing the form offers", async () => {
+    for (const patch of [{ trade: "" }, { towns: "" }, { timing: "" }, { timing: "Whenever" }]) {
+      expect((await post(route, { ...valid, ...patch })).status).toBe(400);
+    }
+    expect(mocks.createLead).not.toHaveBeenCalled();
+  });
+});

@@ -28,9 +28,9 @@ export const STRIPE_PRODUCTS = {
   spark: { id: "ff_spark", name: "The Spark website", description: "Up to 5 custom pages, mobile-first, SEO foundations, contact form.", founding: true },
   blueprint: { id: "ff_blueprint", name: "The Blueprint website", description: "Up to 10 pages, custom design system, CMS, blog, GA4 conversion tracking.", founding: false },
   architect: { id: "ff_architect", name: "The Architect website", description: "Up to 20 pages, e-commerce, CRM and email integrations, technical SEO audit.", founding: false },
-  ignite: { id: "ff_ignite", name: "Ignite Launch Bundle", description: "Spark website, logo design, social profile setup, domain and hosting.", founding: true },
-  velocity: { id: "ff_velocity", name: "Velocity Launch Bundle", description: "Blueprint website, full brand identity kit, SEO strategy, competitor analysis.", founding: true },
-  ascend: { id: "ff_ascend", name: "Ascend Launch Bundle", description: "Architect website, brand identity, ad funnel, 3 months of social management.", founding: true },
+  ignite: { id: "ff_ignite", name: "Ignite Launch Bundle", description: "Spark website, logo design, social profile setup, domain and hosting.", founding: false },
+  velocity: { id: "ff_velocity", name: "Velocity Launch Bundle", description: "Blueprint website, full brand identity kit, SEO strategy, competitor analysis.", founding: false },
+  ascend: { id: "ff_ascend", name: "Ascend Launch Bundle", description: "Architect website, brand identity, ad funnel, 3 months of social management.", founding: false },
   steady: { id: "ff_care_steady", name: "Steady maintenance and hosting", description: "Hosting, updates, security, uptime monitoring, monthly backups.", founding: false },
   active: { id: "ff_care_active", name: "Active maintenance and hosting", description: "Weekly backups, 1 dev hour and 2 content updates a month.", founding: false },
   elite: { id: "ff_care_elite", name: "Elite maintenance and hosting", description: "Daily backups, 3 dev hours, 6 content updates, 4-hour SLA.", founding: false },
@@ -41,10 +41,16 @@ export const STRIPE_PRODUCTS = {
 
 export type StripeProductKey = keyof typeof STRIPE_PRODUCTS;
 
-/** The Founding Client offer as a Stripe coupon plus a code clients type at checkout. */
+/** The Founding Client offer as a Stripe coupon plus a code clients type at checkout.
+    Stripe can't change a coupon's products, so this replaced ff_founding_20 /
+    FOUNDING (which also covered bundles); the setup script turns that code off. */
+export const RETIRED_FOUNDING_CODE = "FOUNDING";
 export const FOUNDING_COUPON = {
-  id: "ff_founding_20",
-  name: "Founding Client (20% off)",
+  id: "ff_founding_spark_20",
+  name: "Founding Client: The Spark (20% off)",
   percentOff: 20,
-  promotionCode: "FOUNDING",
+  promotionCode: "FOUNDINGSPARK",
+  maxRedemptions: 3,
+  /** End of March 31, 2027, Eastern (FOUNDING_ENDS in lib/site-facts.ts). */
+  redeemBy: "2027-03-31T23:59:59-04:00",
 } as const;

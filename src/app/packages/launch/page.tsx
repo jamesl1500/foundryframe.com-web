@@ -12,10 +12,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import PrintShopAddOn from "@/components/PrintShopAddOn";
-import FoundingPriceTag from "@/components/FoundingPriceTag";
 import { launchBundles as bundles } from "@/lib/packages/launch";
 import { parsePriceSpecification } from "@/lib/schema-price";
 import JsonLd from "@/components/seo/JsonLd";
+import { packageProductData } from "@/lib/seo/pricing";
+import { PROPOSAL_HREF } from "@/lib/site-facts";
 import { ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
 import RiskFreePromise from "@/components/RiskFreePromise";
 
@@ -93,7 +94,7 @@ const faqs = [
   },
   {
     q: "How much does a launch bundle cost?",
-    a: "Ignite starts at $2,500, Velocity at $3,500, and Ascend at $4,750. Apex is custom-priced after a discovery workshop. Every price is a starting point; you get the exact number in a free, no-obligation written proposal, and every bundle includes a print kit at no extra cost.",
+    a: "Ignite starts at $2,500, Velocity at $5,500, and Ascend at $8,500. Apex is custom-priced after a discovery workshop. Every price is a starting point; you get the exact number in a free, no-obligation written proposal, and every bundle includes a print kit at no extra cost.",
   },
   {
     q: "How is a launch bundle different from a website package?",
@@ -181,7 +182,6 @@ export default function LaunchBundlesPage() {
                       <span className="block text-xs uppercase tracking-[0.14em] text-muted">{b.pricePrefix}</span>
                     )}
                     <div className="font-heading text-5xl font-bold tracking-[-0.04em] text-ink">{b.price}</div>
-                    <FoundingPriceTag price={b.priceValue} from className="mt-3 self-start" />
                   </div>
                   <ul className="mt-8 flex-1 space-y-3 border-t border-ink/15 pt-6">
                     {b.items.slice(0, 4).map(({ label }) => (
@@ -193,7 +193,7 @@ export default function LaunchBundlesPage() {
                   </ul>
                   <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                     <Link
-                      href={b.slug === "apex" ? "/contact" : `/checkout?package=${b.slug}`}
+                      href={packageProductData(b.slug) ? `/checkout?package=${b.slug}` : PROPOSAL_HREF}
                       className="btn btn-primary min-h-12 px-7"
                     >
                       {b.cta}

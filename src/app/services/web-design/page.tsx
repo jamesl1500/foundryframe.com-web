@@ -31,7 +31,7 @@ const siteUrl = "https://www.foundryframe.com";
 export const metadata: Metadata = {
   title: "Web Design & Development Services",
   description:
-    "Custom, hand-coded websites from $1,500 or $149/mo. Buy online in about 10 minutes, send your details once, and get every update in writing. No meetings.",
+    "Custom, hand-coded websites from $1,500 or $149/mo. Buy online in about 10 minutes, send your details once, and get every update in writing.",
   alternates: {
     canonical: "/services/web-design",
   },
@@ -629,7 +629,7 @@ export default function WebDesignServicePage() {
             <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Custom websites starting at $1,500. No templates, no fluff — built
               to convert visitors into paying clients and delivered in 4–12
-              weeks, with no meetings required. Buy a package online in about
+              weeks, by phone or fully online. Buy a package online in about
               ten minutes, or request a written proposal for anything custom.
             </p>
             <div className="flex flex-wrap gap-4">

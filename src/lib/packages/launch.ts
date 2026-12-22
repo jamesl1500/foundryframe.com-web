@@ -41,7 +41,7 @@ export type LaunchBundle = {
   /** Null when the bundle is custom-priced. */
   pricePrefix: string | null;
   price: string;
-  /** Starting price in dollars, for the Founding Client discount; null when custom-priced. */
+  /** Starting price in dollars, or null when custom-priced. */
   priceValue: number | null;
   tagline: string;
   description: string;
@@ -257,7 +257,7 @@ export const launchBundles: LaunchBundle[] = [
       },
       {
         q: "How long does Ignite take?",
-        a: "Most Ignite projects launch in 6–8 weeks: the logo comes first, then the website. Your written proposal includes a specific timeline.",
+        a: "Plan on 6–8 weeks: the logo comes first, then the website. Your written proposal includes a specific timeline.",
       },
       {
         q: "Which social platforms do you set up?",
@@ -276,8 +276,8 @@ export const launchBundles: LaunchBundle[] = [
     number: "02",
     name: "Velocity",
     pricePrefix: "Starting at",
-    price: "$3,500",
-    priceValue: 3500,
+    price: "$5,500",
+    priceValue: 5500,
     tagline: "Everything a real business needs to compete online.",
     description:
       "Velocity is a complete brand launch for businesses that are serious from day one. In a single engagement, you get a full brand identity (logo suite, positioning, voice, icons, templates, and guidelines), a 10-page website or Shopify store, the Print Pro kit, a roadmap for search visibility, and three months of Active Maintenance — all handled by one team, on one timeline.",
@@ -285,8 +285,8 @@ export const launchBundles: LaunchBundle[] = [
     cta: "Start with Velocity",
     websiteSlug: "blueprint",
     headline: "A full brand identity, a 10-page website or Shopify store, print, and SEO strategy",
-    linkLabel: "Full brand identity + website bundle from $3,500",
-    metaTitle: "Velocity: Full Brand Identity + Website from $3,500",
+    linkLabel: "Full brand identity + website bundle from $5,500",
+    metaTitle: "Velocity: Full Brand Identity + Website from $5,500",
     metaDescription:
       "Velocity builds a full brand identity, a 10-page website with CMS or a Shopify store, the Print Pro kit, an SEO audit and plan, and 3 months of maintenance.",
     intro:
@@ -440,7 +440,7 @@ export const launchBundles: LaunchBundle[] = [
       },
       {
         q: "How long does Velocity take?",
-        a: "Most Velocity projects launch in 8–12 weeks, with research and branding first and the website after. Your written proposal includes a specific timeline.",
+        a: "Plan on 8–12 weeks, with research and branding first and the website after. Your written proposal includes a specific timeline.",
       },
       {
         q: "Do you write the content in the 90-day roadmap?",
@@ -455,17 +455,17 @@ export const launchBundles: LaunchBundle[] = [
     number: "03",
     name: "Ascend",
     pricePrefix: "Starting at",
-    price: "$4,750",
-    priceValue: 4750,
+    price: "$8,500",
+    priceValue: 8500,
     tagline: "Build the machine. Turn it on. Watch it grow.",
     description:
       "Ascend is for brands that want to launch big. A complete brand system (identity, packaging and labels, signage, a pitch deck, and photo direction), a 20-page website or Shopify store, the Print Complete kit, ads, social media, and maintenance, all aligned and all pulling in the same direction while your competitors juggle five different vendors.",
     badge: null,
-    cta: "Build with Ascend",
+    cta: "Request an Ascend proposal",
     websiteSlug: "architect",
     headline: "A complete brand system, a growth website or Shopify store, ads, and social media",
-    linkLabel: "Brand system, website & ads bundle from $4,750",
-    metaTitle: "Ascend: Brand System, Website & Ads from $4,750",
+    linkLabel: "Brand system, website & ads bundle from $8,500",
+    metaTitle: "Ascend: Brand System, Website & Ads from $8,500",
     metaDescription:
       "Ascend launches a complete brand system with packaging and print, a 20-page website or Shopify store, paid ads, 3 months of social, and 6 months of care.",
     intro:
@@ -621,7 +621,7 @@ export const launchBundles: LaunchBundle[] = [
       },
       {
         q: "How long does Ascend take?",
-        a: "Most Ascend projects launch in 10–14 weeks. Social media and ads start with the launch, and your included months run from there.",
+        a: "Plan on 10–14 weeks. Social media and ads start with the launch, and your included months run from there.",
       },
       {
         q: "What happens after the 3 months of social media?",

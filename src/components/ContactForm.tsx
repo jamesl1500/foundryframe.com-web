@@ -155,7 +155,7 @@ export default function ContactForm() {
           James responds personally to every inquiry within 24 hours.
         </p>
         <p className="text-muted text-xs text-center">
-          No meetings required: you get a written reply and, if it&apos;s a fit, a written proposal.
+          You get a written reply and, if it&apos;s a fit, a written proposal.
         </p>
         <p className="text-muted text-xs text-center">
           Rather talk it through?{" "}

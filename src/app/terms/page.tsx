@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbList } from "@/lib/seo/schema";
-import { CHECKOUT_REFUND_TEXT, SPARK_MONTHLY, STEADY_CARE_MONTHLY, WEBSITE_MONTHLY_TERMS } from "@/lib/site-facts";
+import { CHECKOUT_REFUND_TEXT, FREE_HOMEPAGE_RULES, SPARK_MONTHLY, STEADY_CARE_MONTHLY, WEBSITE_MONTHLY_TERMS } from "@/lib/site-facts";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -97,6 +97,12 @@ export default function TermsPage() {
               <strong>Ending a monthly plan early:</strong> you can cancel any time.
               The remaining build balance must be paid before the site and code are
               handed over to you; until then the site stays on our hosting.
+            </li>
+            <li>
+              <strong>Free homepage design:</strong> {FREE_HOMEPAGE_RULES} Spots
+              are limited and we may decline a request. If you approve the design,
+              you then choose a payment option. Paying for The Spark outright this
+              way is 50% on approval and 50% at launch.
             </li>
             <li>
               <strong>Refunds:</strong> {CHECKOUT_REFUND_TEXT} After you approve the

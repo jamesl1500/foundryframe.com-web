@@ -14,7 +14,7 @@
  */
 
 import type { PhotoKey } from "@/lib/media/unsplash";
-import { BUILDER_HREF } from "@/lib/site-facts";
+import { FREE_HOMEPAGE_CTA, FREE_HOMEPAGE_HREF } from "@/lib/site-facts";
 
 /* --- Header "Services" menu --- */
 export const SERVICE_MENU: ReadonlyArray<{ label: string; href: string; note: string }> = [
@@ -33,14 +33,14 @@ export const SERVICE_MENU: ReadonlyArray<{ label: string; href: string; note: st
    Plain words, not logos, until there are client logos to show. */
 export const TICKER_ITEMS: readonly string[] = [
   "Contractors",
-  "Coffee shops",
-  "Salons & barbers",
-  "Restaurants",
-  "Fitness studios",
-  "Consultants",
-  "Makers & retail",
-  "Shopify brands",
-  "Nonprofits",
+  "Landscapers",
+  "Roofers",
+  "Plumbers",
+  "Cleaners",
+  "Electricians",
+  "HVAC",
+  "Painters",
+  "Detailers",
   "Lorain",
   "Elyria",
   "Cleveland",
@@ -102,7 +102,7 @@ export const CAPABILITIES: readonly Capability[] = [
 ];
 
 /* --- Homepage hero CTAs --- */
-export const HERO_PRIMARY_CTA = { label: "Start a project", href: BUILDER_HREF } as const;
+export const HERO_PRIMARY_CTA = { label: FREE_HOMEPAGE_CTA, href: FREE_HOMEPAGE_HREF } as const;
 
 /* --- Full-bleed photo strip on the homepage ---
    Stock photos for now (lib/media/unsplash.ts); swap in client work and

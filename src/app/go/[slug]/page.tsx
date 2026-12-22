@@ -16,7 +16,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdPageForm from "@/components/AdPageForm";
 import { AD_PLANS, funnels, getFunnel } from "@/lib/funnels";
-import { ANY_BUDGET_HEADLINE, BUILDER_HREF } from "@/lib/site-facts";
+import { BUILDER_HREF, FREE_HOMEPAGE_CTA, FREE_HOMEPAGE_HREF } from "@/lib/site-facts";
 
 const PHONE_DISPLAY = "(216) 889-7822";
 const PHONE_HREF = "tel:+12168897822";
@@ -124,11 +124,22 @@ export default async function AdLandingPage({
             ))}
           </div>
           <div className="glass-accent rounded-card p-6 mt-6">
-            <p className="text-xl font-heading font-bold text-ink mb-1">{ANY_BUDGET_HEADLINE}.</p>
-            <p className="text-sm text-ink">
-              {funnel.budgetBody ??
-                "Tell us what you can spend, and we'll work with you to get your business a new website that fits it."}
-            </p>
+            {funnel.freeHomepage ? (
+              <>
+                <p className="text-xl font-heading font-bold text-ink mb-1">Nothing is due until you approve your homepage.</p>
+                <p className="text-sm text-ink">Pick how to pay after you&apos;ve seen the design. If it&apos;s not for you, you owe nothing.</p>
+              </>
+            ) : (
+              <>
+                <p className="text-xl font-heading font-bold text-ink mb-1">Run a home-service business?</p>
+                <p className="text-sm text-ink">
+                  See your homepage design before you pay anything.{" "}
+                  <Link href={FREE_HOMEPAGE_HREF} data-track="Ad page: Free homepage" className="font-semibold underline underline-offset-4">
+                    {FREE_HOMEPAGE_CTA}
+                  </Link>
+                </p>
+              </>
+            )}
           </div>
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
             <a href="#get-started" className="btn btn-primary">

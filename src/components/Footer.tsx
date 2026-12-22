@@ -20,6 +20,7 @@ const footerColumns = [
   {
     title: "Websites",
     links: [
+      { label: "Free Homepage Design", href: "/free-homepage" },
       { label: "The Spark", href: "/packages/website/spark" },
       { label: "The Blueprint", href: "/packages/website/blueprint" },
       { label: "The Architect", href: "/packages/website/architect" },
@@ -57,6 +58,7 @@ const footerColumns = [
     title: "Company",
     links: [
       { label: "About", href: "/about" },
+      { label: "Referral Partners", href: "/partners" },
       { label: "Work", href: "/case-studies" },
       { label: "Blog", href: "/blog" },
       { label: "FAQ", href: "/faq" },

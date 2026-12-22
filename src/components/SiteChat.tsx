@@ -25,7 +25,7 @@ const GREETING =
   "Hi! I can answer questions about Foundry Frame's websites, branding, packages, pricing, and timelines. What are you working on?";
 const SUGGESTIONS = [
   "How much does a website cost?",
-  "Which package fits a new small business?",
+  "Can I see a design before I pay?",
   "How long does a project take?",
   "What's included in maintenance?",
 ];

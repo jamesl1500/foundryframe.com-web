@@ -14,6 +14,7 @@
 import { useState, type SubmitEvent } from "react";
 import TurnstileWidget, { turnstileEnabled } from "@/components/TurnstileWidget";
 import { BOOKING_URL, newConversionId, trackConversion, trackEvent } from "@/lib/analytics";
+import { FREE_HOMEPAGE_TIMINGS } from "@/lib/ad-pages";
 import type { Funnel } from "@/lib/funnels";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -64,7 +65,10 @@ export default function AdPageForm({ funnel }: { funnel: Funnel }) {
         <p className="eyebrow mb-4">Sent</p>
         <p className="text-ink text-2xl font-heading font-bold mb-3">James has your details.</p>
         <p className="text-body text-sm mb-8 max-w-md">
-          Watch your inbox for your plan. No call needed, but if you&apos;d rather talk it through, grab a short slot on the calendar.
+          {funnel.freeHomepage
+            ? "He'll reply within one business day to say whether there's a free homepage spot this month."
+            : "Watch your inbox for your plan."}{" "}
+          No call needed, but if you&apos;d rather talk it through, grab a short slot on the calendar.
         </p>
         <a
           href={BOOKING_URL}
@@ -126,6 +130,35 @@ export default function AdPageForm({ funnel }: { funnel: Funnel }) {
           </label>
           <input id="ad-link" name="link" required className={inputClass} placeholder={funnel.form.linkPlaceholder} />
         </div>
+        {funnel.freeHomepage && (
+          <>
+            <div>
+              <label htmlFor="ad-trade" className={labelClass}>
+                What do you do? *
+              </label>
+              <input id="ad-trade" name="trade" required maxLength={120} className={inputClass} placeholder="Roofing, lawn care, plumbing..." />
+            </div>
+            <div>
+              <label htmlFor="ad-towns" className={labelClass}>
+                Towns you serve *
+              </label>
+              <input id="ad-towns" name="towns" required maxLength={200} className={inputClass} placeholder="Lorain, Elyria, Amherst" />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="ad-timing" className={labelClass}>
+                If you love the design, when would you want to launch? *
+              </label>
+              <select id="ad-timing" name="timing" required defaultValue="" className={inputClass}>
+                <option value="" disabled>
+                  Pick one
+                </option>
+                {FREE_HOMEPAGE_TIMINGS.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+          </>
+        )}
         <div className="sm:col-span-2">
           <label htmlFor="ad-note" className={labelClass}>
             Anything we should know?

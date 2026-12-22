@@ -22,13 +22,9 @@ import { parsePriceSpecification } from "@/lib/schema-price";
 import { packageProductData } from "@/lib/seo/pricing";
 import { AREA_SERVED, ORGANIZATION_ID, breadcrumbList, faqPage } from "@/lib/seo/schema";
 import {
-  ANY_BUDGET_TEXT,
   CHECKOUT_HREF,
   EASY_START,
-  FOUNDING_DISCOUNT_PERCENT,
-  FOUNDING_SPOTS_OPEN,
   OPTIONAL_CALL_LABEL,
-  foundingPrice,
   PROPOSAL_HREF,
 } from "@/lib/site-facts";
 import JsonLd from "@/components/seo/JsonLd";
@@ -89,18 +85,17 @@ export default async function LaunchBundlePage({
   if (!bundle) notFound();
 
   const pageUrl = `${siteUrl}/packages/launch/${bundle.slug}`;
-  /* Fixed-price bundles are bought online; Apex is scoped in a proposal. */
-  const canBuyOnline = bundle.priceValue !== null && bundle.slug !== "apex";
+  /* Ignite and Velocity are bought online; Ascend and Apex are scoped in a proposal. */
+  const product = packageProductData(bundle.slug);
+  const canBuyOnline = product !== null;
   const ctaHref = canBuyOnline ? `${CHECKOUT_HREF}?package=${bundle.slug}` : PROPOSAL_HREF;
   const website = getWebsitePackage(bundle.websiteSlug);
   const upgrade = bundle.upgrade ? getLaunchBundle(bundle.upgrade.slug) : undefined;
   const priceLabel = bundle.pricePrefix ? `${bundle.pricePrefix} ${bundle.price}` : bundle.price;
-  const bundleFoundingPrice = bundle.priceValue === null ? null : foundingPrice(bundle.priceValue);
   const groups = groupOrder
     .map((group) => ({ group, items: bundle.items.filter((item) => item.group === group) }))
     .filter(({ items }) => items.length > 0);
 
-  const product = packageProductData(bundle.slug);
   const structuredData = [
     ...(product ? [product] : []),
     {
@@ -186,21 +181,6 @@ export default async function LaunchBundlePage({
               >
                 {OPTIONAL_CALL_LABEL}
               </a>
-              {FOUNDING_SPOTS_OPEN > 0 && (
-                <Link
-                  href="/founding"
-                  className="glass-accent rounded-bubble block mt-5 p-4 text-sm text-ink-soft hover:bg-accent/20 transition-colors"
-                >
-                  <span className="block font-semibold text-accent-deep">
-                    {bundleFoundingPrice === null
-                      ? `Founding Clients: ${FOUNDING_DISCOUNT_PERCENT}% off your quote`
-                      : `Founding Client price: from $${bundleFoundingPrice.toLocaleString("en-US")}`}
-                  </span>
-                  {FOUNDING_DISCOUNT_PERCENT}% off for our first {FOUNDING_SPOTS_OPEN} clients this
-                  quarter. See how it works &rarr;
-                </Link>
-              )}
-              <p className="mt-4 text-sm text-ink-soft">{ANY_BUDGET_TEXT}</p>
             </div>
           </div>
         </div>

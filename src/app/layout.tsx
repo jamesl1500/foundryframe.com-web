@@ -145,7 +145,7 @@ export const metadata: Metadata = {
     template: "%s | Foundry Frame",
   },
   description:
-    "Ohio web design agency in Lorain building custom websites for small business owners. Buy online in about 10 minutes, pay in full or monthly. No meetings.",
+    "Ohio web design agency in Lorain building custom websites for small business owners. Buy online in about 10 minutes, pay in full or monthly.",
   keywords: [
     "Ohio web design agency",
     "Lorain web design",
@@ -190,7 +190,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Foundry Frame | Ohio Web Design & Branding Agency",
     description:
-      "Custom websites for busy small business owners. Buy online in about 10 minutes, pay in full or monthly, no meetings.",
+      "Custom websites for busy small business owners. Buy online in about 10 minutes, pay in full or monthly.",
     images: ["/twitter-image"],
   },
   /* Set via `other` rather than twitter.site: pages define their own

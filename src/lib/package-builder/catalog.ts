@@ -53,9 +53,9 @@ export const PAYMENT_PLANS: PaymentPlanOption[] = [
   },
   {
     id: "after_design",
-    name: "Pay after design approval",
-    price: "$0 down",
-    summary: "Nothing up front. 50% once you approve your homepage design, 50% at launch.",
+    name: "See your homepage first",
+    price: "$0 today",
+    summary: "Nothing up front. Pay 50% once you approve your homepage design and 50% at launch.",
   },
   {
     id: "spark_monthly",
@@ -134,7 +134,7 @@ export function paymentPlansFor(foundationId: string): PaymentPlanOption[] {
   const fixedPrice = foundation.price !== null && !foundation.proposalOnly;
   return PAYMENT_PLANS.filter((plan) => paymentPlanAvailable(plan.id, foundation.id)).map((plan) => {
     if (plan.id === "standard" && fixedPrice) {
-      return { ...plan, name: "Pay in full", summary: "Pay once at checkout. The lowest total, with nothing more owed for the build." };
+      return { ...plan, name: "Pay in full", summary: "Pay once at checkout. Nothing more is owed for the build; hosting and care are separate." };
     }
     const term = MONTHLY_PLAN_TERMS[plan.id] ? monthlyTermFor(plan.id, foundation.id) : null;
     if (term) {
@@ -342,7 +342,7 @@ export const FOUNDATIONS: FoundationOption[] = [
     id: "velocity",
     group: "bundle",
     name: "Velocity Launch Bundle",
-    price: 3500,
+    price: 5500,
     summary: "Full brand identity and voice, Blueprint site or Shopify store, Print Pro kit, SEO strategy.",
     timeline: "8 to 12 weeks",
     includedMaintenanceMonths: 3,
@@ -355,7 +355,8 @@ export const FOUNDATIONS: FoundationOption[] = [
     id: "ascend",
     group: "bundle",
     name: "Ascend Launch Bundle",
-    price: 4750,
+    price: 8500,
+    proposalOnly: true,
     summary: "Complete brand system with packaging, Architect site or Shopify store, Print Complete kit, ads and social.",
     timeline: "10 to 14 weeks",
     includedMaintenanceMonths: 6,
@@ -488,7 +489,7 @@ export type PricedQuote = {
   notes: string[];
   /** The payment plan actually applied (unavailable choices fall back to "standard"). */
   paymentPlan: PaymentPlanId;
-  /** One-time total plus fixed-term payments (Spark Monthly's 12 months), for conversion values. */
+  /** One-time total plus fixed-term payments (Spark Monthly's 24 months), for conversion values. */
   committedTotal: number;
 };
 

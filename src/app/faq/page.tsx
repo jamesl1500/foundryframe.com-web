@@ -13,7 +13,7 @@ import { breadcrumbList, faqPage } from "@/lib/seo/schema";
 import AuditCallout from "@/components/AuditCallout";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import { RISK_FREE_TEXT, PROPOSAL_CTA_LABEL, PROPOSAL_HREF, WEBSITE_PAYMENT_TEXT } from "@/lib/site-facts";
+import { FREE_HOMEPAGE_RULES, FREE_HOMEPAGE_TEXT, SPARK_MONTHLY_TEXT, RISK_FREE_TEXT, PROPOSAL_CTA_LABEL, PROPOSAL_HREF, WEBSITE_PAYMENT_TEXT } from "@/lib/site-facts";
 
 
 export const metadata: Metadata = {
@@ -81,7 +81,7 @@ const faqCategories = [
       },
       {
         q: "What does your creative process look like?",
-        a: "Four steps, and no meetings required: Pick and check out (choose a package, send your logo and business details in one form, and pay in full or monthly online; custom projects get a written proposal instead), Kickoff in one business day (James reaches out in writing to confirm the details and reserve your build slot), Build with written updates (you follow every milestone in your Binx client portal, and design reviews come as short recorded walkthroughs you watch on your own time), and Approve and launch (you sign off in the portal and we take the site live). Prefer to talk? An optional 15-minute call is always available. You're involved at every stage and nothing moves forward without your sign-off.",
+        a: "Four steps, by phone or fully online: Pick and check out (choose a package, send your logo and business details in one form, and pay in full or monthly online; custom projects get a written proposal instead), Kickoff in one business day (James reaches out in writing to confirm the details and reserve your build slot), Build with written updates (you follow every milestone in your Binx client portal, and design reviews come as short recorded walkthroughs you watch on your own time), and Approve and launch (you sign off in the portal and we take the site live). Prefer to talk? An optional 15-minute call is always available. You're involved at every stage and nothing moves forward without your sign-off.",
       },
       {
         q: "Do you build WordPress websites?",
@@ -102,7 +102,7 @@ const faqCategories = [
     questions: [
       {
         q: "How much do your services cost?",
-        a: "Website packages start at $1,500 (The Spark, or $0 down and $149/mo with Spark Monthly), $2,500 (The Blueprint), and $3,500 (The Architect), with The Monument scoped as a custom enterprise engagement. E-commerce can be added to The Spark or The Blueprint for an extra $1,000. We also offer Launch Bundles starting at $2,500, monthly Maintenance Plans from $99/mo, and Marketing Packages from $125/mo. Print Shop (business cards, postcards, envelopes, and brochures) is included with every launch bundle and can be added to any other package for $150. The Spark, The Blueprint, The Architect, and the launch bundles can be bought online at the listed price, in full or monthly. Anything custom gets an exact number in a free, no-obligation written proposal. Visit our Packages page for details.",
+        a: "Website packages start at $1,500 (The Spark, or $0 down and $149/mo with Spark Monthly), $2,500 (The Blueprint), and $3,500 (The Architect), with The Monument scoped as a custom enterprise engagement. E-commerce can be added to The Spark or The Blueprint for an extra $1,000. We also offer Launch Bundles starting at $2,500, monthly Maintenance Plans from $99/mo, and Marketing Packages from $125/mo. Print Shop (business cards, postcards, envelopes, and brochures) is included with every launch bundle and can be added to any other package for $150. The Spark, The Blueprint, The Architect, Ignite, and Velocity can be bought online at the listed price, in full or monthly. Anything custom gets an exact number in a free, no-obligation written proposal. Visit our Packages page for details.",
       },
       {
         q: "Do you offer printing, like business cards and brochures?",
@@ -114,7 +114,11 @@ const faqCategories = [
       },
       {
         q: "Can I buy a website online?",
-        a: "Yes. The Spark, The Blueprint, The Architect, and the Ignite, Velocity, and Ascend launch bundles can be bought online in about 10 minutes: build your package, send your logo and business details in one form, and pay securely through Stripe, in full or monthly. If you change your mind before you approve your homepage design, we refund everything you've paid. The Monument and other custom work start with a written proposal.",
+        a: "Yes. The Spark, The Blueprint, The Architect, and the Ignite and Velocity launch bundles can be bought online in about 10 minutes: build your package, send your logo and business details in one form, and pay securely through Stripe, in full or monthly. If you change your mind before you approve your homepage design, we refund everything you've paid. The Monument, Ascend, and other custom work start with a written proposal.",
+      },
+      {
+        q: "Can I see a design before I pay?",
+        a: `Yes. ${FREE_HOMEPAGE_TEXT} ${FREE_HOMEPAGE_RULES}`,
       },
       {
         q: "What if I don't like the design?",
@@ -122,7 +126,7 @@ const faqCategories = [
       },
       {
         q: "Do you offer payment plans?",
-        a: `Yes. The Spark ($1,500) can be paid in 3 payments of $500, or with nothing up front and 50% once you approve your homepage design, with the rest at launch. Spark Monthly is $0 down and $149/mo for 12 months (about $1,788 total) with hosting and Steady care included, then $99/mo. ${WEBSITE_PAYMENT_TEXT} Custom projects like The Monument are typically 50% upfront and 50% on completion, with milestone payments available on larger builds. We work with any budget: tell us what you can spend and we'll work with you to get your business a new website. We accept bank transfers, credit cards, and checks.`,
+        a: `Yes. The Spark ($1,500) can be paid in 3 payments of $500, or with nothing up front and 50% once you approve your homepage design, with the rest at launch. Spark Monthly is ${SPARK_MONTHLY_TEXT} ${WEBSITE_PAYMENT_TEXT} Custom projects like The Monument are typically 50% upfront and 50% on completion, with milestone payments available on larger builds. We accept bank transfers, credit cards, and checks.`,
       },
       {
         q: "Do you offer retainer agreements?",
@@ -260,7 +264,7 @@ export default function FAQPage() {
             <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
               Tell us your goals and budget in a short form. We&apos;ll reply
               in writing with exactly what&apos;s possible and what it would
-              take to get there. No meetings, no pitch, no pressure.
+              take to get there. No pitch, no pressure.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link

@@ -7,7 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbList, webPage } from "@/lib/seo/schema";
 import { getPublishedCaseStudies } from "@/lib/cms/public-data";
 import {
-  FOUNDING_DISCOUNT_PERCENT,
+  FOUNDING_ENDS,
   FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
   OPTIONAL_CALL_LABEL,
@@ -23,14 +23,14 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Web Design Case Studies & Recent Work",
   description:
-    "Products Foundry Frame designed, built, and runs, with the strategy, design, and development behind each one.",
+    "Client work and in-house projects from Foundry Frame, with the strategy, design, and development behind each one.",
   alternates: {
     canonical: "/case-studies",
   },
   openGraph: {
     title: "Web Design Case Studies | Foundry Frame",
     description:
-      "Products Foundry Frame designed, built, and runs, with the strategy, design, and development behind each one.",
+      "Client work and in-house projects from Foundry Frame, with the strategy, design, and development behind each one.",
     url: "/case-studies",
     type: "website",
     images: [
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Case Studies | Foundry Frame",
     description:
-      "Products Foundry Frame designed, built, and runs, with the strategy, design, and development behind each one.",
+      "Client work and in-house projects from Foundry Frame, with the strategy, design, and development behind each one.",
     images: ["/twitter-image"],
   },
 };
@@ -62,7 +62,7 @@ export default async function CaseStudiesPage() {
             path: "/case-studies",
             name: "Web Design Case Studies",
             description:
-              "Products Foundry Frame designed, built, and runs, with the strategy, design, and development behind each one.",
+              "Client work and in-house projects from Foundry Frame, with the strategy, design, and development behind each one.",
             extra: {
               mainEntity: {
                 "@type": "ItemList",
@@ -88,9 +88,9 @@ export default async function CaseStudiesPage() {
         }
         intro={
           <p>
-            Foundry Frame is new, so the first projects here are products we
-            designed, built, and run ourselves. Each one is labeled. Client work
-            gets added as it launches.
+            One client project so far, plus the businesses and products we
+            designed, built, and run ourselves. Each one is labeled, and client
+            work gets added as it launches.
           </p>
         }
         actions={
@@ -128,13 +128,13 @@ export default async function CaseStudiesPage() {
               Your Project
             </p>
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-ink leading-[1.05] mb-4">
-              Want to be our first client case study?
+              Want yours to be next?
             </h2>
             <p className="text-body text-base leading-relaxed mb-10 max-w-lg">
-              We&apos;re taking {FOUNDING_SPOTS_OPEN} Founding Clients this
-              quarter: The Spark for $
-              {FOUNDING_SPARK_PRICE.toLocaleString("en-US")} or {FOUNDING_DISCOUNT_PERCENT}% off
-              any launch bundle, in exchange for a case study. Tell us what you&apos;re building
+              We&apos;re taking {FOUNDING_SPOTS_OPEN} home-service Founding Clients
+              through {FOUNDING_ENDS}: The Spark for $
+              {FOUNDING_SPARK_PRICE.toLocaleString("en-US")}, in exchange
+              for a case study. Tell us what you&apos;re building
               and we&apos;ll map out the right scope and next steps.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">

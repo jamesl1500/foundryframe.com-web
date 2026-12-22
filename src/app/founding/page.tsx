@@ -21,14 +21,14 @@ import { breadcrumbList } from "@/lib/seo/schema";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import FoundingForm from "@/components/FoundingForm";
-import { launchBundles } from "@/lib/packages/launch";
 import { BOOKING_URL } from "@/lib/analytics";
 import {
-  ANY_BUDGET_TEXT,
   BUILDER_CTA_LABEL,
   BUILDER_HREF,
   CLIENT_PORTAL,
   FOUNDING_DISCOUNT_PERCENT,
+  FOUNDING_ENDS,
+  FOUNDING_SPARK_MONTHLY,
   FOUNDING_SPARK_PRICE,
   FOUNDING_SPOTS_OPEN,
   OPTIONAL_CALL_LABEL,
@@ -40,7 +40,7 @@ import {
 const formatUsd = (value: number) => `$${value.toLocaleString("en-US")}`;
 
 const pageTitle = "Founding Client Program for Ohio Businesses";
-const pageDescription = `Foundry Frame is taking its first ${FOUNDING_SPOTS_OPEN} clients this quarter: The Spark for ${formatUsd(FOUNDING_SPARK_PRICE)} or ${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle, with a design-approval guarantee.`;
+const pageDescription = `${FOUNDING_SPOTS_OPEN} home-service businesses get The Spark for ${formatUsd(FOUNDING_SPARK_PRICE)} through ${FOUNDING_ENDS}, in exchange for a case study.`;
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -69,19 +69,19 @@ export const metadata: Metadata = {
 const benefits = [
   {
     title: `The Spark for ${formatUsd(FOUNDING_SPARK_PRICE)}`,
-    body: `A custom, hand-coded website of up to 5 pages, normally ${formatUsd(SPARK_PRICE)}. That's ${FOUNDING_DISCOUNT_PERCENT}% off for our first ${FOUNDING_SPOTS_OPEN} clients this quarter.`,
+    body: `A custom, hand-coded website of up to 5 pages, normally ${formatUsd(SPARK_PRICE)}. That's ${FOUNDING_DISCOUNT_PERCENT}% off for ${FOUNDING_SPOTS_OPEN} home-service businesses, through ${FOUNDING_ENDS}.`,
   },
   {
-    title: `${FOUNDING_DISCOUNT_PERCENT}% off any launch bundle`,
-    body: "Need a logo, brand, and maintenance too? Every launch bundle (a custom website, brand identity, Print Shop, and months of maintenance in one package) gets founding pricing.",
+    title: `Or ${formatUsd(FOUNDING_SPARK_MONTHLY)}/mo`,
+    body: "Prefer Spark Monthly? The discount comes off the build part of each payment. Hosting and care stay included.",
   },
   {
-    title: "Design-approval guarantee",
-    body: "If you don't love your homepage design after two revision rounds, you walk away and we refund everything you've paid. Every client gets this, founding or not.",
+    title: "See it before you pay",
+    body: "James designs your homepage first. If you don't love it after two rounds of changes, you walk away and owe nothing.",
   },
   {
     title: "Split the payment",
-    body: `Pay The Spark's ${formatUsd(FOUNDING_SPARK_PRICE)} in ${sparkSplitText(FOUNDING_SPARK_PRICE)}. Launch bundles can be split into 2 to 4 payments.`,
+    body: `Pay The Spark's ${formatUsd(FOUNDING_SPARK_PRICE)} in ${sparkSplitText(FOUNDING_SPARK_PRICE)}.`,
   },
   {
     title: "Built by the founder",
@@ -115,10 +115,10 @@ export default function FoundingPage() {
       {/* HERO */}
       <PageHero
         kicker="Founding Client Program for Ohio Businesses"
-        eyebrow={<>{FOUNDING_SPOTS_OPEN} Founding Client spots this quarter</>}
+        eyebrow={<>{FOUNDING_SPOTS_OPEN} Founding Client spots, through {FOUNDING_ENDS}</>}
         title={
           <>
-            Be one of our first clients.{" "}
+            Be one of our founding clients.{" "}
             <em className="serif-accent text-molten-deep">
               Get a better deal for it.
             </em>
@@ -128,11 +128,10 @@ export default function FoundingPage() {
           <>
             <p>
               Foundry Frame is a new, founder-led studio in Lorain, Ohio, and
-              we&apos;re taking our first clients. {FOUNDING_SPOTS_OPEN} small
-              businesses this quarter get The Spark for{" "}
+              we&apos;re building our portfolio of home-service websites.{" "}
+              {FOUNDING_SPOTS_OPEN} businesses get The Spark for{" "}
               {formatUsd(FOUNDING_SPARK_PRICE)} instead of{" "}
-              {formatUsd(SPARK_PRICE)}, or {FOUNDING_DISCOUNT_PERCENT}% off any
-              launch bundle. In return, you let us write up your project as a
+              {formatUsd(SPARK_PRICE)} through {FOUNDING_ENDS}. In return, you let us write up your project as a
               case study.
             </p>
           </>
@@ -147,7 +146,7 @@ export default function FoundingPage() {
             </a>
           </>
         }
-        photo="restaurantOwner"
+        photo="contractor"
         photoLabel="Limited spots"
       />
 
@@ -194,51 +193,9 @@ export default function FoundingPage() {
                   What&apos;s included &rarr;
                 </p>
               </Link>
-              {launchBundles.map((bundle) => (
-                <Link
-                  key={bundle.slug}
-                  href={`/packages/launch/${bundle.slug}`}
-                  className="glass-card rounded-card p-6 lg:p-8 block max-w-sm"
-                >
-                  <p className="text-ink font-heading font-bold text-xl mb-3">
-                    {bundle.name}
-                  </p>
-                  {bundle.priceValue === null ? (
-                    <>
-                      <p className="text-muted text-sm">{bundle.price}</p>
-                      <p className="text-accent-ink text-3xl font-heading font-bold">
-                        {FOUNDING_DISCOUNT_PERCENT}% off
-                      </p>
-                      <p className="text-muted text-xs uppercase tracking-widest mt-2">
-                        Your scoped quote
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-muted text-sm line-through">
-                        {formatUsd(bundle.priceValue)}
-                      </p>
-                      <p className="text-accent-ink text-3xl font-heading font-bold">
-                        {formatUsd(
-                          Math.round(
-                            bundle.priceValue *
-                              (1 - FOUNDING_DISCOUNT_PERCENT / 100),
-                          ),
-                        )}
-                      </p>
-                      <p className="text-muted text-xs uppercase tracking-widest mt-2">
-                        Founding starting price
-                      </p>
-                    </>
-                  )}
-                  <p className="mt-4 text-sm font-semibold text-accent-ink">
-                    What&apos;s included &rarr;
-                  </p>
-                </Link>
-              ))}
             </div>
             <p className="text-muted text-xs mt-4 max-w-md">
-              Founding pricing covers The Spark and every launch bundle. Want to build your own package?{" "}
+              Founding pricing covers The Spark only. Want to build your own package?{" "}
               <Link
                 href={BUILDER_HREF}
                 className="text-ink underline underline-offset-4"
@@ -305,7 +262,7 @@ export default function FoundingPage() {
                 Claim a founding spot
               </h2>
               <p className="text-body text-sm leading-relaxed mb-6">
-                Spots go to small businesses and brands that need a new website
+                Spots go to home-service businesses that need a new website
                 and are ready to start in the next few months. Not sure
                 you&apos;re a fit? Apply anyway, or{" "}
                 <Link
@@ -315,9 +272,6 @@ export default function FoundingPage() {
                   run a free audit
                 </Link>{" "}
                 of your current site first.
-              </p>
-              <p className="text-ink text-sm font-semibold leading-relaxed mb-6">
-                {ANY_BUDGET_TEXT}
               </p>
               <p className="text-muted text-xs leading-relaxed">
                 Everything runs in writing, so you never need to make time for a

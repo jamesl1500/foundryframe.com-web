@@ -1,7 +1,7 @@
 /**
  * How We Work - Foundry Frame
  * =============================
- * The no-meetings process as a four-step strip: pick and check out online,
+ * The process as a four-step strip, by phone or fully online: pick and check out online,
  * kickoff within a business day, build with written updates, approve and
  * launch. Below it, the three things that
  * make it work: the Binx client portal, recorded walkthroughs instead of
@@ -21,6 +21,8 @@ import {
   OPTIONAL_CALL_LABEL,
   OPTIONAL_CALL_MINUTES,
   BUILDER_HREF,
+  PHONE_HREF,
+  PHONE_PROMPT,
   PROPOSAL_CTA_LABEL,
   PROPOSAL_HREF,
   START_ONLINE_LABEL,
@@ -60,10 +62,13 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
       body: "Design reviews and updates come as short screen recordings. Watch them on your schedule and reply in writing.",
     },
     {
-      title: "Prefer to talk? That's fine.",
+      title: "Prefer to talk? Pick up the phone.",
       body: (
         <>
-          An optional {OPTIONAL_CALL_MINUTES}-minute call is there whenever you want one.{" "}
+          <a href={PHONE_HREF} data-track={`${trackLabel}: phone`} className="font-semibold text-ink underline underline-offset-4 decoration-molten decoration-2 hover:text-molten-deep">
+            {PHONE_PROMPT}
+          </a>
+          , or book a {OPTIONAL_CALL_MINUTES}-minute slot.{" "}
           <a
             href={BOOKING_URL}
             target="_blank"
@@ -89,14 +94,13 @@ export default function HowWeWork({ proposalHref = PROPOSAL_HREF, trackLabel = "
               id="how-we-work-heading"
               className="mt-4 max-w-3xl text-4xl sm:text-5xl font-heading font-bold tracking-[-0.035em] leading-[1.05] text-ink"
             >
-              No meetings.{" "}
-              <em className="serif-accent text-molten-deep">Just progress you can see.</em>
+              Call, text,{" "}
+              <em className="serif-accent text-molten-deep">or do it all online.</em>
             </h2>
           </div>
           <p className="max-w-sm text-body text-lg leading-relaxed">
-            You&apos;re busy running a business. Start your website online in
-            about ten minutes, and everything after that runs in writing, so you
-            never have to block out an afternoon for a sales or status call.
+            Talk it through with James, or start online in about ten minutes and
+            keep everything in writing. Whichever suits your day.
           </p>
         </FadeIn>
 

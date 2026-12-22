@@ -1,9 +1,9 @@
 /**
  * Header Component - Foundry Frame
  * ==================================
- * Independent-studio header: a slim announcement bar for The Spark
+ * Independent-studio header: a slim announcement bar for the free homepage offer
  * (collapses once the page scrolls), then a quiet top bar with the logo,
- * a few small text links, a live Lorain clock, a "Start a project" button
+ * a few small text links, a live Lorain clock, a free-homepage button
  * and a "Menu" toggle. The menu opens a full-screen ink panel with giant
  * condensed, numbered page links on one side and every service (from
  * lib/home-content), contact details and the CTA on the other.
@@ -20,13 +20,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import HideOnAdmin from "@/components/HideOnAdmin";
 import { SERVICE_MENU } from "@/lib/home-content";
-import { BUILDER_HREF, SPARK_MONTHLY, SPARK_PRICE } from "@/lib/site-facts";
+import { FREE_HOMEPAGE_CTA, FREE_HOMEPAGE_HREF, PHONE_HREF, PHONE_PROMPT, SPARK_PRICE } from "@/lib/site-facts";
 
 const sparkPrice = `$${SPARK_PRICE.toLocaleString("en-US")}`;
 
 /* --- Top bar links --- */
 const navLinks: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Websites", href: "/packages/website" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Work", href: "/case-studies" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
@@ -36,6 +37,7 @@ const navLinks: ReadonlyArray<{ label: string; href: string }> = [
 /* --- Full-screen menu: the big numbered links --- */
 const menuLinks: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Websites", href: "/packages/website" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Work", href: "/case-studies" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
@@ -96,7 +98,7 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      {/* --- Announcement bar: The Spark (left off the admin area) --- */}
+      {/* --- Announcement bar: free homepage offer (left off the admin area) --- */}
       <HideOnAdmin>
         <div
           className={`grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -105,19 +107,19 @@ export default function Header() {
         >
           <div className="overflow-hidden">
             <Link
-              href="/packages/website/spark"
+              href={FREE_HOMEPAGE_HREF}
               inert={scrolled || menuOpen}
-              data-track="Announcement bar: The Spark"
+              data-track="Announcement bar: free homepage"
               className="group flex items-center justify-center gap-3 bg-ink px-4 py-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.06em] text-white"
             >
               <span className="min-w-0 truncate sm:hidden">
-                The Spark: custom website from {sparkPrice}
+                See your new homepage before you pay
               </span>
               <span className="truncate hidden sm:inline">
-                The Spark: a custom 5-page website from {sparkPrice}, or ${SPARK_MONTHLY.monthly}/mo with $0 down
+                Home-service businesses: see your new homepage before you pay a dollar
               </span>
               <span className="hidden md:inline text-molten group-hover:underline underline-offset-4">
-                See what&apos;s included &rarr;
+                How it works &rarr;
               </span>
             </Link>
           </div>
@@ -171,11 +173,11 @@ export default function Header() {
             <div className="flex items-center gap-2 sm:gap-3">
               <LorainClock className={`hidden xl:inline mr-3 ${menuOpen ? "text-white/70" : "text-muted"}`} />
               <Link
-                href={BUILDER_HREF}
-                data-track="Header: Get a quote"
+                href={FREE_HOMEPAGE_HREF}
+                data-track="Header: free homepage"
                 className={`btn hidden sm:inline-flex min-h-10 px-4 text-sm ${menuOpen ? "btn-molten" : "btn-primary"}`}
               >
-                Start a project
+                {FREE_HOMEPAGE_CTA}
                 <span aria-hidden="true">&rarr;</span>
               </Link>
               <button
@@ -273,12 +275,12 @@ export default function Header() {
 
             <div className="grid gap-2">
               <Link
-                href={BUILDER_HREF}
-                data-track="Mobile menu: Get a quote"
+                href={FREE_HOMEPAGE_HREF}
+                data-track="Mobile menu: free homepage"
                 onClick={() => setMenuOpen(false)}
                 className="btn btn-molten w-full min-h-12"
               >
-                Start a project <span aria-hidden="true">&rarr;</span>
+                {FREE_HOMEPAGE_CTA} <span aria-hidden="true">&rarr;</span>
               </Link>
               <Link
                 href="/packages/website/spark"
@@ -290,8 +292,8 @@ export default function Header() {
             </div>
 
             <div className="space-y-1 text-white/75">
-              <a href="tel:+12168897822" className="block py-1 text-white hover:text-molten">
-                (216) 889-7822
+              <a href={PHONE_HREF} className="block py-1 text-white hover:text-molten">
+                {PHONE_PROMPT}
               </a>
               <a href="mailto:jlatten@foundryframe.com" className="block py-1 hover:text-molten">
                 jlatten@foundryframe.com

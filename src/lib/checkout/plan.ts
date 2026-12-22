@@ -8,8 +8,8 @@
  * checkout page, and the checkout API.
  *
  * Rules:
- *   - Fixed-price websites and launch bundles only. The Monument, Apex, and
- *     anything with a "from" price (marketing, e-commerce setup, social
+ *   - Fixed-price websites and launch bundles only. The Monument, Ascend, Apex,
+ *     and anything with a "from" price (marketing, e-commerce setup, social
  *     media) still go through a written proposal.
  *   - "Pay in full" charges the build and one-time extras today. A chosen
  *     maintenance plan starts billing at launch, from the card saved here.
@@ -50,7 +50,7 @@ export function checkoutEligibility(selection: PackageSelection): CheckoutEligib
   if (!foundation || foundation.id === "none") {
     return { ok: false, reason: "Online checkout is for new websites. Send your package for a quote sheet instead." };
   }
-  if (foundation.price === null || !(foundation.id in STRIPE_PRODUCTS)) {
+  if (foundation.price === null || foundation.proposalOnly || !(foundation.id in STRIPE_PRODUCTS)) {
     return { ok: false, reason: `${foundation.name} is scoped and priced in a written proposal.` };
   }
   if (selection.marketingId) {
@@ -63,8 +63,11 @@ export function checkoutEligibility(selection: PackageSelection): CheckoutEligib
     }
   }
   const plan = priceQuote(selection).paymentPlan;
+  if (plan === "after_design") {
+    return { ok: false, reason: "There's nothing to pay yet. Request your free homepage design first, and pay only if you approve it." };
+  }
   if (!isCheckoutPlan(plan)) {
-    return { ok: false, reason: "Split and pay-after-design plans are set up in a written proposal. Pick Pay in full or a monthly plan to check out now." };
+    return { ok: false, reason: "Split payments are set up in a written proposal. Pick Pay in full or a monthly plan to check out now." };
   }
   return { ok: true };
 }
